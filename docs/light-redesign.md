@@ -40,11 +40,18 @@ retain native inputs, adequate touch targets and their original validation.
 Reduced-motion preferences disable the ocean video. The video blends two ready
 playback instances at the loop boundary and pauses in background tabs.
 
-A native iOS interface can consume the same CMS, public RPCs and authenticated
-services. Web layouts should not become the API contract. Keep authorization,
-waiver acceptance, email provisioning and other business rules on the backend.
-Native app signing, push notifications, associated domains and distribution are
-separate release concerns; a responsive website does not constitute an iOS app.
+`apps/ios` contains a SwiftUI companion prototype with native Discover,
+Acknowledgements, story detail, Chapters and Account screens. It reads the same
+CMS and public RPCs and supports existing Supabase sign-in with Keychain session
+storage. Work, waivers, inbox, email settings and administration open their
+existing web tools, with a separate browser session where needed.
+
+Compact layouts use one column; wider layouts use adaptive grids and a split
+hero, including when a device changes available width. The prototype compiles
+for the iOS Simulator. See `apps/ios/README.md` for configuration and remaining
+physical-device, localization, signing and App Store work. No release or
+TestFlight distribution has been performed. Authorization and business rules
+remain on the backend.
 
 ## Verification
 

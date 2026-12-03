@@ -1,0 +1,5 @@
+// Copy to Config.local.xcconfig or run scripts/prepare-ios-config.mjs.
+// This client uses a publishable/anon key, never a service-role key.
+SUPABASE_HOST = bunfdlazirfheomhvjdz.supabase.co
+SUPABASE_PUBLISHABLE_KEY = REPLACE_WITH_PUBLISHABLE_KEY
+IOBS_WEB_HOST = www.iobs.cc

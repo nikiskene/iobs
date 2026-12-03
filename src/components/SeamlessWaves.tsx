@@ -26,7 +26,7 @@ export default function SeamlessWaves({ source, image }: { source?: string; imag
     let active = 0, transitioning = false, disposed = false, frame = 0;
     const [first, second] = clips.current;
     if (!first || !second) return;
-    const start = () => { if (desired.current) void first.play().catch(() => { if (!disposed) setPlaying(false); }); };
+    const start = () => { if (desired.current) void first.play().catch(() => { if (!disposed) { desired.current = false; setPlaying(false); } }); };
     start();
     const tick = () => {
       const current = clips.current[active]!, next = clips.current[1 - active]!;
