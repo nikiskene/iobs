@@ -1,3 +1,4 @@
+import ResponsivePublicImage from '../components/ResponsivePublicImage';
 import { listAcknowledgements } from '../lib/listAcknowledgements';
 import CmsSections from '../components/CmsSections';
 import { useEffect, useState } from 'react';
@@ -42,7 +43,7 @@ export default function LightHomePage() {
         {storyState === 'error' && <p role="status">{tr('Acknowledgements could not be loaded. Please try again shortly.')}</p>}
         <div className="light-stories">{items.map(item => <article className="light-story" key={item.id}>
           <Link to={`/acknowledgement?nomination=${encodeURIComponent(item.id)}`}>
-            <div className="light-story-image">{safeWebUrl(item.image_url) ? <img src={safeWebUrl(item.image_url)} loading="lazy" alt="" /> : <span>{item.company_name.charAt(0)}</span>}</div>
+            <div className="light-story-image">{safeWebUrl(item.image_url) ? <ResponsivePublicImage src={item.image_url} sizes="(max-width: 1000px) 45vw, 24vw" loading="lazy" alt="" /> : <span>{item.company_name.charAt(0)}</span>}</div>
             <h3>{item.company_name}</h3><p className="light-story-preview">{tr(acknowledgementPreview(item))}</p>
           </Link>
           <details className="light-story-ray"><summary>{tr('Ray of impact')} <span aria-hidden="true">+</span></summary><p>{tr(HOME_V3_SCALES.find(ray => ray.id === item.ray)?.label || item.ray)}</p></details>
@@ -54,7 +55,7 @@ export default function LightHomePage() {
         {loading && <p role="status">{tr('Loading chapters…')}</p>}
         {error && <p role="status">{tr('We couldn’t load chapters. Please try again shortly.')}</p>}
         <div className="light-chapter-grid">{chapters.map(chapter => <Link to={`/chapters#chapter-${chapter.id}`} key={chapter.id}>
-          <div>{safeWebUrl(chapter.hero_image_url) ? <img src={safeWebUrl(chapter.hero_image_url)} alt="" loading="lazy" /> : <span aria-hidden="true">{chapter.city.charAt(0)}</span>}</div><h3>{chapter.city}</h3><p>{chapter.headline || chapter.name}</p>
+          <div>{safeWebUrl(chapter.hero_image_url) ? <ResponsivePublicImage src={chapter.hero_image_url} sizes="(max-width: 900px) 45vw, 24vw" alt="" loading="lazy" /> : <span aria-hidden="true">{chapter.city.charAt(0)}</span>}</div><h3>{chapter.city}</h3><p>{chapter.headline || chapter.name}</p>
         </Link>)}</div>
         <Link className="light-link" to="/chapters">{chapterCopy.subheadline}</Link>
       </section>}

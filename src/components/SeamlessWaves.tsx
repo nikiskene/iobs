@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pause, Play } from 'lucide-react';
 import { useAwardSiteContent } from '../providers/AwardSiteContentProvider';
-import poster from '../assets/homepage-preview-waves.jpg';
+import poster from '../assets/homepage-preview-waves.webp';
+import mobileWaves from '../assets/homepage-preview-waves-mobile.mp4';
 import waves from '../assets/homepage-preview-waves.mp4';
 
 /** Overlap the tail and head instead of jumping between unrelated frames.
@@ -16,6 +17,12 @@ export default function SeamlessWaves({ source, image, startOnScroll = false }: 
   const [failed, setFailed] = useState(false);
   const desired = useRef(!startOnScroll);
   const manualChoice = useRef(false);
+  const prepareClips = () => {
+    const url = source || (matchMedia('(max-width: 899px)').matches ? mobileWaves : waves);
+    clips.current.forEach(clip => {
+      if (clip && clip.getAttribute('src') !== url) { clip.src = url; clip.load(); }
+    });
+  };
   useEffect(() => {
     const preference = matchMedia('(prefers-reduced-motion: reduce)');
     const update = () => setMotion(!preference.matches);
@@ -29,6 +36,7 @@ export default function SeamlessWaves({ source, image, startOnScroll = false }: 
     if (!first || !second) return;
     const start = () => {
       if (!desired.current) return;
+      prepareClips();
       void first.play().catch(() => { if (!disposed) { desired.current = false; setPlaying(false); } });
       // Mobile browsers often ignore preload for an unplayed video. Warm its
       // decoder during the same gesture, without interrupting an active blend.
@@ -90,6 +98,7 @@ export default function SeamlessWaves({ source, image, startOnScroll = false }: 
   }, [motion, failed, source, startOnScroll]);
   const toggle = () => {
     manualChoice.current = true; desired.current = !desired.current; setPlaying(desired.current);
+    if (desired.current) prepareClips();
     clips.current.forEach(clip => {
       if (!clip) return;
       if (!desired.current) clip.pause();
@@ -99,7 +108,7 @@ export default function SeamlessWaves({ source, image, startOnScroll = false }: 
   return <div className="light-waves">
     <img src={image || poster} alt="" fetchPriority="high" />
     {motion && !failed && [0, 1].map(index => <video key={`${source}-${index}`} ref={node => { clips.current[index] = node; }}
-      src={source || waves} poster={image || poster} muted playsInline preload="auto" aria-hidden="true"
+      src={startOnScroll ? undefined : source || waves} poster={image || poster} muted playsInline preload={startOnScroll ? 'none' : 'auto'} aria-hidden="true"
       style={{ opacity: index === 0 ? 1 : 0 }} onError={() => setFailed(true)} />)}
     {motion && !failed && <button className="light-video-toggle" type="button" onClick={toggle} aria-label={tr(playing ? 'Pause waves video' : 'Play waves video')}>
       {playing ? <Pause size={18} /> : <Play size={18} />}<span>{tr(playing ? 'Pause' : 'Play')}</span>
