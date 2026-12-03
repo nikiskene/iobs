@@ -250,21 +250,6 @@
     "context": "src/components/Footer.tsx"
   },
   {
-    "key": "page_text_b0eafdef30da146a9cfb",
-    "source": "Acknowledgement",
-    "context": "src/components/home-v3/RecognitionStrip.tsx"
-  },
-  {
-    "key": "page_text_c9015d53b90846454375",
-    "source": "Acknowledgements",
-    "context": "src/components/home-v3/RecognitionStrip.tsx"
-  },
-  {
-    "key": "page_text_900fc65241560d854143",
-    "source": "Celebrating organizations whose success makes the world better.",
-    "context": "src/components/home-v3/RecognitionStrip.tsx"
-  },
-  {
     "key": "page_text_a2b19a39d33cf60cc8d5",
     "source": "Beautiful Success film",
     "context": "src/components/institute/BeautifulSuccessFilmOverlay.tsx"
@@ -308,6 +293,11 @@
     "key": "page_text_604b1095d77abc36eb69",
     "source": "Our chapters",
     "context": "src/components/institute/ChaptersSection.tsx"
+  },
+  {
+    "key": "page_text_b0eafdef30da146a9cfb",
+    "source": "Acknowledgement",
+    "context": "src/components/institute/InstituteFooter.tsx"
   },
   {
     "key": "page_text_c1c224b03cd9bc7b6a86",
@@ -370,6 +360,11 @@
     "context": "src/components/institute/InstituteHeader.tsx"
   },
   {
+    "key": "page_text_ebc79ae5811aa0806b35",
+    "source": "BEYOND",
+    "context": "src/components/ScrollHero.tsx"
+  },
+  {
     "key": "page_text_15016616827978628467",
     "source": "measure",
     "context": "src/components/ScrollHero.tsx"
@@ -377,6 +372,11 @@
   {
     "key": "page_text_d47d7cb0e4f8fd2be5ee",
     "source": "More",
+    "context": "src/components/ScrollHero.tsx"
+  },
+  {
+    "key": "page_text_b453b61977bf26ec01ac",
+    "source": "OUR WORLD",
     "context": "src/components/ScrollHero.tsx"
   },
   {

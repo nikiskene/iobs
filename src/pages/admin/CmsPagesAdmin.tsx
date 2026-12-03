@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { FileText, Settings, Users, Globe2, Award, Briefcase, Mail } from 'lucide-react';
 const pages = [
- ['Homepage','/b','/admin/content/site-copy?section=light_home','Copy, section order, visibility, ocean video and poster'],
+ ['Homepage','/','/admin/content/site-copy?section=light_home','Copy, section order, visibility, ocean video and poster'],
  ['Navigation and footer','/','/admin/content/site-copy?search=light_','Shared labels and footer statement'],
  ['The Institute','/about','/admin/content/site-copy?search=AboutPage','Current Institute page text'],
  ['Principles','/principles','/admin/content/site-copy?search=v3_principle','Five principles, questions and explanations'],

@@ -44,6 +44,12 @@ export default function ScrollHero() {
    if (enhanced && index !== active) panel?.setAttribute('inert',''); else panel?.removeAttribute('inert');
   });
  }, [active, enhanced]);
+ useEffect(() => {
+  if (!enhanced || !['#opening','#principles','#scale-of-impact'].includes(location.hash)) return;
+  const target = root.current?.querySelector(location.hash);
+  const frame = requestAnimationFrame(() => target?.scrollIntoView({behavior:'instant'}));
+  return () => cancelAnimationFrame(frame);
+ }, [enhanced]);
  const opacity = [1-blend((progress-.65)/.15), blend((progress-.8)/.2)*(1-blend((progress-1.65)/.15)), blend((progress-1.8)/.2)];
  const sceneStyle = (index:number):CSSProperties => enhanced ? {opacity:opacity[index], transform:`translateY(${(index-progress)*36}px)`} : {};
  const scenes = [

@@ -5,9 +5,10 @@
 The redesign is developed on `feature/light-platform-redesign` in the existing
 `nikiskene/iobs` repository. The production baseline is `97c53bb`.
 A draft pull request uses the existing Netlify project's Deploy Preview pipeline.
-The redesigned homepage is now at `/b`; `/b1` redirects to it. The original
-`/` homepage remains at its existing address and retains the legacy theme. The
-full deployment includes the protected member and admin routes.
+The approved redesign is the main `/` homepage. `/b` and `/b1` permanently
+redirect to it. The previous HomeV3 homepage and its private components/styles
+have been removed; their history remains in Git. Shared CMS content and the
+protected member and admin routes are retained.
 No separate Netlify project or database is required. Production promotion is a
 separate step after visual and workflow review. Previous code remains in Git.
 

@@ -1,13 +1,12 @@
 // src/routes/PublicRoutes.tsx
 import { lazy } from 'react';
-import { Navigate, Route } from 'react-router-dom';
+import { Navigate, Route, useLocation } from 'react-router-dom';
 
 import PublicLayout from './PublicLayout';
 
 import InstitutePublicFrame from '../components/institute/InstitutePublicFrame';
 import LightHomePage from '../pages/LightHomePage';
 
-const HomeV3Page = lazy(() => import('../pages/HomeV3Page'));
 const PrinciplesPreviewPage = lazy(() => import('../pages/LightPrinciplesPage'));
 
 
@@ -43,12 +42,17 @@ const AssemblyPage = lazy(() => import('../pages/awards/AssemblyPage'));
 const SchedulePage = lazy(() => import('../pages/public/SchedulePage'));
 const WaiverPage = lazy(() => import('../pages/public/WaiverPage'));
 const WaiverTermsPage = lazy(() => import('../pages/public/WaiverTermsPage'));
+function HomepageRedirect() {
+  const { search, hash } = useLocation();
+  return <Navigate to={{ pathname: '/', search, hash }} replace />;
+}
+
 export default function PublicRoutes() {
   return (
     <>
-      <Route path="/" element={<HomeV3Page />} />
-      <Route path="/b1" element={<Navigate to="/b" replace />} />
-      <Route path="/b" element={<LightHomePage />} />
+      <Route path="/" element={<LightHomePage />} />
+      <Route path="/b1" element={<HomepageRedirect />} />
+      <Route path="/b" element={<HomepageRedirect />} />
       <Route path="/principles" element={<PrinciplesPreviewPage />} />
 
       <Route path="/schedule" element={<InstitutePublicFrame><SchedulePage /></InstitutePublicFrame>} />
