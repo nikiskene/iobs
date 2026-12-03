@@ -1,3 +1,4 @@
+import { useEditablePageCopy } from '../../hooks/useEditablePageCopy';
 // src/pages/auth/LoginPage.tsx
 import { useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
@@ -17,7 +18,7 @@ export default function LoginPage() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { locale } = useLocale();
-  const copy = COPY[locale];
+  const copy = useEditablePageCopy(COPY[locale]);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -31,7 +32,8 @@ export default function LoginPage() {
     if (authError) { setError(authError.message); setLoading(false); return; }
     const { data: profile } = await supabase.from("profiles").select("role").eq("id", authData.user.id).maybeSingle();
     const returnTo = searchParams.get('returnTo');
-    navigate(returnTo === '/acknowledgement' || returnTo === '/acknowledgement/nominate' || returnTo === '/acknowledgement/mine' ? returnTo : profile?.role === "admin" ? "/admin" : "/dashboard");
+    const safeReturn = returnTo && /^\/(?:admin|dashboard|work|acknowledgement)(?:[/?#]|$)/.test(returnTo) && !returnTo.includes('\\') ? returnTo : null;
+    navigate(safeReturn || (['admin','super_admin'].includes(profile?.role || '') ? '/admin' : '/dashboard'));
   }
 
   return (

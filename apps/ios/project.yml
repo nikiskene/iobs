@@ -1,0 +1,53 @@
+name: IOBS
+options:
+  bundleIdPrefix: cc.iobs
+  deploymentTarget:
+    iOS: '17.0'
+configs:
+  Debug: debug
+  Release: release
+configFiles:
+  Debug: Config.local.xcconfig
+  Release: Config.local.xcconfig
+packages:
+  Supabase:
+    url: https://github.com/supabase/supabase-swift.git
+    from: 2.0.0
+targets:
+  IOBS:
+    type: application
+    platform: iOS
+    sources:
+      - path: IOBS
+    info:
+      path: IOBS/Info.plist
+      properties:
+        CFBundleDisplayName: Beautiful Success
+        SUPABASE_HOST: $(SUPABASE_HOST)
+        SUPABASE_PUBLISHABLE_KEY: $(SUPABASE_PUBLISHABLE_KEY)
+        IOBS_WEB_HOST: $(IOBS_WEB_HOST)
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+    dependencies:
+      - package: Supabase
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: cc.iobs.companion
+        SWIFT_VERSION: '5.0'
+        TARGETED_DEVICE_FAMILY: '1,2'
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_KEY_CFBundleDisplayName: Beautiful Success
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_SUPABASE_HOST: $(SUPABASE_HOST)
+        INFOPLIST_KEY_SUPABASE_PUBLISHABLE_KEY: $(SUPABASE_PUBLISHABLE_KEY)
+        INFOPLIST_KEY_IOBS_WEB_HOST: $(IOBS_WEB_HOST)
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+schemes:
+  IOBS:
+    build:
+      targets:
+        IOBS: all
+    run:
+      config: Debug

@@ -1,4 +1,5 @@
 // src/pages/admin/AboutCMS.tsx
+import { Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { Save, Pencil, X } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
@@ -55,7 +56,7 @@ export default function AboutCMS() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold">About CMS</h1>
+      <h1 className="text-2xl font-bold">Legacy About content</h1><div className="mt-4 rounded-lg border border-amber-400/30 p-5"><p>The current Institute page uses Website content. These earlier records are retained for reference and do not control the public page.</p><Link className="light-link" to="/admin/content/site-copy?search=AboutPage">Edit the current Institute page</Link></div>
       <p className="mt-1 text-sm text-zinc-400">
         Manage About page content sections.
       </p>

@@ -1,3 +1,4 @@
+import { useEditablePageCopy } from '../../hooks/useEditablePageCopy';
 // src/pages/awards/AssemblyPage.tsx
 import { Link } from 'react-router-dom';
 import AwardPageHero from '../../components/awards/AwardPageHero';
@@ -13,6 +14,6 @@ const COPY: Record<Locale,{eyebrow:string;title:string;intro:string;significance
 };
 
 export default function AssemblyPage() {
-  const { locale } = useLocale(); const copy = COPY[locale];
+  const { locale } = useLocale(); const copy = useEditablePageCopy(COPY[locale]);
   return <main><AwardPageHero eyebrow={copy.eyebrow} title={copy.title}>{copy.intro}</AwardPageHero><section className="ibs-section award-copy-grid"><h2>{copy.significance}</h2><div><p>{copy.p1}</p><p>{copy.p2}</p></div></section><section className="ibs-section award-cta"><h2>{copy.host}</h2><p>{copy.hostCopy}</p><Link className="award-button" to="/contact?reason=Founding%20Host">{copy.button}</Link></section></main>;
 }

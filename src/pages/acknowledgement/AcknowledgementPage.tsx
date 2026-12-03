@@ -1,3 +1,4 @@
+import { listAcknowledgements } from '../../lib/listAcknowledgements';
 import { useAwardSiteContent } from '../../providers/AwardSiteContentProvider';
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
@@ -6,7 +7,7 @@ import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../hooks/useAuth';
 import { useNominationMode } from '../../providers/NominationModeProvider';
 import { NOMINATION_RAYS, PRINCIPLE_IDS } from '../../content/nominationContent';
-import { safeWebUrl, type AcknowledgementNomination } from '../../lib/acknowledgements';
+import { acknowledgementPreview, safeWebUrl, type AcknowledgementNomination } from '../../lib/acknowledgements';
 import VoteButtons from '../../components/acknowledgement/VoteButtons';
 import ReadingDialog from '../../components/acknowledgement/ReadingDialog';
 import './acknowledgement.css';
@@ -31,7 +32,7 @@ export default function AcknowledgementPage() {
   const [busy, setBusy] = useState<string | null>(null);
   const load = useCallback(async (offset = 0) => {
     setLoading(true); setError('');
-    const { data, error } = await supabase.rpc('list_acknowledgements', { p_offset: offset, p_limit: 24 });
+    const { data, error } = await listAcknowledgements(offset, 24);
     if (error) setError('We could not load the nominations. Please try again.');
     else { setItems(previous => offset ? [...previous, ...data] : data); setMore(data.length === 24); }
     setLoading(false);
@@ -68,7 +69,7 @@ export default function AcknowledgementPage() {
       <div className="ack-stack">{items.map(item => <article className="ack-card ack-feature" key={item.id}>
         <div className="ack-card-image">{safeWebUrl(item.image_url) ? <img src={safeWebUrl(item.image_url)} alt={item.company_name} loading="lazy" onError={event => { event.currentTarget.style.display = 'none'; }} /> : <span aria-hidden="true">{item.company_name.slice(0,1)}</span>}</div>
         <div className="ack-card-body"><div className="ack-tags"><span>{tr("Ray of impact")} · {tr(NOMINATION_RAYS.find(([id]) => id === item.ray)?.[1] || item.ray)}</span></div>
-          <h3>{item.company_name}</h3><p className="ack-preview">{tr(item.description)}</p>
+          <h3>{item.company_name}</h3><p className="ack-preview">{tr(acknowledgementPreview(item))}</p>
           <div className="ack-entry-actions"><button className="ack-read" onClick={() => selectNomination(item.id)} aria-label={`Read the full nomination for ${item.company_name}`} aria-haspopup="dialog">{tr("Read the nomination")}<ArrowUpRight size={17} /></button>{safeWebUrl(item.website || '') && <a className="ack-website" href={safeWebUrl(item.website || '')} target="_blank" rel="noopener noreferrer">{tr("Company website ↗")}</a>}</div>
           {voteControls(item)}
         </div>

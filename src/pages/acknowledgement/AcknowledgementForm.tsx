@@ -1,3 +1,4 @@
+import { PREVIEW_MAX_LENGTH } from '../../lib/acknowledgements';
 import { useRef, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { supabase } from '../../lib/supabase';
@@ -44,9 +45,9 @@ export default function AcknowledgementForm() {
           uploadedImage.current = { file, url: imageUrl };
         }
       }
-      const result = await supabase.rpc('submit_acknowledgement', {
+      const result = await supabase.rpc('submit_acknowledgement_preview', {
         p_company_name: read('company'), p_website: read('website'), p_image_url: imageUrl,
-        p_description: read('description'), p_ray: read('ray'), p_principles: principles,
+        p_description: read('description'), p_ray: read('ray'), p_preview: read('preview'), p_principles: principles,
         p_name: read('name'), p_email: read('email'),
       });
       if (result.error) throw new Error('The nomination could not be submitted. Please check your answers and try again. Submissions are limited to five per email per day.');
@@ -65,6 +66,7 @@ export default function AcknowledgementForm() {
         <div><div className="nomination-field-heading"><label htmlFor="nomination-company">Company name</label><FieldHelp field="company" /></div><input id="nomination-company" name="company" required maxLength={120} pattern=".*\S.*" /></div>
         <div><div className="nomination-field-heading"><label htmlFor="nomination-website">Company website</label><FieldHelp field="website" /></div><input id="nomination-website" name="website" type="url" required maxLength={500} placeholder="https://" /></div>
         <p className="nomination-help">{copy.limit}</p><div><div className="nomination-field-heading"><label htmlFor="nomination-description">Short description</label><FieldHelp field="description" /></div><textarea id="nomination-description" name="description" required maxLength={NARRATIVE_MAX_LENGTH} rows={3} placeholder="What does this company do, and what difference does it make?" /></div>
+        <label>Preview<textarea name="preview" maxLength={PREVIEW_MAX_LENGTH} rows={2} placeholder="A short introduction for the homepage and acknowledgement gallery." /></label><p className="nomination-help">Up to 240 characters. The same preview appears in both places.</p>
         <div><div className="nomination-field-heading"><label htmlFor="nomination-image">Photo or logo (optional)</label><FieldHelp field="image" /></div><input id="nomination-image" name="image" type="file" accept="image/jpeg,image/png,image/webp" /></div><p className="nomination-help">JPG, PNG or WebP, up to 3 MB. Use an image you have permission to share.</p>
         <div><div className="nomination-field-heading"><label htmlFor="nomination-ray">{copy.ray}</label><FieldHelp field="ray" /></div><select id="nomination-ray" name="ray" required defaultValue=""><option value="" disabled>{copy.choose}</option>{NOMINATION_RAYS.map(([id,en]) => <option key={id} value={id}>{en}</option>)}</select></div><p className="nomination-help">{copy.rayHelp}</p>
         <fieldset className="nomination-principles"><legend>{copy.title}</legend><p className="nomination-help">{copy.guidance}</p>{PRINCIPLE_IDS.map((id,index) => { const [title,question,explanation,example] = copy.principles[index]; return <div className="nomination-principle" key={id}><div className="nomination-field-heading"><label htmlFor={`ack-${id}`}><span>{title}</span><span className="nomination-question">{question}</span></label><FieldHelp field={id} /></div><p id={`ack-${id}-help`} className="nomination-help">{explanation}</p><p className="nomination-example">For example: {example}</p><textarea id={`ack-${id}`} name={id} maxLength={NARRATIVE_MAX_LENGTH} rows={4} aria-describedby={`ack-${id}-help`} /></div>; })}</fieldset>

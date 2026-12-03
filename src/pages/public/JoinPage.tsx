@@ -1,3 +1,4 @@
+import { useEditablePageCopy } from '../../hooks/useEditablePageCopy';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { supabase } from '../../lib/supabase';
@@ -15,7 +16,7 @@ const COPY: Record<Locale,Record<string,string>> = {
 export default function JoinPage() {
   const navigate = useNavigate();
   const { locale } = useLocale();
-  const copy = COPY[locale];
+  const copy = useEditablePageCopy(COPY[locale]);
   const [email,setEmail] = useState(''); const [password,setPassword] = useState(''); const [fullName,setFullName] = useState(''); const [error,setError] = useState(''); const [loading,setLoading] = useState(false);
 
   const handleSignup = async (e:React.FormEvent) => {

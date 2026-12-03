@@ -7,6 +7,7 @@ import DashboardLayout from '../components/DashboardLayout';
 import AdminRoute from './AdminRoute';
 const NominationsAdmin = lazy(() => import('../pages/admin/NominationsAdmin'));
 const BeauAdmin = lazy(() => import('../pages/beau/BeauAdmin'));
+const CmsPagesAdmin = lazy(() => import('../pages/admin/CmsPagesAdmin'));
 const AdminHome = lazy(() => import('../pages/admin/AdminHome'));
 const AdminCategoryPage = lazy(() => import('../pages/admin/AdminCategoryPage'));
 const AwardSiteContentAdmin = lazy(() => import('../pages/admin/AwardSiteContentAdmin'));
@@ -15,6 +16,7 @@ const CategoriesAdmin = lazy(() => import('../pages/admin/CategoriesAdmin'));
 const ThesesAdmin = lazy(() => import('../pages/admin/ThesesAdmin'));
 const ChaptersAdmin = lazy(() => import('../pages/admin/ChaptersAdmin'));
 const TeamAdmin = lazy(() => import('../pages/admin/TeamAdmin'));
+const LightDesignAdmin = lazy(() => import('../pages/admin/LightDesignAdmin'));
 const SiteSettingsAdmin = lazy(() => import('../pages/admin/SiteSettingsAdmin'));
 const ScaleWorldsAdmin = lazy(() => import('../pages/admin/ScaleWorldsAdmin'));
 const PartnerLogosAdmin = lazy(() => import('../pages/admin/PartnerLogosAdmin'));
@@ -30,6 +32,7 @@ export default function AdminRoutes() {
     <Route path="/admin" element={<AdminRoute><Navigation /><DashboardLayout /></AdminRoute>}>
       <Route index element={<AdminHome />} />
       <Route path="beau" element={<BeauAdmin />} />
+      <Route path="content/pages" element={<CmsPagesAdmin />} />
       <Route path="content" element={<AdminCategoryPage title="Content" />} />
       <Route path="members" element={<AdminCategoryPage title="Members" />} />
       <Route path="experiences" element={<AdminCategoryPage title="Experiences" />} />
@@ -53,7 +56,8 @@ export default function AdminRoutes() {
       <Route path="experiences/custom" element={<CustomExpeditionInquiriesAdmin />} />
       <Route path="messaging/conversations" element={<ConversationsAdmin />} />
       <Route path="messaging/contact" element={<ContactMessagesAdmin />} />
-      <Route path="settings/design" element={<SiteSettingsAdmin />} />
+      <Route path="settings/design" element={<LightDesignAdmin />} />
+      <Route path="settings/legacy-design" element={<SiteSettingsAdmin />} />
       <Route path="*" element={<Navigate to="/admin" replace />} />
     </Route>
   );
