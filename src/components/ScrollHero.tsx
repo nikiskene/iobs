@@ -12,6 +12,7 @@ export default function ScrollHero() {
  const { get, translate: tr } = useAwardSiteContent();
  const hero = get('light_hero'), principles = get('light_principles'), scaleCopy = get('light_scale');
  const [scale, setScale] = useState(0);
+ const heroSentences = (hero?.body || '').split(/(?<=[.!?؟。])\s+/u);
  const beyond = get('light_beyond_label');
  const currentScale = get(`hero_${['me','community','team','company','country','world','universe'][scale]}`);
  const root = useRef<HTMLDivElement>(null);
@@ -51,7 +52,7 @@ export default function ScrollHero() {
         <div className="light-opening-copy">
           <p className="light-eyebrow">{hero?.label}</p>
           <h1>{hero?.headline}</h1>
-          <div className="light-opening-bottom"><p>{hero?.body}</p><a className="light-link" href="#principles">{hero?.subheadline}</a></div>
+          <div className="light-opening-bottom"><p>{heroSentences.map((sentence,index)=><span className="scroll-hero-sentence" key={index}>{sentence}{index < heroSentences.length-1 ? ' ' : ''}</span>)}</p><a className="light-link" href="#principles">{hero?.subheadline}</a></div>
         </div>
       </section>
   </>,

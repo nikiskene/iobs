@@ -27,7 +27,15 @@ export default function SeamlessWaves({ source, image, startOnScroll = false }: 
     let active = 0, transitioning = false, disposed = false, frame = 0;
     const [first, second] = clips.current;
     if (!first || !second) return;
-    const start = () => { if (desired.current) void first.play().catch(() => { if (!disposed) { desired.current = false; setPlaying(false); } }); };
+    const start = () => {
+      if (!desired.current) return;
+      void first.play().catch(() => { if (!disposed) { desired.current = false; setPlaying(false); } });
+      // Mobile browsers often ignore preload for an unplayed video. Warm its
+      // decoder during the same gesture, without interrupting an active blend.
+      void second.play().then(() => {
+        if (!disposed && !transitioning && active === 0) { second.pause(); second.currentTime = 0; }
+      }).catch(() => {});
+    };
     start();
     const beginOnScroll = (event: Event) => {
       if (!startOnScroll || manualChoice.current || desired.current || document.hidden) return;
@@ -44,26 +52,29 @@ export default function SeamlessWaves({ source, image, startOnScroll = false }: 
     };
     const scrollEvents = ['wheel','touchmove','keydown','scroll'] as const;
     if (startOnScroll) scrollEvents.forEach(name => window.addEventListener(name, beginOnScroll, {passive:true}));
+    const compactViewport = matchMedia('(max-width: 899px)');
     const tick = () => {
       const current = clips.current[active]!, next = clips.current[1 - active]!;
       if (desired.current && !document.hidden && Number.isFinite(current.duration) && current.duration > 1) {
-        const overlap = Math.min(1.6, current.duration / 4);
+        const compact = compactViewport.matches;
+        const overlap = Math.min(compact ? 2 : 1.6, current.duration / (compact ? 3 : 4));
         const remaining = current.duration - current.currentTime;
-        if (!transitioning && remaining <= overlap && next.readyState >= 3) {
+        if (!transitioning && remaining <= overlap) {
           transitioning = true;
           next.currentTime = 0;
           void next.play().catch(() => { transitioning = false; });
         }
         if (transitioning && !next.paused) {
-          const mix = Math.min(next.currentTime / overlap, 1);
+          const linear = Math.min(next.currentTime / overlap, 1);
+          const mix = compact ? linear * linear * (3 - 2 * linear) : linear;
           // Incoming video is on top; current remains opaque underneath it.
           current.style.zIndex = '0'; next.style.zIndex = '1';
           current.style.opacity = '1'; next.style.opacity = String(mix);
-          if (mix >= 1 || current.ended) {
+          if (mix >= 1) {
             current.style.opacity = '0'; current.pause(); current.currentTime = 0;
             active = 1 - active; transitioning = false;
           }
-        } else if (current.ended) { current.currentTime = 0; void current.play().catch(() => {}); }
+        } // Keep the outgoing final frame until a delayed decoder finishes its blend.
       }
       frame = requestAnimationFrame(tick);
     };
