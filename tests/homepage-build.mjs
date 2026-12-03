@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+const html = await readFile('dist/index.html', 'utf8');
+assert.match(html, /id="root" data-prerendered="home"/);
+assert.match(html, /<h1>[^<]+<\/h1>/);
+assert.match(html, /<main id="main-content"/);
+assert.match(html, /src="\/assets\/homepage-preview-waves-[^\"]+\.webp"/);
+assert(!html.includes('/src/assets/'), 'Prerendered images must use published assets');
+assert(!html.includes('<video'), 'First screen must not request the movie before a gesture');
+const content = html.match(/<script id="iobs-public-content" type="application\/json">([^<]*)<\/script>/);
+assert(content, 'Public CMS snapshot must be inert JSON');
+const rows = JSON.parse(content[1]);
+assert(Array.isArray(rows) && rows.every(row => row.locale === 'en' && typeof row.content_key === 'string'));
+assert(!html.includes('fonts.googleapis.com'), 'Homepage fonts must not need Google stylesheet round trips');
+const manifest = JSON.parse(await readFile('dist/.vite/manifest.json', 'utf8'));
+const entry = manifest['index.html'];
+const initialSources = new Set();
+function collect(key) { if (initialSources.has(key)) return; initialSources.add(key); (manifest[key]?.imports || []).forEach(collect); }
+collect('index.html');
+const secondary = Object.entries(manifest).find(([,chunk]) => chunk.name === 'SecondaryRoutes' && chunk.isDynamicEntry);
+assert(secondary, 'Secondary route group must have its own dynamic chunk');
+assert(!initialSources.has(secondary[0]), 'Secondary routes must stay deferred');
+assert(entry.file);
+console.log('Rendered CMS homepage, inert snapshot, resolved assets, gesture-only video, local fonts and deferred secondary routes passed.');

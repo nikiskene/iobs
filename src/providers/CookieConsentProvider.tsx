@@ -6,8 +6,8 @@ import CookieConsent from '../components/privacy/CookieConsent';
 
 type Context = { preference: ConsentPreference | null; openSettings: () => void; choose: (analytics:boolean) => void };
 const ConsentContext = createContext<Context>({ preference:null, openSettings:()=>{}, choose:()=>{} });
-export function CookieConsentProvider({ children }: { children:ReactNode }) {
-  const [preference,setPreference] = useState(readConsent);
+export function CookieConsentProvider({ children, prerendered = false }: { children:ReactNode; prerendered?:boolean }) {
+  const [preference,setPreference] = useState<ConsentPreference|null>(() => prerendered ? null : readConsent());
   const [settings,setSettings] = useState(false);
   const choose = useCallback((analytics:boolean) => {
     const next = saveConsent(analytics);
@@ -17,6 +17,9 @@ export function CookieConsentProvider({ children }: { children:ReactNode }) {
       if (reload) window.location.reload();
     }
   }, []);
+  useLayoutEffect(() => {
+    if (prerendered) setPreference(readConsent());
+  }, [prerendered]);
   useLayoutEffect(() => {
     initializeConsentDefaults();
     if (preference?.analytics) enableAnalytics();

@@ -18,9 +18,9 @@ type ContentContextValue = { rows: AwardSiteContent[]; get: (key: string) => Awa
 const DEFAULT_ROWS = awardSiteDefaults('en');
 const AwardSiteContentContext = createContext<ContentContextValue>({ rows: DEFAULT_ROWS, get: key => DEFAULT_ROWS.find(item => item.content_key === key), translate: value => value });
 
-export function AwardSiteContentProvider({ children }: { children: ReactNode }) {
+export function AwardSiteContentProvider({ children, initialRows = [] }: { children: ReactNode; initialRows?: AwardSiteContent[] }) {
   const { locale } = useLocale();
-  const [stored, setStored] = useState<AwardSiteContent[]>([]);
+  const [stored, setStored] = useState<AwardSiteContent[]>(initialRows);
   useEffect(() => {
     let active = true;
     const refresh = () => {

@@ -1,3 +1,4 @@
+import { useNearViewport } from '../hooks/useNearViewport';
 import ResponsivePublicImage from '../components/ResponsivePublicImage';
 import { listAcknowledgements } from '../lib/listAcknowledgements';
 import CmsSections from '../components/CmsSections';
@@ -19,8 +20,11 @@ export default function LightHomePage() {
   const invitation = get('light_invitation');
   const [items, setItems] = useState<AcknowledgementNomination[]>([]);
   const [storyState, setStoryState] = useState<'loading'|'ready'|'error'>('loading');
-  const { chapters, loading, error } = usePublicChapters();
+  const storySection = useNearViewport<HTMLElement>('500px');
+  const chapterSection = useNearViewport<HTMLElement>('500px');
+  const { chapters, loading, error } = usePublicChapters(false, chapterSection.isNear);
   useEffect(() => {
+    if (!storySection.isNear) return;
     let live = true;
     void listAcknowledgements(0, 4).then(({ data, error }) => {
       if (!live) return;
@@ -28,7 +32,7 @@ export default function LightHomePage() {
       else { setItems(data || []); setStoryState('ready'); }
     });
     return () => { live = false; };
-  }, []);
+  }, [storySection.isNear]);
   return <InstituteShell>
     <main id="main-content" className="light-home">
       <ScrollHero />
@@ -37,7 +41,7 @@ export default function LightHomePage() {
         <p className="light-eyebrow">{principle.label}</p>
         <div><h2>{principle.headline}</h2><div className="light-two-notes"><p>{principle.subheadline}</p><p>{principle.body}</p></div></div>
       </section>}
-      {stories?.is_active && <section data-cms-key="light_stories" id="recognition" data-light-chapter className="light-section light-recognition">
+      {stories?.is_active && <section ref={storySection.ref} data-cms-key="light_stories" id="recognition" data-light-chapter className="light-section light-recognition">
         <div className="light-section-head"><p className="light-eyebrow">{stories.label}</p><h2>{stories.headline}</h2><p>{stories.body}</p></div>
         {storyState === 'loading' && <p role="status">{tr('Loading acknowledgements…')}</p>}
         {storyState === 'error' && <p role="status">{tr('Acknowledgements could not be loaded. Please try again shortly.')}</p>}
@@ -50,7 +54,7 @@ export default function LightHomePage() {
         </article>)}</div>
         <Link className="light-link" to="/acknowledgement">{stories.subheadline}</Link>
       </section>}
-      {chapterCopy?.is_active && <section data-cms-key="light_chapters" id="chapters" data-light-chapter className="light-section light-chapters">
+      {chapterCopy?.is_active && <section ref={chapterSection.ref} data-cms-key="light_chapters" id="chapters" data-light-chapter className="light-section light-chapters">
         <div className="light-section-head"><p className="light-eyebrow">{chapterCopy.label}</p><h2>{chapterCopy.headline}</h2><p>{chapterCopy.body}</p></div>
         {loading && <p role="status">{tr('Loading chapters…')}</p>}
         {error && <p role="status">{tr('We couldn’t load chapters. Please try again shortly.')}</p>}
