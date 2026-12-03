@@ -76,3 +76,15 @@ revealed on expansion; their copy remains in the CMS. Four smaller story cards
 show two preview lines and a ray disclosure. The seven impact rays share one row,
 with rotated labels on phones. Footer link groups use native disclosures and the
 copyright/cookies/edition controls share a row. Other page content is retained.
+
+## Scroll sequence
+
+On desktop (900px and wider with motion enabled), a single pinned ocean film
+supports three scroll-driven scenes: measure, principles and scale. The film is
+paused initially and starts on the first scroll; its manual pause/play control
+remains available. Scene text fades out before the next scene fades in. The left
+navigator's marker moves with scroll progress and its links jump to each scene.
+The ray scene holds before ordinary scrolling resumes into the motto and other
+light sections. Inactive scenes are inert and hidden from assistive navigation.
+Small screens and reduced-motion preferences use a normal document sequence;
+reduced motion also removes the videos. Navigation labels remain CMS editable.

@@ -8,13 +8,14 @@ import waves from '../assets/homepage-preview-waves.mp4';
  * Both decoders are ready before the first crossfade; the incoming clip keeps
  * playing after the transition, so there is no reset at the visible boundary.
  */
-export default function SeamlessWaves({ source, image }: { source?: string; image?: string }) {
+export default function SeamlessWaves({ source, image, startOnScroll = false }: { source?: string; image?: string; startOnScroll?: boolean }) {
   const { translate: tr } = useAwardSiteContent();
   const clips = useRef<(HTMLVideoElement | null)[]>([]);
   const [motion, setMotion] = useState(false);
-  const [playing, setPlaying] = useState(true);
+  const [playing, setPlaying] = useState(!startOnScroll);
   const [failed, setFailed] = useState(false);
-  const desired = useRef(true);
+  const desired = useRef(!startOnScroll);
+  const interacted = useRef(false);
   useEffect(() => {
     const preference = matchMedia('(prefers-reduced-motion: reduce)');
     const update = () => setMotion(!preference.matches);
@@ -28,6 +29,11 @@ export default function SeamlessWaves({ source, image }: { source?: string; imag
     if (!first || !second) return;
     const start = () => { if (desired.current) void first.play().catch(() => { if (!disposed) { desired.current = false; setPlaying(false); } }); };
     start();
+    const beginOnScroll = () => {
+      if (!startOnScroll || interacted.current || scrollY < 2) return;
+      interacted.current = true; desired.current = true; setPlaying(true); start();
+    };
+    if (startOnScroll) window.addEventListener('scroll', beginOnScroll, {passive:true});
     const tick = () => {
       const current = clips.current[active]!, next = clips.current[1 - active]!;
       if (desired.current && !document.hidden && Number.isFinite(current.duration) && current.duration > 1) {
@@ -59,10 +65,10 @@ export default function SeamlessWaves({ source, image }: { source?: string; imag
       });
     };
     document.addEventListener('visibilitychange', visibility);
-    return () => { disposed = true; cancelAnimationFrame(frame); document.removeEventListener('visibilitychange', visibility); clips.current.forEach(clip => clip?.pause()); };
-  }, [motion, failed, source]);
+    return () => { disposed = true; window.removeEventListener('scroll', beginOnScroll); cancelAnimationFrame(frame); document.removeEventListener('visibilitychange', visibility); clips.current.forEach(clip => clip?.pause()); };
+  }, [motion, failed, source, startOnScroll]);
   const toggle = () => {
-    desired.current = !desired.current; setPlaying(desired.current);
+    interacted.current = true; desired.current = !desired.current; setPlaying(desired.current);
     clips.current.forEach(clip => {
       if (!clip) return;
       if (!desired.current) clip.pause();
@@ -72,7 +78,7 @@ export default function SeamlessWaves({ source, image }: { source?: string; imag
   return <div className="light-waves">
     <img src={image || poster} alt="" fetchPriority="high" />
     {motion && !failed && [0, 1].map(index => <video key={`${source}-${index}`} ref={node => { clips.current[index] = node; }}
-      src={source || waves} muted playsInline preload="auto" aria-hidden="true"
+      src={source || waves} poster={image || poster} muted playsInline preload="auto" aria-hidden="true"
       style={{ opacity: index === 0 ? 1 : 0 }} onError={() => setFailed(true)} />)}
     {motion && !failed && <button className="light-video-toggle" type="button" onClick={toggle} aria-label={tr(playing ? 'Pause waves video' : 'Play waves video')}>
       {playing ? <Pause size={18} /> : <Play size={18} />}<span>{tr(playing ? 'Pause' : 'Play')}</span>

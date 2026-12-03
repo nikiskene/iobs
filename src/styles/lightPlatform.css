@@ -324,3 +324,78 @@ html[dir='rtl'] .iobs-light .institute-mobile-nav :is(a,button) { text-align:rig
  .light-scale-options .light-ray-label strong { font-size:20px; }
 }
 .light-scale-options .light-ray-label>span { writing-mode:horizontal-tb; transform:none; max-height:none; }
+/* One pinned film, three scroll-driven editorial scenes; native scrolling stays intact. */
+.scroll-hero { position:relative; width:100vw; margin-inline:calc((100% - 100vw)/2); }
+.scroll-hero.is-enhanced { height:440svh; margin-top:-104px; }
+.scroll-hero-stage { position:relative; isolation:isolate; }
+.is-enhanced .scroll-hero-stage { position:sticky; top:0; height:100svh; }
+.scroll-hero-film { position:absolute; inset:0; z-index:-2; }
+.scroll-hero-film::after { content:''; position:absolute; inset:0; z-index:2; pointer-events:none; background:linear-gradient(90deg,#0e201cbd,#0e201c55 80%),linear-gradient(0deg,#0e201c70,transparent 55%); }
+.scroll-scene-anchor { position:absolute; inset-inline-start:0; width:1px; height:1px; scroll-margin-top:-110px; }
+.scroll-scenes { position:relative; max-width:1680px; height:100%; margin:auto; }
+.is-enhanced .scroll-scene { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; padding:60px 70px 150px 180px; will-change:opacity,transform; }
+.scroll-intro { max-width:900px; color:#fff; }
+.scroll-intro h1 { font-size:clamp(62px,6.6vw,112px); line-height:.97; margin:20px 0 34px; max-width:860px; }
+.scroll-intro .light-eyebrow,.scroll-intro .light-link,.scroll-intro .light-opening-bottom p { color:#fff; }
+.scroll-intro .light-opening-bottom { margin:0; padding:0; max-width:500px; }
+.scroll-intro .light-opening-copy { padding:0; }
+.scroll-intro .light-link { border-color:#ffffff80; }
+.scroll-scene-nav { position:absolute; top:42%; inset-inline-start:24px; width:140px; z-index:8; display:grid; gap:0; }
+.scroll-scene-nav a { position:relative; color:#ffffffa8; font-size:12px; text-decoration:none; min-height:50px; display:flex; align-items:center; gap:8px; padding-inline-start:14px; }
+.scroll-scene-nav a>span { font-size:10px; opacity:.65; }
+.scroll-scene-nav a[aria-current] { color:#fff; }
+.scroll-nav-track { position:absolute; inset-inline-start:0; top:20px; height:110px; width:1px; background:#ffffff40; }
+.scroll-nav-track i { position:absolute; top:0; left:-2px; display:block; width:5px; height:10px; border-radius:3px; background:#fff; will-change:transform; }
+.is-enhanced .scroll-scene .light-section { padding:0; margin:0; border:0; background:transparent; color:white; }
+.is-enhanced .scroll-scene .light-section-head { display:block; margin-bottom:30px; }
+.is-enhanced .scroll-scene .light-section-head h2 { font-size:clamp(38px,4vw,64px); max-width:1000px; }
+.is-enhanced .scroll-scene .light-eyebrow { color:#fff; font-size:12px; margin:0 0 16px; }
+.is-enhanced .scroll-scene .light-section-head>p:last-child { color:#ffffffe0; margin:16px 0 0; font-size:16px; }
+.is-enhanced .scroll-scene .light-principles-list { gap:16px; }
+.is-enhanced .scroll-scene .light-principle-row { border-color:#ffffff55; }
+.is-enhanced .scroll-scene .light-principle-row summary { min-height:215px; }
+.is-enhanced .scroll-scene .light-question-design { font-size:clamp(15px,1.4vw,24px); }
+.is-enhanced .scroll-scene .light-question-design strong { font-size:clamp(28px,3.2vw,52px); }
+.is-enhanced .scroll-scene .light-question-contrast { color:#ffffffe0; }
+.is-enhanced .scroll-scene .light-expand { color:#fff; border-color:#ffffff80; }
+.is-enhanced .scroll-scene .light-principle-answer { color:var(--ink); background:var(--paper); padding:16px; max-height:27svh; overflow:auto; border:0; font-size:14px; }
+.is-enhanced .scroll-scene .light-scale-options button { background:#faf9f5e8; color:var(--ink); border-color:#ffffff60; }
+.is-enhanced .scroll-scene .light-scale-options button[aria-pressed='true'] { background:var(--accent); color:#fff; }
+.is-enhanced .scroll-scene .light-scale-response { margin-top:28px; gap:40px; }
+.is-enhanced .scroll-scene .light-scale-response h3 { font-size:clamp(30px,3vw,48px); }
+.is-enhanced .scroll-scene .light-scale-response p { color:#ffffffe0; font-size:15px; }
+.scroll-hero-claim { position:absolute; bottom:130px; inset-inline-start:max(180px,calc((100vw - 1320px)/2)); margin:0; padding:3px 10px; color:var(--ink); background:var(--paper); font-size:15px; line-height:1.2; max-width:calc(100% - 260px); z-index:5; }
+.scroll-hero-next { position:absolute; bottom:40px; inset-inline-start:50%; transform:translateX(-50%); color:#fff; font-size:12px; text-decoration:none; display:flex; align-items:center; gap:12px; z-index:5; }
+.scroll-hero-film .light-video-toggle { bottom:130px; right:28px; }
+.is-static .scroll-scene-nav { display:none; }
+.is-static .scroll-hero-film { height:80svh; }
+.is-static .scroll-scene-0 { min-height:80svh; padding:50px 22px 110px; display:flex; align-items:center; }
+.is-static .scroll-intro h1 { font-size:clamp(46px,8vw,76px); }
+.is-static .scroll-scene:not(:first-child) { padding:0 22px; background:var(--paper); }
+.is-static .scroll-scene .light-scale { margin-inline:-22px; padding-inline:22px; }
+.is-static .scroll-hero-claim { top:calc(80svh - 65px); bottom:auto; inset-inline-start:22px; max-width:calc(100% - 96px); font-size:13px; }
+.is-static .scroll-hero-film .light-video-toggle { bottom:32px; right:22px; }
+.is-static .scroll-hero-next { display:none; }
+@media(min-width:1900px) { .scroll-scene-nav { inset-inline-start:38px; width:150px; } }
+@media(max-height:760px) and (min-width:900px) {
+ .is-enhanced .scroll-scene { padding-top:30px; padding-bottom:110px; }
+ .is-enhanced .scroll-scene .light-section-head h2 { font-size:38px; }
+ .is-enhanced .scroll-scene .light-section-head>p:last-child { display:none; }
+ .is-enhanced .scroll-scene .light-principle-row summary { min-height:175px; padding-top:12px; }
+ .is-enhanced .scroll-scene .light-question-design { min-height:85px; }
+ .is-enhanced .scroll-scene .light-question-contrast { margin-top:8px; }
+ .is-enhanced .scroll-scene .light-principle-answer { max-height:22svh; }
+ .scroll-hero-claim,.scroll-hero-film .light-video-toggle { bottom:70px; }
+ .scroll-hero-next { bottom:24px; }
+}
+html[dir='rtl'] .is-enhanced .scroll-scene { padding-inline:180px 70px; }
+@media(prefers-reduced-motion:reduce) { .scroll-hero-next { display:none; } }
+
+@media(max-height:650px) and (min-width:900px) {
+ .is-enhanced .scroll-scene-0 { padding-top:110px; padding-bottom:100px; }
+ .scroll-intro h1 { font-size:48px; margin-block:14px 20px; }
+ .scroll-intro .light-opening-bottom p { font-size:16px; margin-bottom:12px; }
+}
+
+.is-enhanced .scroll-scenes,.is-enhanced .scroll-scene { pointer-events:none; }
+.is-enhanced .scroll-scene[aria-hidden='false'] section { pointer-events:auto; }

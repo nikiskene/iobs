@@ -18,6 +18,7 @@ const sections = [
   ['light_footer', 'light_global', 'Institute of Beautiful Success', 'A better world, one Beautiful Success at a time.', null, null],
   ['light_navigation', 'light_navigation', 'The Institute', 'Principles', 'Acknowledgements', 'Chapters'],
   ['light_navigation_more', 'light_navigation', 'Insights', 'Contact', 'Log in', 'Menu'],
+  ['light_scene_navigation', 'light_navigation', 'measure', 'principles', 'scale', 'Scroll to explore'],
 ] as const;
 
 export const LIGHT_NAV = [
@@ -42,6 +43,7 @@ const arabic: Record<string, (string | null)[]> = {
  light_footer:['معهد النجاح الجميل','عالم أفضل، نجاح جميل واحداً تلو الآخر.',null,null],
  light_navigation:['المعهد','المبادئ','التقدير','الفروع'],
  light_navigation_more:['رؤى','تواصل','تسجيل الدخول','القائمة'],
+ light_scene_navigation:['المقياس','المبادئ','النطاق','مرر للاستكشاف'],
 };
 export function translateLightText(text: string): string {
  for (const [key,,...copy] of sections) {

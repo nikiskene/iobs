@@ -370,6 +370,41 @@
     "context": "src/components/institute/InstituteHeader.tsx"
   },
   {
+    "key": "page_text_15016616827978628467",
+    "source": "measure",
+    "context": "src/components/ScrollHero.tsx"
+  },
+  {
+    "key": "page_text_d47d7cb0e4f8fd2be5ee",
+    "source": "More",
+    "context": "src/components/ScrollHero.tsx"
+  },
+  {
+    "key": "page_text_efa1e1aa62f79fc3d11d",
+    "source": "Page chapters",
+    "context": "src/components/ScrollHero.tsx"
+  },
+  {
+    "key": "page_text_64b218956223eb12d13e",
+    "source": "principles",
+    "context": "src/components/ScrollHero.tsx"
+  },
+  {
+    "key": "page_text_f469802a31447f90d6a0",
+    "source": "scale",
+    "context": "src/components/ScrollHero.tsx"
+  },
+  {
+    "key": "page_text_1e7edbcb60a52a569a04",
+    "source": "Scale of impact",
+    "context": "src/components/ScrollHero.tsx"
+  },
+  {
+    "key": "page_text_fc0c791c8278db9679fc",
+    "source": "Scroll to explore",
+    "context": "src/components/ScrollHero.tsx"
+  },
+  {
     "key": "page_text_0d8e0047fddce73e8fdf",
     "source": "Beautiful impact.",
     "context": "src/pages/acknowledgement/AcknowledgementPage.tsx"
@@ -775,28 +810,8 @@
     "context": "src/pages/LightHomePage.tsx"
   },
   {
-    "key": "page_text_d47d7cb0e4f8fd2be5ee",
-    "source": "More",
-    "context": "src/pages/LightHomePage.tsx"
-  },
-  {
-    "key": "page_text_efa1e1aa62f79fc3d11d",
-    "source": "Page chapters",
-    "context": "src/pages/LightHomePage.tsx"
-  },
-  {
     "key": "page_text_f585646683ea3de00bdc",
     "source": "Ray of impact",
-    "context": "src/pages/LightHomePage.tsx"
-  },
-  {
-    "key": "page_text_1e7edbcb60a52a569a04",
-    "source": "Scale of impact",
-    "context": "src/pages/LightHomePage.tsx"
-  },
-  {
-    "key": "page_text_dfb2590c47a8b9c448f1",
-    "source": "Scales of impact",
     "context": "src/pages/LightHomePage.tsx"
   },
   {
@@ -812,6 +827,11 @@
   {
     "key": "page_text_50cd219cc073719e463f",
     "source": "Explore acknowledgements",
+    "context": "src/pages/LightPrinciplesPage.tsx"
+  },
+  {
+    "key": "page_text_dfb2590c47a8b9c448f1",
+    "source": "Scales of impact",
     "context": "src/pages/LightPrinciplesPage.tsx"
   },
   {
