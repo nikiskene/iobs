@@ -36,7 +36,7 @@ export default function SeamlessWaves({ source, image, startOnScroll = false }: 
       if (event instanceof KeyboardEvent) {
         if (!['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(event.key)
           || event.metaKey || event.ctrlKey || event.altKey
-          || (event.target instanceof Element && event.target.closest('input,textarea,select,[contenteditable="true"]'))) return;
+          || (event.target instanceof Element && event.target.closest('input,textarea,select,button,a,summary,[role="button"],[contenteditable="true"]'))) return;
       }
       // Start on the gesture itself, before the document has moved. If playback
       // is temporarily rejected, the next gesture can retry; manual pause wins.
