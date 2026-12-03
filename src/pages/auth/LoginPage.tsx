@@ -1,3 +1,4 @@
+import { useEditablePageCopy } from '../../hooks/useEditablePageCopy';
 // src/pages/auth/LoginPage.tsx
 import { useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
@@ -17,7 +18,7 @@ export default function LoginPage() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { locale } = useLocale();
-  const copy = COPY[locale];
+  const copy = useEditablePageCopy(COPY[locale]);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");

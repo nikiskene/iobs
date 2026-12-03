@@ -29,3 +29,9 @@ playwright-report/
 # Institutional seed content must never enter the public repository.
 **/beau_seed.sql
 **/beau-supabase-release.sql
+
+# Local-only platform configuration and simulator outputs.
+apps/ios/Config.local.xcconfig
+apps/ios/build/
+apps/ios/.build/
+**/xcuserdata/

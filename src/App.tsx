@@ -1,3 +1,4 @@
+import LightTheme from './components/LightTheme';
 // src/App.tsx
 
 import { CookieConsentProvider } from './providers/CookieConsentProvider';
@@ -10,13 +11,13 @@ import ScrollToTop from './routes/ScrollToTop';
 
 export default function App() {
   return (
-    <BrowserRouter><CookieConsentProvider>
+    <BrowserRouter><LightTheme><CookieConsentProvider>
       <ScrollToTop />
       <ImpactScaleProvider><NominationModeProvider>
         <Suspense fallback={<div className="route-loader" aria-label="Loading" />}>
           <AppRoutes />
         </Suspense>
       </NominationModeProvider></ImpactScaleProvider>
-    </CookieConsentProvider></BrowserRouter>
+    </CookieConsentProvider></LightTheme></BrowserRouter>
   );
 }

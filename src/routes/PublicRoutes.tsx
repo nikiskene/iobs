@@ -5,12 +5,13 @@ import { Navigate, Route } from 'react-router-dom';
 import PublicLayout from './PublicLayout';
 
 import InstitutePublicFrame from '../components/institute/InstitutePublicFrame';
-import HomeV3Page from '../pages/HomeV3Page';
+import LightHomePage from '../pages/LightHomePage';
 
 const HomePreviewPage = lazy(() => import('../pages/HomePreviewPage'));
-const PrinciplesPreviewPage = lazy(() => import('../pages/HomePreviewPage').then(module => ({ default: module.PrinciplesPreviewPage })));
+const PrinciplesPreviewPage = lazy(() => import('../pages/LightPrinciplesPage'));
 
 
+const NotFoundPage = lazy(() => import('../pages/NotFoundPage'));
 const ChaptersPage = lazy(() => import('../pages/public/ChaptersPage'));
 const TeamPage = lazy(() => import('../pages/public/TeamPage'));
 const AboutPage = lazy(() => import('../pages/public/AboutPage'));
@@ -45,7 +46,8 @@ const WaiverTermsPage = lazy(() => import('../pages/public/WaiverTermsPage'));
 export default function PublicRoutes() {
   return (
     <>
-      <Route path="/" element={<HomeV3Page />} />
+      <Route path="/" element={<LightHomePage />} />
+      <Route path="/b1" element={<Navigate to="/" replace />} />
       <Route path="/b" element={<HomePreviewPage />} />
       <Route path="/principles" element={<PrinciplesPreviewPage />} />
 
@@ -163,6 +165,7 @@ export default function PublicRoutes() {
       />
 
       <Route path="/login" element={<InstitutePublicFrame><LoginPage /></InstitutePublicFrame>} />
+      <Route path="*" element={<NotFoundPage />} />
       <Route path="/reset-password" element={<InstitutePublicFrame><ResetPasswordPage /></InstitutePublicFrame>} />
     </>
   );

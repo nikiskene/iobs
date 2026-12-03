@@ -1,0 +1,1392 @@
+[
+  {
+    "key": "page_text_10cd6020adfabe8ff7d2",
+    "source": "Community vote",
+    "context": "src/components/acknowledgement/VoteButtons.tsx"
+  },
+  {
+    "key": "page_text_a9549d7d06368d83960c",
+    "source": "Not yet",
+    "context": "src/components/acknowledgement/VoteButtons.tsx"
+  },
+  {
+    "key": "page_text_be91940b79f469101df9",
+    "source": "Support",
+    "context": "src/components/acknowledgement/VoteButtons.tsx"
+  },
+  {
+    "key": "page_text_f4d395f0c1241565bafc",
+    "source": "Basic needs",
+    "context": "src/components/awards/AwardMethodSections.tsx"
+  },
+  {
+    "key": "page_text_6b4834b0459ebb349c9e",
+    "source": "Beautiful Success = Identity × Choices × Speed",
+    "context": "src/components/awards/AwardMethodSections.tsx"
+  },
+  {
+    "key": "page_text_c9af3ce031e02a8167de",
+    "source": "Beautiful Success begins with who we choose to become, what we choose to do and how we choose to pursue it.",
+    "context": "src/components/awards/AwardMethodSections.tsx"
+  },
+  {
+    "key": "page_text_7fdb641c50a30cdd925c",
+    "source": "Beautiful Success scales individual needs into collective growth - from what we require to what we can offer.",
+    "context": "src/components/awards/AwardMethodSections.tsx"
+  },
+  {
+    "key": "page_text_8bead7ad4e7061da78a0",
+    "source": "Belonging",
+    "context": "src/components/awards/AwardMethodSections.tsx"
+  },
+  {
+    "key": "page_text_2f75b64ac9163e816311",
+    "source": "Choices",
+    "context": "src/components/awards/AwardMethodSections.tsx"
+  },
+  {
+    "key": "page_text_8335e4c92c40556ab31f",
+    "source": "Echo",
+    "context": "src/components/awards/AwardMethodSections.tsx"
+  },
+  {
+    "key": "page_text_923b890000fc55c8a259",
+    "source": "Esteem",
+    "context": "src/components/awards/AwardMethodSections.tsx"
+  },
+  {
+    "key": "page_text_c4aa61574b0ebb23902b",
+    "source": "From need to offer",
+    "context": "src/components/awards/AwardMethodSections.tsx"
+  },
+  {
+    "key": "page_text_422bbf7be78abcaa6845",
+    "source": "How fast do we pursue it - and at what cost?",
+    "context": "src/components/awards/AwardMethodSections.tsx"
+  },
+  {
+    "key": "page_text_999f23fcd7bec7075e54",
+    "source": "Identity",
+    "context": "src/components/awards/AwardMethodSections.tsx"
+  },
+  {
+    "key": "page_text_1432897a6136de54f3a8",
+    "source": "Legacy",
+    "context": "src/components/awards/AwardMethodSections.tsx"
+  },
+  {
+    "key": "page_text_438280e0494bdd701fa1",
+    "source": "Momentum",
+    "context": "src/components/awards/AwardMethodSections.tsx"
+  },
+  {
+    "key": "page_text_0f93f33c416fb95121fc",
+    "source": "New focus",
+    "context": "src/components/awards/AwardMethodSections.tsx"
+  },
+  {
+    "key": "page_text_9f4eabcc3ec463d84560",
+    "source": "Philanthropy",
+    "context": "src/components/awards/AwardMethodSections.tsx"
+  },
+  {
+    "key": "page_text_726d11bd5b230253cc5f",
+    "source": "Safety",
+    "context": "src/components/awards/AwardMethodSections.tsx"
+  },
+  {
+    "key": "page_text_ed1c3c9c24bc9cc8fadf",
+    "source": "Self-actualization",
+    "context": "src/components/awards/AwardMethodSections.tsx"
+  },
+  {
+    "key": "page_text_c372fee9b4566b85a592",
+    "source": "Speed",
+    "context": "src/components/awards/AwardMethodSections.tsx"
+  },
+  {
+    "key": "page_text_4e64acc9a9e390001a00",
+    "source": "Success is shaped before it is measured.",
+    "context": "src/components/awards/AwardMethodSections.tsx"
+  },
+  {
+    "key": "page_text_502f530cd6cac9b70a7e",
+    "source": "What do we choose to do with what we have?",
+    "context": "src/components/awards/AwardMethodSections.tsx"
+  },
+  {
+    "key": "page_text_259558508d97e73b7937",
+    "source": "What does beautiful success mean?",
+    "context": "src/components/awards/AwardMethodSections.tsx"
+  },
+  {
+    "key": "page_text_5d5bcf02f632ea6c62be",
+    "source": "What happens beyond needs?",
+    "context": "src/components/awards/AwardMethodSections.tsx"
+  },
+  {
+    "key": "page_text_926ab46f4d6d7b733006",
+    "source": "Who are we becoming?",
+    "context": "src/components/awards/AwardMethodSections.tsx"
+  },
+  {
+    "key": "page_text_e87784a6471e6dba1ef7",
+    "source": "Anything we should know?",
+    "context": "src/components/awards/InvestorDeckRequestModal.tsx"
+  },
+  {
+    "key": "page_text_7d9eb7acb13e24625c40",
+    "source": "Close",
+    "context": "src/components/awards/InvestorDeckRequestModal.tsx"
+  },
+  {
+    "key": "page_text_6e8f5ce327d767c612e8",
+    "source": "Founding Partners",
+    "context": "src/components/awards/InvestorDeckRequestModal.tsx"
+  },
+  {
+    "key": "page_text_56881e12602e58b5eebe",
+    "source": "Request Partnership Deck",
+    "context": "src/components/awards/InvestorDeckRequestModal.tsx"
+  },
+  {
+    "key": "page_text_4f2273f736249aba51ab",
+    "source": "Request received",
+    "context": "src/components/awards/InvestorDeckRequestModal.tsx"
+  },
+  {
+    "key": "page_text_a235b166ce6ca8b53e65",
+    "source": "Request the Partnership Deck.",
+    "context": "src/components/awards/InvestorDeckRequestModal.tsx"
+  },
+  {
+    "key": "page_text_2ece961dbcca0e3aa141",
+    "source": "Six ways to found, advance, amplify, sustain and celebrate Beautiful Success. Tell us who you are and we will send you the full partnership architecture.",
+    "context": "src/components/awards/InvestorDeckRequestModal.tsx"
+  },
+  {
+    "key": "page_text_f2822f1f64a30fc6dddb",
+    "source": "The founding conversation starts here.",
+    "context": "src/components/awards/InvestorDeckRequestModal.tsx"
+  },
+  {
+    "key": "page_text_35abb975e30e36315b66",
+    "source": "Your request could not be sent. Please use the main contact form.",
+    "context": "src/components/awards/InvestorDeckRequestModal.tsx"
+  },
+  {
+    "key": "page_text_a12c1d5c96f36f301322",
+    "source": "Your request is in the Institute inbox. We will send the partnership deck personally.",
+    "context": "src/components/awards/InvestorDeckRequestModal.tsx"
+  },
+  {
+    "key": "page_text_7b6fee82f192f9a692fe",
+    "source": "Chapter Head",
+    "context": "src/components/chapters/ChapterCard.tsx"
+  },
+  {
+    "key": "page_text_c5ef7e343a7d2e9dc54a",
+    "source": "Email chapter",
+    "context": "src/components/chapters/ChapterCard.tsx"
+  },
+  {
+    "key": "page_text_df9110b56fb13e1d343d",
+    "source": "Upcoming events",
+    "context": "src/components/chapters/ChapterCard.tsx"
+  },
+  {
+    "key": "page_text_6819fe63655b88f95d1f",
+    "source": "A curated field study for companies, governments and institutions that need to understand what is changing before it becomes obvious.",
+    "context": "src/components/experiences/ExperienceCard.tsx"
+  },
+  {
+    "key": "page_text_041a7b9f76cbad8c9108",
+    "source": "Build your own expedition.",
+    "context": "src/components/experiences/ExperienceCard.tsx"
+  },
+  {
+    "key": "page_text_b78f0ddb500f2361d663",
+    "source": "Design an expedition →",
+    "context": "src/components/experiences/ExperienceCard.tsx"
+  },
+  {
+    "key": "page_text_4f3e37253ef49c3929bc",
+    "source": "Designed around your question",
+    "context": "src/components/experiences/ExperienceCard.tsx"
+  },
+  {
+    "key": "page_text_4efca0d10c5feb8e9b35",
+    "source": "About",
+    "context": "src/components/Footer.tsx"
+  },
+  {
+    "key": "page_text_21f29224bb655170d51b",
+    "source": "All rights reserved.",
+    "context": "src/components/Footer.tsx"
+  },
+  {
+    "key": "page_text_80dd9677d8dced67a593",
+    "source": "Celebrating a better world, one Beautiful Success at a time.",
+    "context": "src/components/Footer.tsx"
+  },
+  {
+    "key": "page_text_fd30fe681b4b2d9e55f8",
+    "source": "Join",
+    "context": "src/components/Footer.tsx"
+  },
+  {
+    "key": "page_text_e76e2764d73b061ba0db",
+    "source": "Legal / Impressum",
+    "context": "src/components/Footer.tsx"
+  },
+  {
+    "key": "page_text_1044a4c056d0d685bf4f",
+    "source": "Members",
+    "context": "src/components/Footer.tsx"
+  },
+  {
+    "key": "page_text_f11c3f3431e6e5cccab4",
+    "source": "Thesis",
+    "context": "src/components/Footer.tsx"
+  },
+  {
+    "key": "page_text_b0eafdef30da146a9cfb",
+    "source": "Acknowledgement",
+    "context": "src/components/home-v3/RecognitionStrip.tsx"
+  },
+  {
+    "key": "page_text_c9015d53b90846454375",
+    "source": "Acknowledgements",
+    "context": "src/components/home-v3/RecognitionStrip.tsx"
+  },
+  {
+    "key": "page_text_900fc65241560d854143",
+    "source": "Celebrating organizations whose success makes the world better.",
+    "context": "src/components/home-v3/RecognitionStrip.tsx"
+  },
+  {
+    "key": "page_text_a2b19a39d33cf60cc8d5",
+    "source": "Beautiful Success film",
+    "context": "src/components/institute/BeautifulSuccessFilmOverlay.tsx"
+  },
+  {
+    "key": "page_text_2e5b73bd249992c0d2d9",
+    "source": "Close the Beautiful Success film",
+    "context": "src/components/institute/BeautifulSuccessFilmOverlay.tsx"
+  },
+  {
+    "key": "page_text_b47fa176bc080ea68ec9",
+    "source": "Enable sound",
+    "context": "src/components/institute/BeautifulSuccessFilmOverlay.tsx"
+  },
+  {
+    "key": "page_text_c0766a31c376ec6f0449",
+    "source": "Enable sound for the Beautiful Success film",
+    "context": "src/components/institute/BeautifulSuccessFilmOverlay.tsx"
+  },
+  {
+    "key": "page_text_8295e70cfcf45a921edb",
+    "source": "Watch the Beautiful Success film",
+    "context": "src/components/institute/BeautifulSuccessIntro.tsx"
+  },
+  {
+    "key": "page_text_e078bf9ed43c8d3c5eba",
+    "source": "Watch the film",
+    "context": "src/components/institute/BeautifulSuccessIntro.tsx"
+  },
+  {
+    "key": "page_text_92d81334c988fc9f56de",
+    "source": "A shared spirit. A local soul.",
+    "context": "src/components/institute/ChaptersSection.tsx"
+  },
+  {
+    "key": "page_text_425e10cf3ed07f12be94",
+    "source": "Explore our chapters →",
+    "context": "src/components/institute/ChaptersSection.tsx"
+  },
+  {
+    "key": "page_text_d47d7cb0e4f8fd2be5ee",
+    "source": "More",
+    "context": "src/components/institute/ChaptersSection.tsx"
+  },
+  {
+    "key": "page_text_604b1095d77abc36eb69",
+    "source": "Our chapters",
+    "context": "src/components/institute/ChaptersSection.tsx"
+  },
+  {
+    "key": "page_text_c1c224b03cd9bc7b6a86",
+    "source": "Admin",
+    "context": "src/components/institute/InstituteHeader.tsx"
+  },
+  {
+    "key": "page_text_94835ea2fcf775cd77cb",
+    "source": "Inbox",
+    "context": "src/components/institute/InstituteHeader.tsx"
+  },
+  {
+    "key": "page_text_4bfe4811c0c11f335f07",
+    "source": "IOBS Email",
+    "context": "src/components/institute/InstituteHeader.tsx"
+  },
+  {
+    "key": "page_text_a4fe65264ef7dbb38d10",
+    "source": "Language",
+    "context": "src/components/institute/InstituteHeader.tsx"
+  },
+  {
+    "key": "page_text_49616145514e9abf1fc4",
+    "source": "Log out",
+    "context": "src/components/institute/InstituteHeader.tsx"
+  },
+  {
+    "key": "page_text_eb355944b92d10582856",
+    "source": "Main navigation",
+    "context": "src/components/institute/InstituteHeader.tsx"
+  },
+  {
+    "key": "page_text_67ad8ff9ae614c6b8fb2",
+    "source": "My chapter",
+    "context": "src/components/institute/InstituteHeader.tsx"
+  },
+  {
+    "key": "page_text_d696a35bdd1883da07a8",
+    "source": "Profile",
+    "context": "src/components/institute/InstituteHeader.tsx"
+  },
+  {
+    "key": "page_text_74a883a037bc227f9189",
+    "source": "Settings",
+    "context": "src/components/institute/InstituteHeader.tsx"
+  },
+  {
+    "key": "page_text_ac576a66d4563e600314",
+    "source": "Skip to content",
+    "context": "src/components/institute/InstituteHeader.tsx"
+  },
+  {
+    "key": "page_text_c02651240c87b47d3319",
+    "source": "Toggle menu",
+    "context": "src/components/institute/InstituteHeader.tsx"
+  },
+  {
+    "key": "page_text_104ab9213e28e4ff5ba0",
+    "source": "Work",
+    "context": "src/components/institute/InstituteHeader.tsx"
+  },
+  {
+    "key": "page_text_0d8e0047fddce73e8fdf",
+    "source": "Beautiful impact.",
+    "context": "src/pages/acknowledgement/AcknowledgementPage.tsx"
+  },
+  {
+    "key": "page_text_96ab0dba0acadb1c2a64",
+    "source": "Beautiful Success · Acknowledgement",
+    "context": "src/pages/acknowledgement/AcknowledgementPage.tsx"
+  },
+  {
+    "key": "page_text_5dfd03ecc2dec89e5641",
+    "source": "Bring a company’s contribution into view. The first nomination could be yours.",
+    "context": "src/pages/acknowledgement/AcknowledgementPage.tsx"
+  },
+  {
+    "key": "page_text_a3b9a2a15b6440f9f946",
+    "source": "Company nominations",
+    "context": "src/pages/acknowledgement/AcknowledgementPage.tsx"
+  },
+  {
+    "key": "page_text_1d13bc42d63b7534eeb3",
+    "source": "Company website ↗",
+    "context": "src/pages/acknowledgement/AcknowledgementPage.tsx"
+  },
+  {
+    "key": "page_text_47ff3c05efa779a7f8df",
+    "source": "Discover companies making a difference through the principles of Beautiful Success. Share a nomination. Add your vote.",
+    "context": "src/pages/acknowledgement/AcknowledgementPage.tsx"
+  },
+  {
+    "key": "page_text_4b936a7c27527d864f42",
+    "source": "Good companies.",
+    "context": "src/pages/acknowledgement/AcknowledgementPage.tsx"
+  },
+  {
+    "key": "page_text_dbbc07112261b567f57f",
+    "source": "Loading nominations…",
+    "context": "src/pages/acknowledgement/AcknowledgementPage.tsx"
+  },
+  {
+    "key": "page_text_39412a6a335f737749ac",
+    "source": "My submissions",
+    "context": "src/pages/acknowledgement/AcknowledgementPage.tsx"
+  },
+  {
+    "key": "page_text_7699a31cafd7af85bd30",
+    "source": "Newest first · Upvote or downvote",
+    "context": "src/pages/acknowledgement/AcknowledgementPage.tsx"
+  },
+  {
+    "key": "page_text_ecbd91dd111a40795575",
+    "source": "Nominate a company",
+    "context": "src/pages/acknowledgement/AcknowledgementPage.tsx"
+  },
+  {
+    "key": "page_text_a2a2e9e6c94cfd5b2d04",
+    "source": "Nominate a company →",
+    "context": "src/pages/acknowledgement/AcknowledgementPage.tsx"
+  },
+  {
+    "key": "page_text_97927fc62f2f96527156",
+    "source": "Principles in this nomination",
+    "context": "src/pages/acknowledgement/AcknowledgementPage.tsx"
+  },
+  {
+    "key": "page_text_f585646683ea3de00bdc",
+    "source": "Ray of impact",
+    "context": "src/pages/acknowledgement/AcknowledgementPage.tsx"
+  },
+  {
+    "key": "page_text_a63f6c9c258ba9076a5d",
+    "source": "Read the nomination",
+    "context": "src/pages/acknowledgement/AcknowledgementPage.tsx"
+  },
+  {
+    "key": "page_text_f94b170a37cb23005ee2",
+    "source": "Show more companies",
+    "context": "src/pages/acknowledgement/AcknowledgementPage.tsx"
+  },
+  {
+    "key": "page_text_91c661b677ee5f64038f",
+    "source": "Success worth seeing.",
+    "context": "src/pages/acknowledgement/AcknowledgementPage.tsx"
+  },
+  {
+    "key": "page_text_2aa800a5db1134c1239d",
+    "source": "The community’s nominations",
+    "context": "src/pages/acknowledgement/AcknowledgementPage.tsx"
+  },
+  {
+    "key": "page_text_d8b8392e2c542950ca64",
+    "source": "Try again",
+    "context": "src/pages/acknowledgement/AcknowledgementPage.tsx"
+  },
+  {
+    "key": "page_text_8477a9b96200803564a4",
+    "source": "Visit company website",
+    "context": "src/pages/acknowledgement/AcknowledgementPage.tsx"
+  },
+  {
+    "key": "page_text_049b808ee52a28b0be1d",
+    "source": "Votes are community input. The Institute decides which companies receive an acknowledgement.",
+    "context": "src/pages/acknowledgement/AcknowledgementPage.tsx"
+  },
+  {
+    "key": "page_text_1b5789ed7bd93ddee1b3",
+    "source": "Who should be here?",
+    "context": "src/pages/acknowledgement/AcknowledgementPage.tsx"
+  },
+  {
+    "key": "page_text_969ccbd3cf6300ecd5c8",
+    "source": "Email",
+    "context": "src/pages/auth/LoginPage.tsx"
+  },
+  {
+    "key": "page_text_dc8659db6d416dc32fca",
+    "source": "Enter",
+    "context": "src/pages/auth/LoginPage.tsx"
+  },
+  {
+    "key": "page_text_dc2a06f965a30d486079",
+    "source": "Enter the private administration and community behind the Beautiful Success Awards.",
+    "context": "src/pages/auth/LoginPage.tsx"
+  },
+  {
+    "key": "page_text_30c1d8d3e91288930743",
+    "source": "Forgot password?",
+    "context": "src/pages/auth/LoginPage.tsx"
+  },
+  {
+    "key": "page_text_88a669d02e61972c43a9",
+    "source": "Join the Institute",
+    "context": "src/pages/auth/LoginPage.tsx"
+  },
+  {
+    "key": "page_text_33f5ab2d492362b20542",
+    "source": "Not yet a member?",
+    "context": "src/pages/auth/LoginPage.tsx"
+  },
+  {
+    "key": "page_text_49eaa1e106fb955cc1d9",
+    "source": "Opening the door…",
+    "context": "src/pages/auth/LoginPage.tsx"
+  },
+  {
+    "key": "page_text_e7cf3ef4f17c3999a94f",
+    "source": "Password",
+    "context": "src/pages/auth/LoginPage.tsx"
+  },
+  {
+    "key": "page_text_108b06bf8ff08e0000ec",
+    "source": "Private access",
+    "context": "src/pages/auth/LoginPage.tsx"
+  },
+  {
+    "key": "page_text_dfdbca16342fc2310736",
+    "source": "Welcome back.",
+    "context": "src/pages/auth/LoginPage.tsx"
+  },
+  {
+    "key": "page_text_bbda702b4b0324a1fa7a",
+    "source": "Your password",
+    "context": "src/pages/auth/LoginPage.tsx"
+  },
+  {
+    "key": "page_text_71fe31ccd37c3268aebf",
+    "source": "Back to sign in",
+    "context": "src/pages/auth/ResetPasswordPage.tsx"
+  },
+  {
+    "key": "page_text_269630d1b4654da7f76e",
+    "source": "Check your inbox — a reset link is on its way.",
+    "context": "src/pages/auth/ResetPasswordPage.tsx"
+  },
+  {
+    "key": "page_text_5a5fc919d36d5cf6ccea",
+    "source": "Choose a new password.",
+    "context": "src/pages/auth/ResetPasswordPage.tsx"
+  },
+  {
+    "key": "page_text_4001e1abae9b88b7061b",
+    "source": "Enter your email and we'll send you a secure link to choose a new password.",
+    "context": "src/pages/auth/ResetPasswordPage.tsx"
+  },
+  {
+    "key": "page_text_778e46be8775ea9bd6fa",
+    "source": "Enter your new password below to finish resetting your account.",
+    "context": "src/pages/auth/ResetPasswordPage.tsx"
+  },
+  {
+    "key": "page_text_3dd9df4441fb348f669b",
+    "source": "New password",
+    "context": "src/pages/auth/ResetPasswordPage.tsx"
+  },
+  {
+    "key": "page_text_718e3574a96e980ca4cb",
+    "source": "Password updated — you can sign in now.",
+    "context": "src/pages/auth/ResetPasswordPage.tsx"
+  },
+  {
+    "key": "page_text_8b5cfb67a7357b1b4825",
+    "source": "Reset your password.",
+    "context": "src/pages/auth/ResetPasswordPage.tsx"
+  },
+  {
+    "key": "page_text_1a145dd7125ddedc864d",
+    "source": "Save new password",
+    "context": "src/pages/auth/ResetPasswordPage.tsx"
+  },
+  {
+    "key": "page_text_23e39291d6135814ed7c",
+    "source": "Saving…",
+    "context": "src/pages/auth/ResetPasswordPage.tsx"
+  },
+  {
+    "key": "page_text_708c5d67ba8e28180491",
+    "source": "Send reset link",
+    "context": "src/pages/auth/ResetPasswordPage.tsx"
+  },
+  {
+    "key": "page_text_b8ed5279e897be5def6b",
+    "source": "Sending…",
+    "context": "src/pages/auth/ResetPasswordPage.tsx"
+  },
+  {
+    "key": "page_text_3ccd9d6586ef9143f1e1",
+    "source": "Something went wrong. Please try again.",
+    "context": "src/pages/auth/ResetPasswordPage.tsx"
+  },
+  {
+    "key": "page_text_00a83854428060b03deb",
+    "source": "Your new password",
+    "context": "src/pages/auth/ResetPasswordPage.tsx"
+  },
+  {
+    "key": "page_text_89c1eff1951aee9ef270",
+    "source": "A room for the success the future deserves.",
+    "context": "src/pages/awards/AssemblyPage.tsx"
+  },
+  {
+    "key": "page_text_3b544ae0684a6130936a",
+    "source": "Begin a host conversation",
+    "context": "src/pages/awards/AssemblyPage.tsx"
+  },
+  {
+    "key": "page_text_3101b81d5aefae66ca9d",
+    "source": "Designed for significance, not scale.",
+    "context": "src/pages/awards/AssemblyPage.tsx"
+  },
+  {
+    "key": "page_text_a10e4e2c04ed06360fe5",
+    "source": "Dubai is under exploration as the Founding Host City. No host partnership or venue will be announced before it is confirmed.",
+    "context": "src/pages/awards/AssemblyPage.tsx"
+  },
+  {
+    "key": "page_text_56a5a04efb0799097fbc",
+    "source": "Host the inaugural global assembly.",
+    "context": "src/pages/awards/AssemblyPage.tsx"
+  },
+  {
+    "key": "page_text_ea7fc984254a05b10261",
+    "source": "Seven Laureates, one Grand Laureate and the founding voices shaping a more beautiful definition of achievement.",
+    "context": "src/pages/awards/AssemblyPage.tsx"
+  },
+  {
+    "key": "page_text_ae82378ecc782af6f305",
+    "source": "The Inaugural Assembly",
+    "context": "src/pages/awards/AssemblyPage.tsx"
+  },
+  {
+    "key": "page_text_817daaa75b50f5b78e07",
+    "source": "The inaugural assembly is envisioned as an intimate global gathering of approximately 150 builders, jurors, nominators and institutional leaders.",
+    "context": "src/pages/awards/AssemblyPage.tsx"
+  },
+  {
+    "key": "page_text_4a934de29a1c6a0d6178",
+    "source": "We are opening conversations with institutions that can help establish an enduring home for Beautiful Success.",
+    "context": "src/pages/awards/AssemblyPage.tsx"
+  },
+  {
+    "key": "page_text_3f82b8d9bd7b71d0bad2",
+    "source": "A growing global archive of leaders, builders, artists and citizens defining what humanity should celebrate as success.",
+    "context": "src/pages/awards/VoicesPage.tsx"
+  },
+  {
+    "key": "page_text_05d1027297ad6b7d6676",
+    "source": "A success I consider beautiful is…",
+    "context": "src/pages/awards/VoicesPage.tsx"
+  },
+  {
+    "key": "page_text_054e10353b3586529c3b",
+    "source": "Beautiful success is…",
+    "context": "src/pages/awards/VoicesPage.tsx"
+  },
+  {
+    "key": "page_text_2cdb4fe3fd99979378aa",
+    "source": "Contribute a perspective",
+    "context": "src/pages/awards/VoicesPage.tsx"
+  },
+  {
+    "key": "page_text_b330ab21dd8a88ebe20a",
+    "source": "Contributions are invitation-led during the founding phase.",
+    "context": "src/pages/awards/VoicesPage.tsx"
+  },
+  {
+    "key": "page_text_425b3363126fb5cfc503",
+    "source": "Founding Voices",
+    "context": "src/pages/awards/VoicesPage.tsx"
+  },
+  {
+    "key": "page_text_420305cb233676c8f1dd",
+    "source": "Founding voices will be announced here.",
+    "context": "src/pages/awards/VoicesPage.tsx"
+  },
+  {
+    "key": "page_text_4111727ea8be3ae654ed",
+    "source": "Four prompts. One defining conversation.",
+    "context": "src/pages/awards/VoicesPage.tsx"
+  },
+  {
+    "key": "page_text_0ee4a3cca7419dddb3b4",
+    "source": "The Beautiful Success Question",
+    "context": "src/pages/awards/VoicesPage.tsx"
+  },
+  {
+    "key": "page_text_160f6c11c3aa88c267ac",
+    "source": "We need to stop celebrating…",
+    "context": "src/pages/awards/VoicesPage.tsx"
+  },
+  {
+    "key": "page_text_a5472db622ac1d0cf882",
+    "source": "We should begin celebrating…",
+    "context": "src/pages/awards/VoicesPage.tsx"
+  },
+  {
+    "key": "page_text_7b60ba7630a8c4eff5cc",
+    "source": "What does beautiful success mean to you?",
+    "context": "src/pages/awards/VoicesPage.tsx"
+  },
+  {
+    "key": "page_text_64de4c18c5797ee14e5d",
+    "source": "Beautiful Success already exists",
+    "context": "src/pages/HomePreviewPage.tsx"
+  },
+  {
+    "key": "page_text_c9412403e4896c8f81f8",
+    "source": "Explore the principles",
+    "context": "src/pages/HomePreviewPage.tsx"
+  },
+  {
+    "key": "page_text_26c87bb51e6978fe3987",
+    "source": "Footer",
+    "context": "src/pages/HomePreviewPage.tsx"
+  },
+  {
+    "key": "page_text_9d839a93125b73d813e1",
+    "source": "Institute of Beautiful Success",
+    "context": "src/pages/HomePreviewPage.tsx"
+  },
+  {
+    "key": "page_text_4787eaf7c938045fd528",
+    "source": "Legal",
+    "context": "src/pages/HomePreviewPage.tsx"
+  },
+  {
+    "key": "page_text_56360dc6361dfb634e00",
+    "source": "Let’s change what the world celebrates as success.",
+    "context": "src/pages/HomePreviewPage.tsx"
+  },
+  {
+    "key": "page_text_c189840cf7e2d6f6fdee",
+    "source": "Log in",
+    "context": "src/pages/HomePreviewPage.tsx"
+  },
+  {
+    "key": "page_text_29c7f4d51ffbbbd61244",
+    "source": "See all acknowledgements",
+    "context": "src/pages/HomePreviewPage.tsx"
+  },
+  {
+    "key": "page_text_5893f84f266a6647eea4",
+    "source": "The Five Principles",
+    "context": "src/pages/HomePreviewPage.tsx"
+  },
+  {
+    "key": "page_text_1bc6e9072fab0931c825",
+    "source": "The rays describe the different scales at which a contribution can make a difference.",
+    "context": "src/pages/HomePreviewPage.tsx"
+  },
+  {
+    "key": "page_text_87a7b6d718d892f655d8",
+    "source": "The Seven Rays of Impact",
+    "context": "src/pages/HomePreviewPage.tsx"
+  },
+  {
+    "key": "page_text_a6aa105eb1ab46723ed3",
+    "source": "Acknowledgements could not be loaded. Please try again shortly.",
+    "context": "src/pages/LightHomePage.tsx"
+  },
+  {
+    "key": "page_text_8c50bc072a034480f336",
+    "source": "Beautiful Success",
+    "context": "src/pages/LightHomePage.tsx"
+  },
+  {
+    "key": "page_text_382ab02a236dd81a0355",
+    "source": "Loading acknowledgements…",
+    "context": "src/pages/LightHomePage.tsx"
+  },
+  {
+    "key": "page_text_4871775855209c324996",
+    "source": "Loading chapters…",
+    "context": "src/pages/LightHomePage.tsx"
+  },
+  {
+    "key": "page_text_efa1e1aa62f79fc3d11d",
+    "source": "Page chapters",
+    "context": "src/pages/LightHomePage.tsx"
+  },
+  {
+    "key": "page_text_1e7edbcb60a52a569a04",
+    "source": "Scale of impact",
+    "context": "src/pages/LightHomePage.tsx"
+  },
+  {
+    "key": "page_text_dfb2590c47a8b9c448f1",
+    "source": "Scales of impact",
+    "context": "src/pages/LightHomePage.tsx"
+  },
+  {
+    "key": "page_text_258150cb3ee4ce738acc",
+    "source": "Start a conversation",
+    "context": "src/pages/LightHomePage.tsx"
+  },
+  {
+    "key": "page_text_8884cbe979d5e6840552",
+    "source": "We couldn’t load chapters. Please try again shortly.",
+    "context": "src/pages/LightHomePage.tsx"
+  },
+  {
+    "key": "page_text_50cd219cc073719e463f",
+    "source": "Explore acknowledgements",
+    "context": "src/pages/LightPrinciplesPage.tsx"
+  },
+  {
+    "key": "page_text_2b5c3d26721ae9c350cf",
+    "source": "Contact",
+    "context": "src/pages/NotFoundPage.tsx"
+  },
+  {
+    "key": "page_text_98acf0b6376ce0a348c1",
+    "source": "Explore the Institute",
+    "context": "src/pages/NotFoundPage.tsx"
+  },
+  {
+    "key": "page_text_75e9e46839213566ff61",
+    "source": "Let’s find your way back.",
+    "context": "src/pages/NotFoundPage.tsx"
+  },
+  {
+    "key": "page_text_a469ab4ca4e55bf54756",
+    "source": "Page not found",
+    "context": "src/pages/NotFoundPage.tsx"
+  },
+  {
+    "key": "page_text_5dc4dfa8d4ededff74a9",
+    "source": "This page may have moved. Explore the Institute or return to your account.",
+    "context": "src/pages/NotFoundPage.tsx"
+  },
+  {
+    "key": "page_text_91b110d4765fdf7f190b",
+    "source": "01 — The Institute",
+    "context": "src/pages/public/AboutPage.tsx"
+  },
+  {
+    "key": "page_text_38fe7a8ee82ed2e07185",
+    "source": "02 — The Principle",
+    "context": "src/pages/public/AboutPage.tsx"
+  },
+  {
+    "key": "page_text_ba39625f38fb61c6a9df",
+    "source": "03 — What we build",
+    "context": "src/pages/public/AboutPage.tsx"
+  },
+  {
+    "key": "page_text_97c2713d766d8639ff10",
+    "source": "04 — The invitation",
+    "context": "src/pages/public/AboutPage.tsx"
+  },
+  {
+    "key": "page_text_fc50f69fcab069d5a2ef",
+    "source": "A global stage for achievements whose consequences deserve to be seen and multiplied.",
+    "context": "src/pages/public/AboutPage.tsx"
+  },
+  {
+    "key": "page_text_fb2269f02ed4568ed1f7",
+    "source": "A way to understand how far success reaches—from one person to beyond our world.",
+    "context": "src/pages/public/AboutPage.tsx"
+  },
+  {
+    "key": "page_text_30f4c9d3e90fc4cf6290",
+    "source": "An operating system for discovering and multiplying Beautiful Success—through recognition, evidence, stories and practical application.",
+    "context": "src/pages/public/AboutPage.tsx"
+  },
+  {
+    "key": "page_text_0be8cc133f4771f762ac",
+    "source": "Cases & Application",
+    "context": "src/pages/public/AboutPage.tsx"
+  },
+  {
+    "key": "page_text_586db1d266688ba24422",
+    "source": "Changing what the world celebrates.",
+    "context": "src/pages/public/AboutPage.tsx"
+  },
+  {
+    "key": "page_text_9f8983e3645f510f6bcb",
+    "source": "Five questions that reveal whether success gives, creates, influences, mobilizes and outlasts.",
+    "context": "src/pages/public/AboutPage.tsx"
+  },
+  {
+    "key": "page_text_bb914bb17558d8bc7821",
+    "source": "For humans. For non-humans. For society. For the planet. For what comes after us.",
+    "context": "src/pages/public/AboutPage.tsx"
+  },
+  {
+    "key": "page_text_fe3f3c36ab6c0c56f096",
+    "source": "If you could build anything in the world…",
+    "context": "src/pages/public/AboutPage.tsx"
+  },
+  {
+    "key": "page_text_cc182f901c5b4042ff85",
+    "source": "Not an event. An institution.",
+    "context": "src/pages/public/AboutPage.tsx"
+  },
+  {
+    "key": "page_text_c629dd6ebdbdde56886b",
+    "source": "Stories, research and tools that translate a new definition of success into everyday decisions.",
+    "context": "src/pages/public/AboutPage.tsx"
+  },
+  {
+    "key": "page_text_b66a77099799cddd66c0",
+    "source": "The Award",
+    "context": "src/pages/public/AboutPage.tsx"
+  },
+  {
+    "key": "page_text_de9b20f2b48f8c0365f3",
+    "source": "the better the world becomes.",
+    "context": "src/pages/public/AboutPage.tsx"
+  },
+  {
+    "key": "page_text_a82084bc23538cbd8d2d",
+    "source": "The Institute of Beautiful Success discovers, defines and celebrates achievements whose positive value grows with their success.",
+    "context": "src/pages/public/AboutPage.tsx"
+  },
+  {
+    "key": "page_text_450124798dc17823f6a0",
+    "source": "The more successful it becomes,",
+    "context": "src/pages/public/AboutPage.tsx"
+  },
+  {
+    "key": "page_text_61761144588340372821",
+    "source": "The Principles",
+    "context": "src/pages/public/AboutPage.tsx"
+  },
+  {
+    "key": "page_text_26296030ed6988dd9136",
+    "source": "The Scale of Impact",
+    "context": "src/pages/public/AboutPage.tsx"
+  },
+  {
+    "key": "page_text_65b4c5e821106e2def6e",
+    "source": "what would you build?",
+    "context": "src/pages/public/AboutPage.tsx"
+  },
+  {
+    "key": "page_text_9831375bc65196d8c923",
+    "source": "Chapters",
+    "context": "src/pages/public/ChaptersPage.tsx"
+  },
+  {
+    "key": "page_text_eb545adb245aac611408",
+    "source": "Our chapters will be announced here shortly.",
+    "context": "src/pages/public/ChaptersPage.tsx"
+  },
+  {
+    "key": "page_text_108cc19625e54e74f431",
+    "source": "Award nomination",
+    "context": "src/pages/public/ContactPage.tsx"
+  },
+  {
+    "key": "page_text_3e7e4c1b9b6ab3d5a8e4",
+    "source": "Begin a beautiful conversation.",
+    "context": "src/pages/public/ContactPage.tsx"
+  },
+  {
+    "key": "page_text_b2b61e8b0cf03eeefaf4",
+    "source": "Category Partner",
+    "context": "src/pages/public/ContactPage.tsx"
+  },
+  {
+    "key": "page_text_538c2ce351834e153c87",
+    "source": "Contact the Institute",
+    "context": "src/pages/public/ContactPage.tsx"
+  },
+  {
+    "key": "page_text_6d2a931eca10c7693c2f",
+    "source": "Founding Host",
+    "context": "src/pages/public/ContactPage.tsx"
+  },
+  {
+    "key": "page_text_dbca2418c2a3e1eb830f",
+    "source": "Founding host, partner, media, award and press inquiries arrive directly in the Institute’s private inbox.",
+    "context": "src/pages/public/ContactPage.tsx"
+  },
+  {
+    "key": "page_text_612492b8792d2aff42ad",
+    "source": "Founding Partner",
+    "context": "src/pages/public/ContactPage.tsx"
+  },
+  {
+    "key": "page_text_3e4c7ca38248449dd71b",
+    "source": "It begins with one conversation.",
+    "context": "src/pages/public/ContactPage.tsx"
+  },
+  {
+    "key": "page_text_56cbe3de9fc8d3510d80",
+    "source": "Media Partner",
+    "context": "src/pages/public/ContactPage.tsx"
+  },
+  {
+    "key": "page_text_2f77668a9dfbf8d5848b",
+    "source": "Message",
+    "context": "src/pages/public/ContactPage.tsx"
+  },
+  {
+    "key": "page_text_dcd1d5223f73b3a965c0",
+    "source": "Name",
+    "context": "src/pages/public/ContactPage.tsx"
+  },
+  {
+    "key": "page_text_d764d42592fc968709b4",
+    "source": "Organization",
+    "context": "src/pages/public/ContactPage.tsx"
+  },
+  {
+    "key": "page_text_f97e9da0e3b879f0a9df",
+    "source": "Other",
+    "context": "src/pages/public/ContactPage.tsx"
+  },
+  {
+    "key": "page_text_9ed1273e9b5a55799f5e",
+    "source": "Press",
+    "context": "src/pages/public/ContactPage.tsx"
+  },
+  {
+    "key": "page_text_f81ab834de5f84918dc0",
+    "source": "Reason",
+    "context": "src/pages/public/ContactPage.tsx"
+  },
+  {
+    "key": "page_text_a63b6a7cef35d3365944",
+    "source": "Select one",
+    "context": "src/pages/public/ContactPage.tsx"
+  },
+  {
+    "key": "page_text_c6ce3f02499ce3bb01a1",
+    "source": "Send another message",
+    "context": "src/pages/public/ContactPage.tsx"
+  },
+  {
+    "key": "page_text_93a26b1eaff99b3a84dd",
+    "source": "Send message",
+    "context": "src/pages/public/ContactPage.tsx"
+  },
+  {
+    "key": "page_text_d2f1b7611595b5c0d888",
+    "source": "Tell us how you would like to help establish what the world celebrates as success.",
+    "context": "src/pages/public/ContactPage.tsx"
+  },
+  {
+    "key": "page_text_8569efc4ed5a6273140c",
+    "source": "Thank you.",
+    "context": "src/pages/public/ContactPage.tsx"
+  },
+  {
+    "key": "page_text_32bea10fd9a35fcfe629",
+    "source": "The founding invitation",
+    "context": "src/pages/public/ContactPage.tsx"
+  },
+  {
+    "key": "page_text_1b61b35cbf39a7efc013",
+    "source": "Your message could not be sent. Please try again.",
+    "context": "src/pages/public/ContactPage.tsx"
+  },
+  {
+    "key": "page_text_7732c65e81c3de920ddc",
+    "source": "Your message has reached the Institute. We will be in touch personally.",
+    "context": "src/pages/public/ContactPage.tsx"
+  },
+  {
+    "key": "page_text_23dc740d83aa56a7020b",
+    "source": "Complete payment to confirm your place.",
+    "context": "src/pages/public/EventDetailPage.tsx"
+  },
+  {
+    "key": "page_text_efadf3732e559f891359",
+    "source": "Continue to payment",
+    "context": "src/pages/public/EventDetailPage.tsx"
+  },
+  {
+    "key": "page_text_6bee3b1fbad1a58c767f",
+    "source": "Event not found",
+    "context": "src/pages/public/EventDetailPage.tsx"
+  },
+  {
+    "key": "page_text_a7e2846f5a792901fea4",
+    "source": "Event Summary",
+    "context": "src/pages/public/EventDetailPage.tsx"
+  },
+  {
+    "key": "page_text_40754039ee2b7831184e",
+    "source": "Investment",
+    "context": "src/pages/public/EventDetailPage.tsx"
+  },
+  {
+    "key": "page_text_60bee66e55c6ca7fbe2d",
+    "source": "Loading event...",
+    "context": "src/pages/public/EventDetailPage.tsx"
+  },
+  {
+    "key": "page_text_39693403e2b0ee7ac446",
+    "source": "Participation Information",
+    "context": "src/pages/public/EventDetailPage.tsx"
+  },
+  {
+    "key": "page_text_5703aa13340b1041d0ed",
+    "source": "Payment cancelled. You can try again below.",
+    "context": "src/pages/public/EventDetailPage.tsx"
+  },
+  {
+    "key": "page_text_2401f704eb9f6b64882b",
+    "source": "Please enter your email.",
+    "context": "src/pages/public/EventDetailPage.tsx"
+  },
+  {
+    "key": "page_text_f9b561ae22951d847bf6",
+    "source": "Please enter your name.",
+    "context": "src/pages/public/EventDetailPage.tsx"
+  },
+  {
+    "key": "page_text_2194909612fbd0c53e73",
+    "source": "Register for free",
+    "context": "src/pages/public/EventDetailPage.tsx"
+  },
+  {
+    "key": "page_text_da78cc20bd0d93cbcd96",
+    "source": "Registration unavailable. Please try again.",
+    "context": "src/pages/public/EventDetailPage.tsx"
+  },
+  {
+    "key": "page_text_733fa24c13b3c3a0b08b",
+    "source": "Reserve your place for free.",
+    "context": "src/pages/public/EventDetailPage.tsx"
+  },
+  {
+    "key": "page_text_1dfe8a8e0cb2d1da6c0a",
+    "source": "RSVP",
+    "context": "src/pages/public/EventDetailPage.tsx"
+  },
+  {
+    "key": "page_text_b43d2cdfa3a49776d696",
+    "source": "Thank you. Your payment confirmation will appear in the attendee list once processed.",
+    "context": "src/pages/public/EventDetailPage.tsx"
+  },
+  {
+    "key": "page_text_567a8b5f8f5ce3c52528",
+    "source": "Ticket",
+    "context": "src/pages/public/EventDetailPage.tsx"
+  },
+  {
+    "key": "page_text_2167a3e04aec7884c456",
+    "source": "Your Email",
+    "context": "src/pages/public/EventDetailPage.tsx"
+  },
+  {
+    "key": "page_text_9cd26bee4d76694cb03c",
+    "source": "Your Name",
+    "context": "src/pages/public/EventDetailPage.tsx"
+  },
+  {
+    "key": "page_text_cc81ec32a32af396d984",
+    "source": "Your registration has been received.",
+    "context": "src/pages/public/EventDetailPage.tsx"
+  },
+  {
+    "key": "page_text_41c193eb13578a4ddad8",
+    "source": "Beautiful ideas become real when people gather.",
+    "context": "src/pages/public/EventsPage.tsx"
+  },
+  {
+    "key": "page_text_b42a1f6d8ebdea719c01",
+    "source": "Event categories",
+    "context": "src/pages/public/EventsPage.tsx"
+  },
+  {
+    "key": "page_text_9acac82e550fba595300",
+    "source": "Opening the calendar…",
+    "context": "src/pages/public/EventsPage.tsx"
+  },
+  {
+    "key": "page_text_115b5a0ad0234e9d1f18",
+    "source": "Previously at the Institute",
+    "context": "src/pages/public/EventsPage.tsx"
+  },
+  {
+    "key": "page_text_5eca773be38dc865ce6e",
+    "source": "Salons, talks, tours, workshops and expeditions exploring what we can build—from a single life to the whole world.",
+    "context": "src/pages/public/EventsPage.tsx"
+  },
+  {
+    "key": "page_text_d6a80a6315057d2951a1",
+    "source": "The Institute · Live",
+    "context": "src/pages/public/EventsPage.tsx"
+  },
+  {
+    "key": "page_text_5f1a2542e4e4ca5ed784",
+    "source": "Upcoming",
+    "context": "src/pages/public/EventsPage.tsx"
+  },
+  {
+    "key": "page_text_19c0c98b731a3241a515",
+    "source": "Expedition not found",
+    "context": "src/pages/public/ExpeditionDetailPage.tsx"
+  },
+  {
+    "key": "page_text_960a0e167b74f6c2bc94",
+    "source": "Loading expedition...",
+    "context": "src/pages/public/ExpeditionDetailPage.tsx"
+  },
+  {
+    "key": "page_text_6e3fcc16c2bb0d9ba0c0",
+    "source": "Expedition",
+    "context": "src/pages/public/expeditions/ExpeditionHero.tsx"
+  },
+  {
+    "key": "page_text_90920d93e2c7e6323a94",
+    "source": "Program",
+    "context": "src/pages/public/expeditions/ProgramTimeline.tsx"
+  },
+  {
+    "key": "page_text_b45142ba679cf07ee961",
+    "source": "Curated journeys into companies, cultures and ideas. Not conferences. Encounters designed to change what you believe is possible.",
+    "context": "src/pages/public/ExpeditionsPage.tsx"
+  },
+  {
+    "key": "page_text_de27ce25392f0be88293",
+    "source": "Current journeys",
+    "context": "src/pages/public/ExpeditionsPage.tsx"
+  },
+  {
+    "key": "page_text_bb7ea0f8de15d6c11b16",
+    "source": "Enter the places where the future becomes visible.",
+    "context": "src/pages/public/ExpeditionsPage.tsx"
+  },
+  {
+    "key": "page_text_a6a698955b3040686476",
+    "source": "Experiences · Expeditions",
+    "context": "src/pages/public/ExpeditionsPage.tsx"
+  },
+  {
+    "key": "page_text_ff4822c3818c93baee6b",
+    "source": "New public expeditions will be announced here.",
+    "context": "src/pages/public/ExpeditionsPage.tsx"
+  },
+  {
+    "key": "page_text_793534a40e45ec068fa0",
+    "source": "Preparing the journeys…",
+    "context": "src/pages/public/ExpeditionsPage.tsx"
+  },
+  {
+    "key": "page_text_cfd537ba4da05743b6dc",
+    "source": "Public expeditions for curious individuals and private journeys designed around an organization’s defining question.",
+    "context": "src/pages/public/ExpeditionsPage.tsx"
+  },
+  {
+    "key": "page_text_e77fea936d3e011848f6",
+    "source": "Already have an account?",
+    "context": "src/pages/public/JoinPage.tsx"
+  },
+  {
+    "key": "page_text_85347d171d7df470aecd",
+    "source": "At least 6 characters",
+    "context": "src/pages/public/JoinPage.tsx"
+  },
+  {
+    "key": "page_text_93e041568fd82489d51b",
+    "source": "Enter the community behind the Institute of Beautiful Success—a place for people building more beautiful definitions of success.",
+    "context": "src/pages/public/JoinPage.tsx"
+  },
+  {
+    "key": "page_text_163b11f609e8d1932e7f",
+    "source": "Enter the public beta",
+    "context": "src/pages/public/JoinPage.tsx"
+  },
+  {
+    "key": "page_text_f13a64ba2fea87ef6360",
+    "source": "Full name",
+    "context": "src/pages/public/JoinPage.tsx"
+  },
+  {
+    "key": "page_text_1a71a4d0cffac3a3c416",
+    "source": "Join the Institute.",
+    "context": "src/pages/public/JoinPage.tsx"
+  },
+  {
+    "key": "page_text_0e50d267bfa1b0bbaeec",
+    "source": "Membership · Public beta",
+    "context": "src/pages/public/JoinPage.tsx"
+  },
+  {
+    "key": "page_text_cd796fcabf5daca40801",
+    "source": "Preparing your membership…",
+    "context": "src/pages/public/JoinPage.tsx"
+  },
+  {
+    "key": "page_text_bfd402b2f6f3812529b5",
+    "source": "Sign in",
+    "context": "src/pages/public/JoinPage.tsx"
+  },
+  {
+    "key": "page_text_538b4111793a8230f798",
+    "source": "Your full name",
+    "context": "src/pages/public/JoinPage.tsx"
+  },
+  {
+    "key": "page_text_2aa392b72c9e46ca353a",
+    "source": "Close biography",
+    "context": "src/pages/public/TeamPage.tsx"
+  },
+  {
+    "key": "page_text_b7f018f1c46f12f87064",
+    "source": "Loading the people behind IOBS…",
+    "context": "src/pages/public/TeamPage.tsx"
+  },
+  {
+    "key": "page_text_267d1cfd15eafcee504d",
+    "source": "Read full bio",
+    "context": "src/pages/public/TeamPage.tsx"
+  },
+  {
+    "key": "page_text_a0879f5d2b28f1a2ad33",
+    "source": "The founders, team, supporters and advisers shaping the Institute of Beautiful Success.",
+    "context": "src/pages/public/TeamPage.tsx"
+  },
+  {
+    "key": "page_text_024ffbf5888dc848b384",
+    "source": "The Institute",
+    "context": "src/pages/public/TeamPage.tsx"
+  },
+  {
+    "key": "page_text_9ec0604dd8c1eacf6ee7",
+    "source": "The people behind IOBS",
+    "context": "src/pages/public/TeamPage.tsx"
+  },
+  {
+    "key": "page_text_792186a197909a12a01b",
+    "source": "We couldn’t load the team. Please try again shortly.",
+    "context": "src/pages/public/TeamPage.tsx"
+  },
+  {
+    "key": "page_text_fe3b58f14752cb5ddd8a",
+    "source": "All Categories",
+    "context": "src/pages/public/ThesisPage.tsx"
+  },
+  {
+    "key": "page_text_757a744f7bad54a09f49",
+    "source": "Beautiful Success Cases",
+    "context": "src/pages/public/ThesisPage.tsx"
+  },
+  {
+    "key": "page_text_2249bd503ec47d7224fd",
+    "source": "Cases",
+    "context": "src/pages/public/ThesisPage.tsx"
+  },
+  {
+    "key": "page_text_c533cafab69e4033784a",
+    "source": "Featured",
+    "context": "src/pages/public/ThesisPage.tsx"
+  },
+  {
+    "key": "page_text_ba3bbbe10d8bef66441c",
+    "source": "Loading…",
+    "context": "src/pages/public/ThesisPage.tsx"
+  },
+  {
+    "key": "page_text_3941c291f53eba3a46df",
+    "source": "No published cases in this category yet.",
+    "context": "src/pages/public/ThesisPage.tsx"
+  },
+  {
+    "key": "page_text_dbda1af80148fbd387c9",
+    "source": "Read less",
+    "context": "src/pages/public/ThesisPage.tsx"
+  },
+  {
+    "key": "page_text_83b794145c0cc3f560cb",
+    "source": "Read more",
+    "context": "src/pages/public/ThesisPage.tsx"
+  },
+  {
+    "key": "page_text_3babe0a0c466b102ec0e",
+    "source": "Real achievements that show what Beautiful Success can look like in practice.",
+    "context": "src/pages/public/ThesisPage.tsx"
+  }
+]

@@ -1,3 +1,4 @@
+import { useEditablePageCopy } from '../../hooks/useEditablePageCopy';
 import { useAwardSiteContent } from '../../providers/AwardSiteContentProvider';
 import { localizeCmsRecord } from '../../content/localizedCms';
 // src/pages/public/ThesisPage.tsx
@@ -24,7 +25,7 @@ export default function ThesisPage() {
   const { slug } = useParams<{ slug: string }>();
   const { locale } = useLocale();
   const { translate: tr } = useAwardSiteContent();
-  const copy = COPY[locale];
+  const copy = useEditablePageCopy(COPY[locale]);
   const [categories, setCategories] = useState<ThesisCategory[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<ThesisCategory | null>(null);
   const [theses, setTheses] = useState<LocalizedThesis[]>([]);

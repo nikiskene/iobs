@@ -1,3 +1,4 @@
+import { useEditablePageCopy } from '../../hooks/useEditablePageCopy';
 // src/pages/public/ContactPage.tsx
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
@@ -15,7 +16,7 @@ const COPY: Record<Locale,{eyebrow:string;title:string;intro:string;label:string
 
 export default function ContactPage() {
   const { locale } = useLocale();
-  const copy = COPY[locale];
+  const copy = useEditablePageCopy(COPY[locale]);
   const [params] = useSearchParams();
   const requestedReason = params.get('reason') || '';
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');

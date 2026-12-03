@@ -7,12 +7,13 @@ export type AdminNavGroup = { title:string; to:string; description:string; links
 export const adminNavGroups: AdminNavGroup[] = [
   { title:'Home', to:'/admin', description:'Admin overview and quick actions.', links:[{ to:'/admin', label:'Admin Home', icon:Shield, description:'Overview, status and shortcuts.' }] },
   { title:'Content', to:'/admin/content', description:'Beautiful Success pages, categories and cases.', links:[
+    { to:'/admin/content/pages', label:'Website Pages', icon:FileText, description:'Manage pages, CMS content and operational tools.' },
     { to:'/admin/content/site-copy', label:'Site Copy', icon:Type, description:'Edit current Beautiful Success headlines and page copy.' },
     { to:'/admin/content/acknowledgements', label:'Acknowledgements', icon:Award, description:'Review company submissions, publish acknowledgements and manage the active nomination path.' },
     { to:'/admin/content/scale-worlds', label:'Award Categories & Dial', icon:Globe2, description:'Edit the seven dial positions, labels and knob images.' },
     { to:'/admin/content/theses', label:'Cases', icon:BookOpen, description:'Manage Beautiful Success cases, images and award categories.' },
     { to:'/admin/content/partners', label:'Partner Logos', icon:Image, description:'Upload, categorize and order logos in the public partner stripe.' },
-    { to:'/admin/content/about', label:'About Page', icon:FileText, description:'Edit the public About page.' },
+    { to:'/admin/content/site-copy?search=AboutPage', label:'Institute Page', icon:FileText, description:'Edit the current public Institute page.' },
     { to:'/admin/content/categories', label:'Case Topics', icon:FileText, description:'Manage internal case-topic taxonomy.' },
   ]},
   { title:'Members', to:'/admin/members', description:'People, team and access.', links:[{ to:'/admin/members/team', label:'Member Directory', icon:Users, description:'One list for public details, team categories and login access.' }, { to:'/admin/members/chapters', label:'Chapters', icon:Globe2, description:'Manage chapter locations and heads.' }] },

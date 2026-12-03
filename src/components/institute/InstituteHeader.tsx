@@ -1,3 +1,4 @@
+import { LIGHT_NAV } from '../../content/lightSiteContent';
 import { useAwardSiteContent } from '../../providers/AwardSiteContentProvider';
 // src/components/institute/InstituteHeader.tsx
 
@@ -14,13 +15,9 @@ import { LANGUAGE_OPTIONS, useLocale, type Locale } from '../../providers/Locale
 
 import { useNominationMode } from '../../providers/NominationModeProvider';
 
-const PUBLIC_LINKS = [
-  ['/about', 'The Institute'], ['/award', 'The Award'], ['/#principles', 'The Principles'],
-  ['/#scale-of-impact', 'Scales of Impact'], ['/thesis', 'Insights'], ['/chapters','Chapters'],
-] as const;
-
 export default function InstituteHeader() {
-  const { translate: tr } = useAwardSiteContent();
+  const { get, translate: tr } = useAwardSiteContent();
+  const PUBLIC_LINKS = LIGHT_NAV.map(([path, key, field]) => [path, get(key)?.[field] || '']);
   const { mode } = useNominationMode();
   const nominationLink = mode === 'acknowledgement' ? '/acknowledgement' : '/nominate';
   const { locale, setLocale, t } = useLocale();
@@ -35,6 +32,11 @@ export default function InstituteHeader() {
   const [accountOpen, setAccountOpen] = useState(false);
   const [hasSubmissions, setHasSubmissions] = useState(false);
 
+  useEffect(() => {
+    const close = (event: KeyboardEvent) => { if (event.key === 'Escape') { setMobileOpen(false); setAccountOpen(false); } };
+    document.addEventListener('keydown', close);
+    return () => document.removeEventListener('keydown', close);
+  }, []);
   useEffect(() => { setMobileOpen(false); setAccountOpen(false); }, [location.pathname, location.hash]);
   useEffect(() => {
     const close = (event: MouseEvent) => { if (menuRef.current && !menuRef.current.contains(event.target as Node)) setAccountOpen(false); };
@@ -48,9 +50,10 @@ export default function InstituteHeader() {
 
   return (
     <>
+      <a className="light-skip" href="#main-content">{tr("Skip to content")}</a>
       <header className="institute-header">
         <Link className="institute-logo" to="/" aria-label={tr("Institute of Beautiful Success")}>
-          <InstituteLogo compactOnMobile />
+          <InstituteLogo tone="positive" />
         </Link>
         <nav aria-label={tr("Main navigation")}>
           {PUBLIC_LINKS.map(([to, label]) => <Link to={to} key={to}>{tr(label)}</Link>)}
@@ -67,10 +70,10 @@ export default function InstituteHeader() {
             </button>
             {accountOpen && <AccountMenu name={accountName} isAdmin={isAdmin} hasTeamAccess={hasTeamAccess} hasChapterAccess={hasChapterAccess} hasSubmissions={hasSubmissions} unreadCount={unreadCount} logout={logout} />}
           </div> : <Link className="institute-login" to="/login" aria-label={tr("Log in")}><LogIn /></Link>}
-          <button type="button" className="institute-menu-trigger" onClick={() => setMobileOpen((open) => !open)} aria-label={tr("Toggle menu")} aria-expanded={mobileOpen}>{mobileOpen ? <X /> : <Menu />}</button>
+          <button type="button" className="institute-menu-trigger" onClick={() => setMobileOpen((open) => !open)} aria-label={tr("Toggle menu")} aria-expanded={mobileOpen} aria-controls="institute-mobile-navigation">{mobileOpen ? <X /> : <Menu />}</button>
         </div>
       </header>
-      {mobileOpen && <div className="institute-mobile-nav">
+      {mobileOpen && <div id="institute-mobile-navigation" className="institute-mobile-nav">
         {PUBLIC_LINKS.map(([to, label]) => <Link to={to} key={to}>{tr(label)}</Link>)}
         <Link to={nominationLink}>{mode === 'acknowledgement' ? tr('Acknowledgement') : t('nav.nominate')}</Link>
         {user ? <>{hasBeauAccess&&<Link to="/beau">BEAU</Link>}<Link to="/dashboard/profile">{tr("Profile")}</Link><Link to="/dashboard/settings">{tr("Settings")}</Link><Link to="/dashboard/settings/email">{tr("IOBS Email")}</Link><Link to="/dashboard/inbox">{tr("Inbox")}{unreadCount ? ` (${unreadCount})` : ''}</Link>{hasChapterAccess && <Link to="/chapter-office">{tr("My chapter")}</Link>}{hasTeamAccess && <Link to="/work">{tr("Work")}</Link>}{isAdmin && <Link to="/admin">{tr("Admin")}</Link>}<button type="button" onClick={logout}>{tr("Log out")}</button></> : <Link to="/login">{tr("Log in")}</Link>}

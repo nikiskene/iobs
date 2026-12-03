@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 // src/pages/admin/SiteSettingsAdmin.tsx
 import { useEffect, useState } from 'react';
 import { Save, Upload } from 'lucide-react';
@@ -113,7 +114,7 @@ export default function SiteSettingsAdmin() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold">Site Settings</h1>
+      <h1 className="text-2xl font-bold">Site Settings</h1><div className="my-5 rounded-lg border border-white/10 p-4"><p>These are the existing service and legacy media settings. The light website has its own connected design editor.</p><Link className="light-link" to="/admin/settings/design">Edit the light website design</Link></div>
       <p className="mt-1 text-sm text-zinc-400">
         Manage global logo, hero media, fonts and contact settings.
       </p>

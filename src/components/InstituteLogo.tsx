@@ -1,3 +1,5 @@
+import { useAwardSiteContent } from '../providers/AwardSiteContentProvider';
+import { parseLightDesign } from '../content/lightDesign';
 import { AWARD_ASSETS } from '../content/awardAssets';
 import './instituteLogo.css';
 
@@ -12,8 +14,10 @@ export default function InstituteLogo({ tone = 'negative', compactOnMobile = fal
   compactOnMobile?: boolean;
   footer?: boolean;
 }) {
+  const { get } = useAwardSiteContent();
+  const customLogo = parseLightDesign(get('light_design')?.body).logoUrl;
   return <picture className={`institute-brand${compactOnMobile ? ' institute-brand-responsive' : ''}`}>
-    {compactOnMobile && <source media="(max-width: 479px)" srcSet={tone === 'negative' ? AWARD_ASSETS.circleDark : AWARD_ASSETS.circleLight} />}
-    <img src={INSTITUTE_LOGOS[tone]} alt="Institute of Beautiful Success" width={tone === 'negative' ? 1739 : 1726} height={tone === 'negative' ? 471 : 472} loading={footer ? 'lazy' : 'eager'} decoding="async" />
+    {compactOnMobile && !customLogo && <source media="(max-width: 479px)" srcSet={tone === 'negative' ? AWARD_ASSETS.circleDark : AWARD_ASSETS.circleLight} />}
+    <img src={customLogo || INSTITUTE_LOGOS[tone]} alt="Institute of Beautiful Success" width={tone === 'negative' ? 1739 : 1726} height={tone === 'negative' ? 471 : 472} loading={footer ? 'lazy' : 'eager'} decoding="async" />
   </picture>;
 }

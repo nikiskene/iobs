@@ -1,0 +1,54 @@
+# Light platform redesign
+
+## Deployment
+
+The redesign is developed on `feature/light-platform-redesign` in the existing
+`nikiskene/iobs` repository. The production baseline is `97c53bb`.
+A draft pull request uses the existing Netlify project's Deploy Preview pipeline.
+Its root URL is a complete site, including existing protected routes. `/b1` is an
+alias to that root; `/b` remains available as the earlier reference preview.
+No separate Netlify project or database is required. Production promotion is a
+separate step after visual and workflow review. Previous code remains in Git.
+
+## Content and operations
+
+- `/admin/content/pages` connects every public section to its current editor.
+- `/admin/content/site-copy` manages homepage sections, navigation labels, footer,
+  page copy and translations through the existing `award_site_content` table.
+- The CMS includes a generated page-text catalogue. Refresh it with
+  `node scripts/build-page-copy-catalog.mjs` when adding translated page text.
+- CMS section order is read by `CmsSections`; new homepage sections are sorted
+  by their display order. The original scale text is retained.
+- Publishing markers expose only section visibility, preventing hidden built-in
+  fallbacks from reappearing while draft rows remain protected by existing RLS.
+- `/admin/settings/design` manages the light design's colours, logo and fonts.
+  Existing `site_settings` records remain under `/admin/settings/legacy-design`.
+- Acknowledgements, nominations, chapter management, users, Work, waivers, email,
+  events, expeditions and BEAU retain their existing services and permissions.
+- Waiver legal text remains versioned alongside its signing service rather than
+  becoming an unversioned page-text override.
+
+The preview uses the existing backend. Saving content or submitting forms writes
+to the same backend as production; public/shared record edits should be deliberate.
+The redesign introduces no database migration or permission changes.
+
+## Mobile and iOS
+
+The website is designed for phone layouts as well as desktop. Public navigation
+and authenticated workspace navigation are available at mobile widths. Forms
+retain native inputs, adequate touch targets and their original validation.
+Reduced-motion preferences disable the ocean video. The video blends two ready
+playback instances at the loop boundary and pauses in background tabs.
+
+A native iOS interface can consume the same CMS, public RPCs and authenticated
+services. Web layouts should not become the API contract. Keep authorization,
+waiver acceptance, email provisioning and other business rules on the backend.
+Native app signing, push notifications, associated domains and distribution are
+separate release concerns; a responsive website does not constitute an iOS app.
+
+## Verification
+
+Run `npm run typecheck`, `npm run build`, `node tests/cms-publication.mjs`, and the
+existing relevant database-security checks. Browser QA should cover phone and
+desktop, Arabic RTL, the film boundary, public detail pages, and login redirects.
+Do not create test members, nominations, mailboxes or signatures in production.

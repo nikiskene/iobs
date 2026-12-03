@@ -1,3 +1,4 @@
+import { useEditablePageCopy } from '../../hooks/useEditablePageCopy';
 // src/pages/awards/VoicesPage.tsx
 import { Link } from 'react-router-dom';
 import AwardPageHero from '../../components/awards/AwardPageHero';
@@ -13,7 +14,7 @@ const COPY: Record<Locale,{eyebrow:string;title:string;intro:string;label:string
 };
 
 export default function VoicesPage() {
-  const { locale } = useLocale(); const copy = COPY[locale];
+  const { locale } = useLocale(); const copy = useEditablePageCopy(COPY[locale]);
   return <main>
     <AwardPageHero eyebrow={copy.eyebrow} title={copy.title}>{copy.intro}</AwardPageHero>
     <section className="ibs-section voice-prompts"><div><p className="award-label">{copy.label}</p><h2>{copy.promptTitle}</h2></div><ol>{copy.questions.map((question,index) => <li key={question}><span>0{index + 1}</span>{question}</li>)}</ol></section>
