@@ -17,7 +17,7 @@ struct FestivalView: View {
                         Text(edition?.venue ?? "WTC Dubai").font(.title3).tracking(2)
                     }.foregroundStyle(Color(red: 1, green: 0.98, blue: 0.91)).padding(.top, 48)
                     Spacer(minLength: 80)
-                }.padding(geometry.size.width >= 760 ? 80 : 30).frame(maxWidth: 1050).frame(maxWidth: .infinity)
+                }.frame(width: max(0, min(900, geometry.size.width - 60))).padding(.vertical, 30).frame(width: geometry.size.width)
             }.background(.black)
         }.navigationTitle("Festival").toolbarBackground(.black, for: .navigationBar).toolbarColorScheme(.dark, for: .navigationBar)
         .task {

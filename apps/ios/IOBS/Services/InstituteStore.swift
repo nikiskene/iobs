@@ -80,7 +80,7 @@ final class InstituteStore: ObservableObject {
         catch { authError = "Sign-out failed. Please try again." }
     }
 
-    private func loadProfile() async {
+    func loadProfile() async {
         guard let client, let user = session?.user else { profile = nil; return }
         do {
             profile = try await client.from("profiles")

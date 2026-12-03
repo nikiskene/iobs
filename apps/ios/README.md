@@ -10,10 +10,11 @@ Compact layouts use one column. Wider layouts use adaptive story/chapter grids
 and a split hero, preserving native navigation when the available width changes.
 Headings scale with Dynamic Type.
 
-Account links open existing web tools for Work, waivers, inbox, email settings
-and administration. These tools still run on the website, and the browser may
-require its own sign-in. This prototype does not claim native parity for every
-administrative workflow.
+Profile name, biography and visibility settings are native. Administrators have
+native video review, English CMS text editing and a read-only member directory.
+Other Work, waiver, inbox, email and administration tools open in an in-app Safari
+controller and may require their own sign-in; complete native admin parity remains
+future work. No authentication tokens are placed in web URLs.
 
 ## Configure and build
 
@@ -45,13 +46,29 @@ disclosures and release review remain. Video drafts now support local editing;
 push notifications and universal links are not implemented. TestFlight signing
 and upload status is recorded in the release notes. Existing backend permissions remain authoritative.
 
-## Verification status
+## App navigation and journal — December 2026
 
-Generic iOS Simulator builds pass with the configured shared backend and preview
-web host. The local Device Hub listed an iPhone Duo target, but its live display
-connection timed out. Native runtime, folded/unfolded transitions and signed-in
-flows therefore remain unverified. Website phone/desktop and Arabic RTL checks
-were performed separately.
+The opening screen plays the bundled mobile ocean film, muted and looping, with
+only the CMS headline and Enter. Enter opens a structured Institute page with a
+prominent observation submission card. Signed-in accounts get Successes, Create
+and Journal action tiles. Tabs provide Home, Successes, Create, Journal and Settings;
+the festival preview remains reachable from Home. Reduce Motion pauses the ocean.
+
+Editorial scroll pages receive a finite viewport width before laying out text and
+images. Photos crop inside their given width. Headings wrap vertically, and the
+studio constrains the compact editor to its safe-area width. iPhone 17 Pro simulator
+checks cover nine screens at 320, 402 and 740 points without horizontal scrolling;
+rendered phone snapshots were inspected. Physical phone and authenticated admin
+save verification remain with the beta tester.
+
+Journal entries have stable IDs, entry/edit dates, moment, selected principle codes,
+reflection, scale and next step. The last 30 days are compared with the previous 30
+using tag frequencies, not a purported scientific success score. Entries can be
+created and edited. Device-local protected files are separated by signed-in account
+(or a separate signed-out device journal) and excluded from backup; cloud sync is
+not implemented. Export creates a deliberately shared versioned JSON dataset with
+ISO dates and full private writing. Persistence, account isolation, corruption
+preservation and export round trips are covered by native tests.
 
 ## Native video studio — December 2026
 

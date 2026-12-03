@@ -50,7 +50,7 @@ struct StudioEditor: View {
                     ScrollView { controls }.frame(maxWidth: .infinity)
                 }.padding(24)
             } else {
-                ScrollView { VStack(spacing: 24) { preview.frame(maxWidth: 350); controls }.padding(20).frame(maxWidth: .infinity) }
+                ScrollView { VStack(spacing: 24) { preview.frame(maxWidth: 350); controls }.frame(width: max(0, geometry.size.width - 40)).padding(20) }
             }
         }
         .background(InstituteStyle.paper).navigationTitle("Your film").navigationBarTitleDisplayMode(.inline)

@@ -8,8 +8,7 @@ struct CommunityVideosView: View {
     @State private var loading = false
     @State private var error: String?
     var body: some View {
-        ScrollView {
-            LazyVStack(alignment: .leading, spacing: 24) {
+        PageScroll {
                 EditorialHeading(label: "Voices & experiences", title: "Beautiful Success, in your words.")
                 if loading { ProgressView() }
                 if videos.isEmpty, !loading { Text("The first community films will appear here after permission and content review.").foregroundStyle(.secondary) }
@@ -22,8 +21,7 @@ struct CommunityVideosView: View {
                     }.buttonStyle(.plain)
                 }
                 if let error { Text(error).font(.footnote).foregroundStyle(.secondary) }
-            }.padding(24)
-        }.background(InstituteStyle.paper).navigationTitle("Community films").task { await load() }.refreshable { await load() }
+        }.navigationTitle("Community films").task { await load() }.refreshable { await load() }
     }
     private func load() async {
         guard let client = institute.client else { return }; loading = true; defer { loading = false }
@@ -109,7 +107,7 @@ struct VideoReviewDetail: View {
     @State private var message = ""
     @State private var busy = false
     var body: some View {
-        ScrollView { VStack(alignment: .leading, spacing: 20) {
+        PageScroll {
             if let player { VideoPlayer(player: player).frame(height: 440) }
             Text(video.speaker_name).font(.title)
             Text(details).font(.footnote).textSelection(.enabled)
@@ -122,7 +120,7 @@ struct VideoReviewDetail: View {
             Button("Retry server scan") { Task { await decide("retry") } }.disabled(busy)
             Button("Withdraw permission / remove from public", role: .destructive) { Task { await decide("withdraw") } }.disabled(busy)
             Text(message).font(.footnote)
-        }.padding(24) }.navigationTitle("Review video").task {
+        }.navigationTitle("Review video").task {
             guard institute.profile?.isAdmin == true, let client = institute.client else { return }
             do {
                 let signed = try await client.storage.from("app-videos").createSignedURL(path: "\(video.objectPrefix)/movie.mp4", expiresIn: 600)
