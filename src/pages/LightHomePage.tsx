@@ -84,7 +84,7 @@ export default function LightHomePage() {
       </section>}
       <section data-cms-key="light_scale" id="scale-of-impact" className="light-section light-scale">
         <div className="light-section-head"><p className="light-eyebrow">{tr('Scales of impact')}</p><h2>{scaleCopy?.headline}</h2><p>{scaleCopy?.subheadline}</p></div>
-        <div className="light-scale-options" role="group" aria-label={tr('Scale of impact')}>{HOME_V3_SCALES.map((item, index) => <button key={item.id} type="button" aria-pressed={scale === index} onClick={() => setScale(index)}><span>{index >= 5 ? <>{tr(item.label).split(' ').slice(0, -1).join(' ')}<br />{tr(item.label).split(' ').slice(-1)[0]}</> : tr(item.label)}</span></button>)}</div>
+        <div className="light-scale-options" role="group" aria-label={tr('Scale of impact')}>{HOME_V3_SCALES.map((item, index) => <button key={item.id} type="button" aria-pressed={scale === index} onClick={() => setScale(index)}><span className="light-ray-label"><span className="light-ray-prefix">{tr(item.label).split(' ').slice(0, -1).join(' ') || '\u00a0'}</span><strong>{tr(item.label).split(' ').slice(-1)[0]}</strong><span aria-hidden="true">&nbsp;</span></span></button>)}</div>
         <div className="light-scale-response" aria-live="polite"><h3>{currentScale?.headline}</h3><p>{scaleCopy?.body}</p></div>
       </section>
       {chapterCopy?.is_active && <section data-cms-key="light_chapters" id="chapters" data-light-chapter className="light-section light-chapters">

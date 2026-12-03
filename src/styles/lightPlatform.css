@@ -311,3 +311,16 @@ html[dir='rtl'] .iobs-light .institute-mobile-nav :is(a,button) { text-align:rig
  .iobs-light .award-footer-base>span { max-width:none; }
  .iobs-light .award-footer-base .iobs-cookie-settings-link { font-size:10px; }
 }
+
+/* Equal prefix/core/suffix tracks keep all seven bold ray words level. */
+.light-scale-options button { display:flex; align-items:center; justify-content:center; padding:16px 6px; }
+.light-scale-options .light-ray-label { display:grid; grid-template-rows:1.4em auto 1.4em; align-items:center; justify-items:center; gap:4px; line-height:1.1; text-align:center; }
+.light-ray-prefix { font-size:11px; letter-spacing:.04em; white-space:nowrap; }
+.light-scale-options .light-ray-label strong { font-family:'Anton','Arial Narrow',sans-serif; font-size:clamp(18px,2.1vw,32px); line-height:1.15; font-weight:400; white-space:nowrap; }
+@media(max-width:600px) {
+ .light-scale-options button { height:154px; padding:0; position:relative; }
+ .light-scale-options .light-ray-label { position:absolute; width:140px; max-height:none; writing-mode:horizontal-tb; transform:rotate(-90deg); grid-template-rows:12px 23px 12px; gap:0; }
+ .light-ray-prefix { font-size:9px; }
+ .light-scale-options .light-ray-label strong { font-size:20px; }
+}
+.light-scale-options .light-ray-label>span { writing-mode:horizontal-tb; transform:none; max-height:none; }
