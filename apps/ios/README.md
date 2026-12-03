@@ -40,10 +40,10 @@ generated from the web content source, then overridden by published CMS records.
 
 ## Release work remaining
 
-Physical-device testing, native Arabic localization, an approved app icon and
-App Store metadata/privacy disclosures, signing, TestFlight distribution and
-release review remain. Push notifications, offline record editing and universal
-links are not implemented. Existing backend permissions remain authoritative.
+Physical-device testing, native Arabic localization, App Store metadata/privacy
+disclosures and release review remain. Video drafts now support local editing;
+push notifications and universal links are not implemented. TestFlight signing
+and upload status is recorded in the release notes. Existing backend permissions remain authoritative.
 
 ## Verification status
 
@@ -52,3 +52,50 @@ web host. The local Device Hub listed an iPhone Duo target, but its live display
 connection timed out. Native runtime, folded/unfolded transitions and signed-in
 flows therefore remain unverified. Website phone/desktop and Arabic RTL checks
 were performed separately.
+
+## Native video studio — December 2026
+
+The Create tab records or imports a video up to 60 seconds. Drafts are stored in
+protected app-local files and excluded from device backups. On-device Speech
+Recognition supplies word times where supported; unavailable/denied recognition
+leaves the draft intact and offers a manually editable transcript. Correcting
+words preserves times when the word count is unchanged; changing the count
+redistributes timing and requires previewing before export.
+
+The studio has three caption fonts, size controls and three highlight palettes.
+The current word receives a coloured background. The finished 720×1280 MP4 burns
+in captions, frame, brand and speaker name; a separate name thumbnail is generated.
+Core Image/software composition avoids a crash in the installed Duo simulator's
+Core Animation video compositor. The compact screen stacks preview and editing;
+widths of 680 points or more place preview beside the controls and resize without
+assuming a particular hinge API.
+
+The speaker is distinct from the uploading account. Self-recordings start with
+the profile name and require the account's versioned media release acceptance.
+A guest has their own entered name and signs the existing release with PencilKit
+for that submission. Changing identity or contribution creates a new submission
+and invalidates the previous guest receipt. Uploaded media cannot be overwritten.
+
+Submit uploads privately and queues a server review. Only an approved movie with
+valid consent can be published. Account administrators have a native review
+screen with evidence/reasons; community films support reporting and contributor
+blocking. Withdrawal removes a film from public listings; already issued signed
+playback links expire after five minutes. Instagram publishing is not connected.
+
+The Festival tab uses the supplied wordmarks and shows September 2027 / WTC Dubai.
+The shared database prepares three programme days (exact dates unset), speakers,
+sessions, attendee enrollment, saved sessions, opt-in networking and announcements.
+These future participant functions have no active buttons in the preview.
+
+The app backend release SQL is in `docs/releases/2026-12-03-native-studio.sql`.
+The media release resource is generated from the existing server legal source by
+`node scripts/sync-ios-waiver.mjs`. Review worker setup is documented in
+`services/video-review/README.md`; database deployment alone does not run scans.
+
+The iPhone Duo simulator tests verify identity/signature invalidation, upload
+locking, word highlight changes, an actual portrait movie export and OCR of the
+speaker name on its thumbnail. Test images are in `docs/images/`. Physical camera,
+on-device recognition, guest signing and publication still require live device QA.
+
+App Store Connect app: 6842481289, bundle `cc.iobs.companion`, team Y56U8DFD7X.
+The App Store name is IOBS Beautiful Success because IOBS was already reserved.

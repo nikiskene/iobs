@@ -35,3 +35,6 @@ apps/ios/Config.local.xcconfig
 apps/ios/build/
 apps/ios/.build/
 **/xcuserdata/
+
+# Local test export bundles and per-run attachment manifests.
+artifacts/video-studio*/

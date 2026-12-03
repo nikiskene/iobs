@@ -26,11 +26,29 @@ Deno.serve(async (req) => {
     const key = Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2,'0')).join('');
     const limit = await db.rpc('waiver_allow_request', { request_key: key });
     if (limit.error || !limit.data) return reply({ error: 'Please wait before trying again' }, 429);
-    const id = crypto.randomUUID(); const path = `${id}/signature.png`;
+    let videoOwner: string | null = null;
+    if (body.video_id !== undefined) {
+      if (typeof body.video_id !== 'string' || !/^[0-9a-f-]{36}$/i.test(body.video_id)) return reply({ error: 'Invalid video reference' }, 400);
+      const token = req.headers.get('authorization')?.replace(/^Bearer\s+/i, '') || '';
+      const { data: identity, error: authError } = await db.auth.getUser(token);
+      if (authError || !identity.user) return reply({ error: 'Sign in to record video permission' }, 401);
+      videoOwner = identity.user.id;
+      const { data: video } = await db.from('app_videos').select('speaker_name,subject_kind,review_state,waiver_id').eq('id', body.video_id).eq('owner_id', videoOwner).maybeSingle();
+      if (!video || video.subject_kind !== 'guest' || video.review_state !== 'draft' || video.waiver_id || video.speaker_name !== body.full_name.trim()) return reply({ error: 'This speaker must sign a fresh release for the correct video' }, 400);
+    }
+    const id = crypto.randomUUID(); const path = id + '/signature.png';
     const upload = await db.storage.from('waiver-signatures').upload(path, bytes, { contentType: 'image/png', upsert: false });
     if (upload.error) throw upload.error;
     const insert = await db.from('media_waivers').insert({ id, full_name: body.full_name.trim(), email: body.email.trim(), accepted: true, legal_version: WAIVER_VERSION, legal_text: WAIVER_TEXT, signature_path: path });
     if (insert.error) { await db.storage.from('waiver-signatures').remove([path]); throw insert.error; }
+    if (body.video_id) {
+      const linked = await db.rpc('record_app_video_waiver', { p_video: body.video_id, p_waiver: id, p_owner: videoOwner });
+      if (linked.error) {
+        await db.from('media_waivers').delete().eq('id', id);
+        await db.storage.from('waiver-signatures').remove([path]);
+        throw linked.error;
+      }
+    }
     return reply({ id });
   } catch { return reply({ error: 'The waiver could not be saved. Please try again.' }, 400); }
 });

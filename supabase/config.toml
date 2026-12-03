@@ -13,3 +13,6 @@ verify_jwt = false
 
 [functions.submit-waiver]
 verify_jwt = false
+
+[functions.video-playback]
+verify_jwt = false

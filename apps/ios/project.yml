@@ -23,9 +23,20 @@ targets:
       path: IOBS/Info.plist
       properties:
         CFBundleDisplayName: Beautiful Success
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        ITSAppUsesNonExemptEncryption: false
         SUPABASE_HOST: $(SUPABASE_HOST)
         SUPABASE_PUBLISHABLE_KEY: $(SUPABASE_PUBLISHABLE_KEY)
         IOBS_WEB_HOST: $(IOBS_WEB_HOST)
+        NSCameraUsageDescription: Record your Beautiful Success contribution.
+        NSMicrophoneUsageDescription: Include your voice in your video.
+        NSSpeechRecognitionUsageDescription: Create word-timed captions on this device.
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
         UILaunchScreen: {}
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
@@ -34,6 +45,11 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: cc.iobs.companion
+        DEVELOPMENT_TEAM: Y56U8DFD7X
+        CODE_SIGN_STYLE: Automatic
+        MARKETING_VERSION: 0.1.0
+        CURRENT_PROJECT_VERSION: 3
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         SWIFT_VERSION: '5.0'
         TARGETED_DEVICE_FAMILY: '1,2'
         GENERATE_INFOPLIST_FILE: NO
@@ -44,6 +60,17 @@ targets:
         INFOPLIST_KEY_SUPABASE_PUBLISHABLE_KEY: $(SUPABASE_PUBLISHABLE_KEY)
         INFOPLIST_KEY_IOBS_WEB_HOST: $(IOBS_WEB_HOST)
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+  IOBSTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: IOBSTests
+    dependencies:
+      - target: IOBS
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: '5.0'
 schemes:
   IOBS:
     build:
@@ -51,3 +78,6 @@ schemes:
         IOBS: all
     run:
       config: Debug
+    test:
+      targets:
+        - IOBSTests

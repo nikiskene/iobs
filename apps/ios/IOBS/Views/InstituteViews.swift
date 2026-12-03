@@ -1,4 +1,11 @@
 import SwiftUI
+import UIKit
+
+func bundledImage(_ name: String) -> Image {
+    let url = Bundle.main.url(forResource: name, withExtension: "png") ?? Bundle.main.url(forResource: name, withExtension: "jpg")
+    return Image(uiImage: url.flatMap { UIImage(contentsOfFile: $0.path) } ?? UIImage())
+}
+
 
 // Native navigation and controls; content and identities belong to the shared backend.
 enum InstituteStyle {
@@ -13,7 +20,8 @@ struct InstituteTabs: View {
         TabView {
             NavigationStack { DiscoverView() }.tabItem { Label("Discover", systemImage: "sparkles") }
             NavigationStack { StoriesView() }.tabItem { Label("Successes", systemImage: "leaf") }
-            NavigationStack { ChaptersView() }.tabItem { Label("Chapters", systemImage: "globe.europe.africa") }
+            NavigationStack { StudioView() }.tabItem { Label("Create", systemImage: "video.badge.plus") }
+            NavigationStack { FestivalView() }.tabItem { Label("Festival", systemImage: "sparkles.rectangle.stack") }
             NavigationStack { AccountView() }.tabItem { Label("Account", systemImage: "person.crop.circle") }
         }
         .preferredColorScheme(.light)
@@ -66,6 +74,8 @@ struct DiscoverView: View {
                     }
                 }
                 Divider()
+                NavigationLink { CommunityVideosView() } label: { Label("Discover community films", systemImage: "play.rectangle") }.buttonStyle(.borderedProminent)
+                NavigationLink { ChaptersView() } label: { Label("Meet the chapters", systemImage: "globe.europe.africa") }.buttonStyle(.bordered)
                 Link("Explore the Institute", destination: IOBSConfig.web("/about")).buttonStyle(.borderedProminent)
                 if store.loading { ProgressView("Refreshing…") }
                 if let error = store.error { Text(error).font(.footnote).foregroundStyle(InstituteStyle.muted) }
@@ -83,7 +93,7 @@ struct DiscoverView: View {
         }
     }
     private var ocean: some View {
-        Image("OceanPoster").resizable().scaledToFill().frame(height: 300).clipped().accessibilityHidden(true)
+        bundledImage("OceanPoster").resizable().scaledToFill().frame(height: 300).clipped().accessibilityHidden(true)
     }
 }
 
@@ -191,7 +201,14 @@ struct AccountView: View {
                         Link("Work", destination: IOBSConfig.web("/work"))
                         Link("Waivers", destination: IOBSConfig.web("/work/waivers"))
                     }
-                    if store.profile?.isAdmin == true { Link("Institute administration", destination: IOBSConfig.web("/admin")) }
+                    Button("Restore hidden video contributors") { Task {
+                        do { try await store.client?.rpc("clear_app_video_blocks").execute() }
+                        catch { store.authError = "Hidden contributors could not be restored." }
+                    } }
+                    if store.profile?.isAdmin == true {
+                        NavigationLink("Review community videos") { VideoReviewQueue() }
+                        Link("Institute administration", destination: IOBSConfig.web("/admin"))
+                    }
                 }
                 Section { Button("Sign out", role: .destructive) { Task { await store.signOut() } } }
                 Section { Text("Workspace tools open on the website. Your browser may ask you to sign in separately.").font(.footnote).foregroundStyle(.secondary) }
