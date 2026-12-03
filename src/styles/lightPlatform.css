@@ -399,3 +399,14 @@ html[dir='rtl'] .is-enhanced .scroll-scene { padding-inline:180px 70px; }
 
 .is-enhanced .scroll-scenes,.is-enhanced .scroll-scene { pointer-events:none; }
 .is-enhanced .scroll-scene[aria-hidden='false'] section { pointer-events:auto; }
+
+/* A reserved prefix and suffix track gives every bold principle one baseline. */
+.light-principle-row .light-question-design { display:grid; grid-template-rows:1.1em auto 1.1em; align-content:center; align-items:center; justify-items:center; gap:0; }
+.light-question-design>span:first-child { grid-row:1; }
+.light-question-design>strong { grid-row:2; }
+.light-question-design>span:last-child { grid-row:3; }
+.light-principle-row .light-expand { display:flex; align-items:center; justify-content:center; padding:0; line-height:1; }
+.light-expand svg { display:block; flex:none; width:16px; height:16px; }
+
+.light-ray-suffix { font-size:11px; letter-spacing:.04em; white-space:nowrap; }
+@media(max-width:600px) { .light-ray-suffix { font-size:9px; } }

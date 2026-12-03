@@ -1,3 +1,4 @@
+import { Plus } from 'lucide-react';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import SeamlessWaves from './SeamlessWaves';
@@ -11,6 +12,7 @@ export default function ScrollHero() {
  const { get, translate: tr } = useAwardSiteContent();
  const hero = get('light_hero'), principles = get('light_principles'), scaleCopy = get('light_scale');
  const [scale, setScale] = useState(0);
+ const beyond = get('light_beyond_label');
  const currentScale = get(`hero_${['me','community','team','company','country','world','universe'][scale]}`);
  const root = useRef<HTMLDivElement>(null);
  const [enhanced, setEnhanced] = useState(false);
@@ -60,14 +62,14 @@ export default function ScrollHero() {
           const item = get(key);
           if (!item?.is_active) return null;
           const question = get(`light_question_${['offer','create','echo','momentum','legacy'][PRINCIPLE_KEYS.indexOf(key)]}`);
-          return <details key={key} className="light-principle-row"><summary><h3 className="light-question-design"><span>{question?.label}</span><strong>{question?.headline}</strong>{question?.subheadline && <span>{question.subheadline}</span>}</h3><p className="light-question-contrast">{question?.body}</p><span className="light-expand" aria-label={tr('More')}>+</span></summary><div className="light-principle-answer"><h4>{item.label}</h4><p>{item.body || item.subheadline || item.headline}</p><Link className="light-link" to={`/principles#${key}`}>{principles.subheadline}</Link></div></details>;
+          return <details key={key} className="light-principle-row"><summary><h3 className="light-question-design"><span>{question?.label}</span><strong>{question?.headline}</strong><span>{question?.subheadline || '\u00a0'}</span></h3><p className="light-question-contrast">{question?.body}</p><span className="light-expand" aria-label={tr('More')}><Plus size={16} strokeWidth={1.5} aria-hidden="true" /></span></summary><div className="light-principle-answer"><h4>{item.label}</h4><p>{item.body || item.subheadline || item.headline}</p><Link className="light-link" to={`/principles#${key}`}>{principles.subheadline}</Link></div></details>;
         })}</div>
       </section>}
   </>,
   <>
       <section data-cms-key="light_scale"  className="light-section light-scale">
         <div className="light-section-head"><p className="light-eyebrow">{tr('Scales of impact')}</p><h2>{scaleCopy?.headline}</h2><p>{scaleCopy?.subheadline}</p></div>
-        <div className="light-scale-options" role="group" aria-label={tr('Scale of impact')}>{HOME_V3_SCALES.map((item, index) => <button key={item.id} type="button" aria-pressed={scale === index} onClick={() => setScale(index)}><span className="light-ray-label"><span className="light-ray-prefix">{tr(item.label).split(' ').slice(0, -1).join(' ') || '\u00a0'}</span><strong>{tr(item.label).split(' ').slice(-1)[0]}</strong><span aria-hidden="true">&nbsp;</span></span></button>)}</div>
+        <div className="light-scale-options" role="group" aria-label={tr('Scale of impact')}>{HOME_V3_SCALES.map((item, index) => <button key={item.id} type="button" aria-label={tr(item.label)} aria-pressed={scale === index} onClick={() => setScale(index)}><span className="light-ray-label"><span className="light-ray-prefix">{index === 6 ? '\u00a0' : tr(item.label).split(' ').slice(0, -1).join(' ') || '\u00a0'}</span><strong>{index === 6 ? beyond?.label || tr('BEYOND') : tr(item.label).split(' ').slice(-1)[0]}</strong><span className="light-ray-suffix">{index === 6 ? beyond?.headline || tr('OUR WORLD') : '\u00a0'}</span></span></button>)}</div>
         <div className="light-scale-response" aria-live="polite"><h3>{currentScale?.headline}</h3><p>{scaleCopy?.body}</p></div>
       </section>
   </>
