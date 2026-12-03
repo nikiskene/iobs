@@ -15,7 +15,7 @@ export default function SeamlessWaves({ source, image, startOnScroll = false }: 
   const [playing, setPlaying] = useState(!startOnScroll);
   const [failed, setFailed] = useState(false);
   const desired = useRef(!startOnScroll);
-  const interacted = useRef(false);
+  const manualChoice = useRef(false);
   useEffect(() => {
     const preference = matchMedia('(prefers-reduced-motion: reduce)');
     const update = () => setMotion(!preference.matches);
@@ -29,11 +29,21 @@ export default function SeamlessWaves({ source, image, startOnScroll = false }: 
     if (!first || !second) return;
     const start = () => { if (desired.current) void first.play().catch(() => { if (!disposed) { desired.current = false; setPlaying(false); } }); };
     start();
-    const beginOnScroll = () => {
-      if (!startOnScroll || interacted.current || scrollY < 2) return;
-      interacted.current = true; desired.current = true; setPlaying(true); start();
+    const beginOnScroll = (event: Event) => {
+      if (!startOnScroll || manualChoice.current || desired.current || document.hidden) return;
+      if (event.type === 'scroll' && scrollY < 2) return;
+      if (event instanceof WheelEvent && !event.deltaX && !event.deltaY) return;
+      if (event instanceof KeyboardEvent) {
+        if (!['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(event.key)
+          || event.metaKey || event.ctrlKey || event.altKey
+          || (event.target instanceof Element && event.target.closest('input,textarea,select,[contenteditable="true"]'))) return;
+      }
+      // Start on the gesture itself, before the document has moved. If playback
+      // is temporarily rejected, the next gesture can retry; manual pause wins.
+      desired.current = true; setPlaying(true); start();
     };
-    if (startOnScroll) window.addEventListener('scroll', beginOnScroll, {passive:true});
+    const scrollEvents = ['wheel','touchmove','keydown','scroll'] as const;
+    if (startOnScroll) scrollEvents.forEach(name => window.addEventListener(name, beginOnScroll, {passive:true}));
     const tick = () => {
       const current = clips.current[active]!, next = clips.current[1 - active]!;
       if (desired.current && !document.hidden && Number.isFinite(current.duration) && current.duration > 1) {
@@ -65,14 +75,14 @@ export default function SeamlessWaves({ source, image, startOnScroll = false }: 
       });
     };
     document.addEventListener('visibilitychange', visibility);
-    return () => { disposed = true; window.removeEventListener('scroll', beginOnScroll); cancelAnimationFrame(frame); document.removeEventListener('visibilitychange', visibility); clips.current.forEach(clip => clip?.pause()); };
+    return () => { disposed = true; scrollEvents.forEach(name => window.removeEventListener(name, beginOnScroll)); cancelAnimationFrame(frame); document.removeEventListener('visibilitychange', visibility); clips.current.forEach(clip => clip?.pause()); };
   }, [motion, failed, source, startOnScroll]);
   const toggle = () => {
-    interacted.current = true; desired.current = !desired.current; setPlaying(desired.current);
+    manualChoice.current = true; desired.current = !desired.current; setPlaying(desired.current);
     clips.current.forEach(clip => {
       if (!clip) return;
       if (!desired.current) clip.pause();
-      else if (clip.style.opacity !== '0') void clip.play().catch(() => setPlaying(false));
+      else if (clip.style.opacity !== '0') void clip.play().catch(() => { desired.current = false; setPlaying(false); });
     });
   };
   return <div className="light-waves">

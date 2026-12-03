@@ -84,7 +84,7 @@ export default function ScrollHero() {
     {labels.map((label,index)=><a key={ids[index]} href={`#${ids[index]}`} aria-current={active===index?'step':undefined}>{label}</a>)}
    </nav>
    <div className="scroll-scenes">{scenes.map((scene,index)=><div key={ids[index]} ref={element=>{panels.current[index]=element;}} id={enhanced?undefined:ids[index]} className={`scroll-scene scroll-scene-${index}`} style={sceneStyle(index)} aria-hidden={enhanced && active!==index}>{scene}</div>)}</div>
-   <p className="scroll-hero-claim">{get('site_claim')?.headline?.replace('what your do does','what you do does')}</p>
+   <p className="scroll-hero-claim">{get('light_hero_claim')?.headline}</p>
    <a className="scroll-hero-next" href={active<2?`#${ids[active+1]}`:'#the-principle'}>{navigation?.body || tr('Scroll to explore')} <span aria-hidden="true">↓</span></a>
   </div>
  </div>;
