@@ -30,7 +30,15 @@ separate step after visual and workflow review. Previous code remains in Git.
 
 The preview uses the existing backend. Saving content or submitting forms writes
 to the same backend as production; public/shared record edits should be deliberate.
-The redesign introduces no database migration or permission changes.
+The redesign adds two backwards-compatible preview migrations:
+`20261203120000_nomination_preview.sql` and
+`20261203123000_public_preview_list.sql`. Both were applied to the existing
+backend on 3 December 2026 and recorded in its migration ledger. They add a
+240-character preview to company submissions and the award inbox; the old APIs
+remain available. The homepage and acknowledgement gallery use the same company
+preview, falling back to the full description when blank. Published gallery
+reads expose only approved records. Member edits retain owner checks and return
+the entry to moderation. No existing descriptions or approvals were changed.
 
 ## Mobile and iOS
 
@@ -59,3 +67,12 @@ Run `npm run typecheck`, `npm run build`, `node tests/cms-publication.mjs`, and 
 existing relevant database-security checks. Browser QA should cover phone and
 desktop, Arabic RTL, the film boundary, public detail pages, and login redirects.
 Do not create test members, nominations, mailboxes or signatures in production.
+
+## Homepage refinement, 3 December 2026
+
+Desktop uses the ocean film as a full-width background with a solid light panel
+for the claim. The five questions use compact typography with principle names
+revealed on expansion; their copy remains in the CMS. Four smaller story cards
+show two preview lines and a ray disclosure. The seven impact rays share one row,
+with rotated labels on phones. Footer link groups use native disclosures and the
+copyright/cookies/edition controls share a row. Other page content is retained.

@@ -1,3 +1,4 @@
+import { PREVIEW_MAX_LENGTH } from '../../lib/acknowledgements';
 import { useRef, useState, type FormEvent } from 'react';
 import AwardPageHero from '../../components/awards/AwardPageHero';
 import { supabase } from '../../lib/supabase';
@@ -38,9 +39,9 @@ export default function NominatePage() {
     sending.current = true;
     setState('sending');
     try {
-      const { error } = await supabase.rpc('submit_award_nomination', {
+      const { error } = await supabase.rpc('submit_award_nomination_preview', {
         p_name: read('name'), p_email: read('email'), p_ray: ray[0], p_ray_label: ray[1],
-        p_principles: Object.fromEntries(PRINCIPLE_IDS.map((id, index) => [id, answers[index]])),
+        p_preview: read('preview'), p_principles: Object.fromEntries(PRINCIPLE_IDS.map((id, index) => [id, answers[index]])),
         p_link: read('link'), p_locale: locale,
       });
       if (error) throw error;
@@ -63,6 +64,7 @@ export default function NominatePage() {
         }}>
           <fieldset disabled={state === 'sending'} className="nomination-fields">
             <label>{p.who}<input name="name" required maxLength={120} pattern=".*\S.*" /></label>
+            <label>{locale === 'ar' ? 'نبذة قصيرة' : 'Preview'}<textarea name="preview" maxLength={PREVIEW_MAX_LENGTH} rows={2} /></label><p className="nomination-help">{locale === 'ar' ? 'حتى 240 حرفاً.' : 'Up to 240 characters. A short introduction, separate from the full nomination.'}</p>
             <label>{copy.ray}<select name="ray" required defaultValue="" aria-describedby="ray-help">
               <option value="" disabled>{copy.choose}</option>
               {NOMINATION_RAYS.map(([id, en, ar]) => <option key={id} value={id}>{locale === 'ar' ? ar : en}</option>)}

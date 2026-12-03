@@ -305,11 +305,6 @@
     "context": "src/components/institute/ChaptersSection.tsx"
   },
   {
-    "key": "page_text_d47d7cb0e4f8fd2be5ee",
-    "source": "More",
-    "context": "src/components/institute/ChaptersSection.tsx"
-  },
-  {
     "key": "page_text_604b1095d77abc36eb69",
     "source": "Our chapters",
     "context": "src/components/institute/ChaptersSection.tsx"
@@ -437,11 +432,6 @@
   {
     "key": "page_text_97927fc62f2f96527156",
     "source": "Principles in this nomination",
-    "context": "src/pages/acknowledgement/AcknowledgementPage.tsx"
-  },
-  {
-    "key": "page_text_f585646683ea3de00bdc",
-    "source": "Ray of impact",
     "context": "src/pages/acknowledgement/AcknowledgementPage.tsx"
   },
   {
@@ -775,11 +765,6 @@
     "context": "src/pages/LightHomePage.tsx"
   },
   {
-    "key": "page_text_8c50bc072a034480f336",
-    "source": "Beautiful Success",
-    "context": "src/pages/LightHomePage.tsx"
-  },
-  {
     "key": "page_text_382ab02a236dd81a0355",
     "source": "Loading acknowledgements…",
     "context": "src/pages/LightHomePage.tsx"
@@ -790,8 +775,18 @@
     "context": "src/pages/LightHomePage.tsx"
   },
   {
+    "key": "page_text_d47d7cb0e4f8fd2be5ee",
+    "source": "More",
+    "context": "src/pages/LightHomePage.tsx"
+  },
+  {
     "key": "page_text_efa1e1aa62f79fc3d11d",
     "source": "Page chapters",
+    "context": "src/pages/LightHomePage.tsx"
+  },
+  {
+    "key": "page_text_f585646683ea3de00bdc",
+    "source": "Ray of impact",
     "context": "src/pages/LightHomePage.tsx"
   },
   {

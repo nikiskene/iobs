@@ -1,3 +1,4 @@
+import { listAcknowledgements } from '../lib/listAcknowledgements';
 import CmsSections from '../components/CmsSections';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -7,8 +8,7 @@ import SeamlessWaves from '../components/SeamlessWaves';
 import { useAwardSiteContent } from '../providers/AwardSiteContentProvider';
 import { PRINCIPLE_KEYS, HOME_V3_SCALES } from '../content/homeV3Content';
 import { usePublicChapters } from '../hooks/usePublicChapters';
-import { supabase } from '../lib/supabase';
-import { safeWebUrl, type AcknowledgementNomination } from '../lib/acknowledgements';
+import { acknowledgementPreview, safeWebUrl, type AcknowledgementNomination } from '../lib/acknowledgements';
 
 export default function LightHomePage() {
   const { get, translate: tr } = useAwardSiteContent();
@@ -18,7 +18,7 @@ export default function LightHomePage() {
   const stories = get('light_stories');
   const chapterCopy = get('light_chapters');
   const invitation = get('light_invitation');
-  const scaleCopy = get('light_scale')?.id ? get('light_scale') : get('v3_scale');
+  const scaleCopy = get('light_scale');
   const [scale, setScale] = useState(0);
   const [items, setItems] = useState<AcknowledgementNomination[]>([]);
   const [storyState, setStoryState] = useState<'loading'|'ready'|'error'>('loading');
@@ -26,7 +26,7 @@ export default function LightHomePage() {
   const [active, setActive] = useState('opening');
   useEffect(() => {
     let live = true;
-    void supabase.rpc('list_acknowledgements', { p_offset: 0, p_limit: 2 }).then(({ data, error }) => {
+    void listAcknowledgements(0, 4).then(({ data, error }) => {
       if (!live) return;
       if (error) setStoryState('error');
       else { setItems(data || []); setStoryState('ready'); }
@@ -53,7 +53,7 @@ export default function LightHomePage() {
           <h1>{hero?.headline}</h1>
           <div className="light-opening-bottom"><p>{hero?.body}</p><a className="light-link" href="#the-principle">{hero?.subheadline}</a></div>
         </div>
-        <div className="light-opening-film"><SeamlessWaves source={safeWebUrl(hero?.media_url || '')} image={safeWebUrl(hero?.media_path || '')} /><p className="light-film-caption">{get('site_claim')?.headline}</p></div>
+        <div className="light-opening-film"><SeamlessWaves source={safeWebUrl(hero?.media_url || '')} image={safeWebUrl(hero?.media_path || '')} /></div><p className="light-film-caption">{get('site_claim')?.headline?.replace('what your do does', 'what you do does')}</p>
       </section>
       <CmsSections>
       {principle?.is_active && <section data-cms-key="light_principle" id="the-principle" data-light-chapter className="light-principle light-section">
@@ -65,22 +65,26 @@ export default function LightHomePage() {
         <div className="light-principles-list">{PRINCIPLE_KEYS.map(key => {
           const item = get(key);
           if (!item?.is_active) return null;
-          return <details key={key} className="light-principle-row"><summary><span>{item.label}</span><h3>{item.headline}</h3><span className="light-expand" aria-hidden="true">+</span></summary><div className="light-principle-answer"><p>{item.body || item.subheadline || item.headline}</p><Link className="light-link" to={`/principles#${key}`}>{principles.subheadline}</Link></div></details>;
+          const question = get(`light_question_${['offer','create','echo','momentum','legacy'][PRINCIPLE_KEYS.indexOf(key)]}`);
+          return <details key={key} className="light-principle-row"><summary><h3 className="light-question-design"><span>{question?.label}</span><strong>{question?.headline}</strong>{question?.subheadline && <span>{question.subheadline}</span>}</h3><p className="light-question-contrast">{question?.body}</p><span className="light-expand" aria-label={tr('More')}>+</span></summary><div className="light-principle-answer"><h4>{item.label}</h4><p>{item.body || item.subheadline || item.headline}</p><Link className="light-link" to={`/principles#${key}`}>{principles.subheadline}</Link></div></details>;
         })}</div>
       </section>}
       {stories?.is_active && <section data-cms-key="light_stories" id="recognition" data-light-chapter className="light-section light-recognition">
         <div className="light-section-head"><p className="light-eyebrow">{stories.label}</p><h2>{stories.headline}</h2><p>{stories.body}</p></div>
         {storyState === 'loading' && <p role="status">{tr('Loading acknowledgements…')}</p>}
         {storyState === 'error' && <p role="status">{tr('Acknowledgements could not be loaded. Please try again shortly.')}</p>}
-        <div className="light-stories">{items.map(item => <Link className="light-story" to={`/acknowledgement?nomination=${encodeURIComponent(item.id)}`} key={item.id}>
-          {safeWebUrl(item.image_url) && <div className="light-story-image"><img src={safeWebUrl(item.image_url)} loading="lazy" alt="" /></div>}
-          <p className="light-eyebrow">{tr('Beautiful Success')}</p><h3>{item.company_name}</h3><p>{item.description}</p>
-        </Link>)}</div>
+        <div className="light-stories">{items.map(item => <article className="light-story" key={item.id}>
+          <Link to={`/acknowledgement?nomination=${encodeURIComponent(item.id)}`}>
+            <div className="light-story-image">{safeWebUrl(item.image_url) ? <img src={safeWebUrl(item.image_url)} loading="lazy" alt="" /> : <span>{item.company_name.charAt(0)}</span>}</div>
+            <h3>{item.company_name}</h3><p className="light-story-preview">{tr(acknowledgementPreview(item))}</p>
+          </Link>
+          <details className="light-story-ray"><summary>{tr('Ray of impact')} <span aria-hidden="true">+</span></summary><p>{tr(HOME_V3_SCALES.find(ray => ray.id === item.ray)?.label || item.ray)}</p></details>
+        </article>)}</div>
         <Link className="light-link" to="/acknowledgement">{stories.subheadline}</Link>
       </section>}
       <section data-cms-key="light_scale" id="scale-of-impact" className="light-section light-scale">
         <div className="light-section-head"><p className="light-eyebrow">{tr('Scales of impact')}</p><h2>{scaleCopy?.headline}</h2><p>{scaleCopy?.subheadline}</p></div>
-        <div className="light-scale-options" role="group" aria-label={tr('Scale of impact')}>{HOME_V3_SCALES.map((item, index) => <button key={item.id} type="button" aria-pressed={scale === index} onClick={() => setScale(index)}>{tr(item.label)}</button>)}</div>
+        <div className="light-scale-options" role="group" aria-label={tr('Scale of impact')}>{HOME_V3_SCALES.map((item, index) => <button key={item.id} type="button" aria-pressed={scale === index} onClick={() => setScale(index)}><span>{index >= 5 ? <>{tr(item.label).split(' ').slice(0, -1).join(' ')}<br />{tr(item.label).split(' ').slice(-1)[0]}</> : tr(item.label)}</span></button>)}</div>
         <div className="light-scale-response" aria-live="polite"><h3>{currentScale?.headline}</h3><p>{scaleCopy?.body}</p></div>
       </section>
       {chapterCopy?.is_active && <section data-cms-key="light_chapters" id="chapters" data-light-chapter className="light-section light-chapters">

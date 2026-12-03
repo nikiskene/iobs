@@ -11,7 +11,7 @@ import { arabicCmsCatalog, translateArabicCms } from '../../content/localizedCms
 import { localizedContentKey, type AwardSiteContent } from '../../providers/AwardSiteContentProvider';
 
 const inputClass = 'w-full rounded-md border border-white/10 bg-white/5 px-4 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-amber-500';
-const sectionLabels: Record<string,string> = { light_home:'New Homepage', light_global:'New Footer', light_navigation:'New Navigation', page_text:'Page text', global:'Global', hero:'Homepage Hero', homepage:'Homepage Sections', homepage_v3:'Homepage V3', partners:'Partners', general:'General', translations:'CMS translations' };
+const sectionLabels: Record<string,string> = { light_home:'New Homepage', light_principles:'Homepage question designs', light_global:'New Footer', light_navigation:'New Navigation', page_text:'Page text', global:'Global', hero:'Homepage Hero', homepage:'Homepage Sections', homepage_v3:'Homepage V3', partners:'Partners', general:'General', translations:'CMS translations' };
 
 export default function AwardSiteContentAdmin() {
   const [params] = useSearchParams();
