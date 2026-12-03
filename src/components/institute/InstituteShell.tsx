@@ -1,3 +1,5 @@
+import { useLocation } from 'react-router-dom';
+import InstituteBackground from './InstituteBackground';
 // src/components/institute/InstituteShell.tsx
 
 import { PropsWithChildren } from 'react';
@@ -11,10 +13,12 @@ import './locale.css';
 
 export default function InstituteShell({ children }: PropsWithChildren) {
   const { scale } = useImpactScale();
+  const legacy = useLocation().pathname === '/';
 
   return (
 
         <div className={`institute-shell scale-${scale}`}>
+          {legacy && <InstituteBackground />}
           <div className="institute-frame">
             <InstituteHeader />
             {children}

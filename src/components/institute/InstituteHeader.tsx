@@ -53,7 +53,7 @@ export default function InstituteHeader() {
       <a className="light-skip" href="#main-content">{tr("Skip to content")}</a>
       <header className="institute-header">
         <Link className="institute-logo" to="/" aria-label={tr("Institute of Beautiful Success")}>
-          <InstituteLogo tone="positive" />
+          <InstituteLogo tone={location.pathname === '/' ? 'negative' : 'positive'} />
         </Link>
         <nav aria-label={tr("Main navigation")}>
           {PUBLIC_LINKS.map(([to, label]) => <Link to={to} key={to}>{tr(label)}</Link>)}

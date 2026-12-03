@@ -32,7 +32,8 @@ export default function LoginPage() {
     if (authError) { setError(authError.message); setLoading(false); return; }
     const { data: profile } = await supabase.from("profiles").select("role").eq("id", authData.user.id).maybeSingle();
     const returnTo = searchParams.get('returnTo');
-    navigate(returnTo === '/acknowledgement' || returnTo === '/acknowledgement/nominate' || returnTo === '/acknowledgement/mine' ? returnTo : profile?.role === "admin" ? "/admin" : "/dashboard");
+    const safeReturn = returnTo && /^\/(?:admin|dashboard|work|acknowledgement)(?:[/?#]|$)/.test(returnTo) && !returnTo.includes('\\') ? returnTo : null;
+    navigate(safeReturn || (['admin','super_admin'].includes(profile?.role || '') ? '/admin' : '/dashboard'));
   }
 
   return (

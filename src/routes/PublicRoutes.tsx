@@ -7,7 +7,7 @@ import PublicLayout from './PublicLayout';
 import InstitutePublicFrame from '../components/institute/InstitutePublicFrame';
 import LightHomePage from '../pages/LightHomePage';
 
-const HomePreviewPage = lazy(() => import('../pages/HomePreviewPage'));
+const HomeV3Page = lazy(() => import('../pages/HomeV3Page'));
 const PrinciplesPreviewPage = lazy(() => import('../pages/LightPrinciplesPage'));
 
 
@@ -46,9 +46,9 @@ const WaiverTermsPage = lazy(() => import('../pages/public/WaiverTermsPage'));
 export default function PublicRoutes() {
   return (
     <>
-      <Route path="/" element={<LightHomePage />} />
-      <Route path="/b1" element={<Navigate to="/" replace />} />
-      <Route path="/b" element={<HomePreviewPage />} />
+      <Route path="/" element={<HomeV3Page />} />
+      <Route path="/b1" element={<Navigate to="/b" replace />} />
+      <Route path="/b" element={<LightHomePage />} />
       <Route path="/principles" element={<PrinciplesPreviewPage />} />
 
       <Route path="/schedule" element={<InstitutePublicFrame><SchedulePage /></InstitutePublicFrame>} />

@@ -416,3 +416,5 @@ html[dir='rtl'] .is-enhanced .scroll-scene { padding-inline:180px 70px; }
 .iobs-light .award-footer-intro .institute-brand { display:block; width:100%; max-width:none; }
 .iobs-light .award-footer-intro img { display:block; width:100%; height:auto; object-fit:contain; }
 .iobs-light .award-footer-intro p { width:100%; max-width:none; margin:9px 0 0; white-space:nowrap; font-size:4.25cqi; line-height:1.25; letter-spacing:-.01em; }
+
+.iobs-legacy { background:#050406; color:#f5f0e8; color-scheme:dark; }
