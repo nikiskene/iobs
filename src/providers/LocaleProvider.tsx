@@ -84,8 +84,9 @@ const DICTIONARIES: Record<Locale, Dictionary> = { en: EN, de: DE, fr: FR, ar: A
 type LocaleContextValue = { locale: Locale; setLocale: (locale: Locale) => void; t: (key: string, vars?: Record<string,string>) => string; isRtl: boolean };
 const LocaleContext = createContext<LocaleContextValue>({ locale:'en', setLocale:()=>{}, t:(key)=>EN[key] || key, isRtl:false });
 
-export function LocaleProvider({ children }: { children: ReactNode }) {
+export function LocaleProvider({ children, prerendered = false }: { children: ReactNode; prerendered?: boolean }) {
   const [locale, setLocaleState] = useState<Locale>(() => {
+    if (prerendered) return 'en';
     const requested = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('lang') : null;
     if (requested && ACTIVE_LOCALES.includes(requested as Locale)) { window.localStorage.setItem('beautiful-success-locale', requested); return requested as Locale; }
     const stored = typeof window !== 'undefined' ? window.localStorage.getItem('beautiful-success-locale') : null;
@@ -93,6 +94,18 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     const browser = typeof navigator !== 'undefined' ? navigator.language.slice(0,2).toLowerCase() : 'en';
     return ACTIVE_LOCALES.includes(browser as Locale) ? browser as Locale : 'en';
   });
+  // Hydration starts with the same English snapshot as the server. Restore
+  // the visitor's language immediately afterwards without replacing the page.
+  useEffect(() => {
+    if (!prerendered) return;
+    const requested = new URLSearchParams(location.search).get('lang');
+    const stored = localStorage.getItem('beautiful-success-locale');
+    const next = requested || stored || navigator.language.slice(0,2).toLowerCase();
+    if (ACTIVE_LOCALES.includes(next as Locale)) {
+      setLocaleState(next as Locale);
+      if (requested) localStorage.setItem('beautiful-success-locale', next);
+    }
+  }, [prerendered]);
   const setLocale = (next: Locale) => { setLocaleState(next); window.localStorage.setItem('beautiful-success-locale', next); const url = new URL(window.location.href); if (url.searchParams.has('lang')) { url.searchParams.set('lang', next); window.history.replaceState(window.history.state, '', url); } };
   const isRtl = locale === 'ar';
   useEffect(() => {

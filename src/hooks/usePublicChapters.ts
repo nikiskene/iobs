@@ -17,7 +17,7 @@ export type PublicChapter = {
 export type ChapterHead = { chapter_id: string; full_name: string; photo_url: string };
 export type ChapterEvent = { id: string; chapter_id: string; title: string; start_date: string; slug: string };
 
-export function usePublicChapters(includeEvents = false) {
+export function usePublicChapters(includeEvents = false, enabled = true) {
   const { translate } = useAwardSiteContent();
   const [chapters, setChapters] = useState<PublicChapter[]>([]);
   const [heads, setHeads] = useState<ChapterHead[]>([]);
@@ -25,6 +25,7 @@ export function usePublicChapters(includeEvents = false) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   useEffect(() => {
+    if (!enabled) return;
     let active = true;
     setLoading(true);
     setError(false);
@@ -51,6 +52,6 @@ export function usePublicChapters(includeEvents = false) {
       if (active) setLoading(false);
     });
     return () => { active = false; };
-  }, [includeEvents]);
+  }, [includeEvents, enabled]);
   return { chapters: localizeCmsRecord(chapters, translate), heads, events: localizeCmsRecord(events, translate), loading, error };
 }

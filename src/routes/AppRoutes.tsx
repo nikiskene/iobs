@@ -1,20 +1,11 @@
-// src/routes/AppRoutes.tsx
+import { lazy } from 'react';
+import { useLocation } from 'react-router-dom';
+import LightHomePage from '../pages/LightHomePage';
 
-import { Routes } from 'react-router-dom';
-import PublicRoutes from './PublicRoutes';
-import DashboardRoutes from './DashboardRoutes';
-import AdminRoutes from './AdminRoutes';
-import BeauRoutes from './BeauRoutes';
-import TeamRoutes from './TeamRoutes';
-
+// Keep workspace navigation, access gates and secondary layouts out of the
+// homepage's initial module graph. Their original route definitions stay intact.
+const SecondaryRoutes = lazy(() => import('./SecondaryRoutes'));
 export default function AppRoutes() {
-  return (
-    <Routes>
-      {PublicRoutes()}
-      {BeauRoutes()}
-      {DashboardRoutes()}
-      {TeamRoutes()}
-      {AdminRoutes()}
-    </Routes>
-  );
+  const { pathname } = useLocation();
+  return pathname === '/' ? <LightHomePage /> : <SecondaryRoutes />;
 }
