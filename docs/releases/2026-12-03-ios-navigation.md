@@ -16,5 +16,7 @@
 The existing content-review worker is not running and Instagram is not connected.
 This update does not enable automatic publication or bypass any consent/review gate.
 
-Version 0.1.0, build 5. Signing/upload/processing must be verified separately;
-writing this note does not establish TestFlight availability.
+Version 0.1.0, build 5: archive and App Store Connect upload succeeded. Apple
+processing completed, and the IOBS Internal group visibly shows build 5 as Testing
+with its existing single tester. This confirms beta availability, not physical-device
+QA of the new screens or authenticated administrative saves.
