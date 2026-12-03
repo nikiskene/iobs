@@ -418,3 +418,17 @@ html[dir='rtl'] .is-enhanced .scroll-scene { padding-inline:180px 70px; }
 .iobs-light .award-footer-intro p { width:100%; max-width:none; margin:9px 0 0; white-space:nowrap; font-size:4.25cqi; line-height:1.25; letter-spacing:-.01em; }
 
 .iobs-legacy { background:#050406; color:#f5f0e8; color-scheme:dark; }
+
+/* Equal closed-summary tracks keep the five lower rules aligned, even on expand. */
+.is-enhanced .scroll-scene .light-principle-row { border-bottom:0; }
+.is-enhanced .scroll-scene .light-principle-row summary { height:240px; min-height:240px; border-bottom:1px solid #ffffff55; box-sizing:border-box; }
+@media(max-height:760px) and (min-width:900px) {
+ .is-enhanced .scroll-scene .light-principle-row summary { height:210px; min-height:210px; }
+}
+@media(max-width:899px) {
+ .is-static .scroll-intro .light-opening-copy,.is-static .scroll-intro h1 { color:#fff; }
+ .is-static .scroll-intro h1 { text-shadow:0 2px 18px #0e201c55; }
+ .is-static .scroll-intro .light-opening-bottom p { font-size:16px; }
+ .is-static .scroll-hero-sentence { display:block; }
+ .iobs-light .award-footer { border-top:0; }
+}
