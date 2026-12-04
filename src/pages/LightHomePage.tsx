@@ -18,6 +18,7 @@ export default function LightHomePage() {
   const stories = get('light_stories');
   const chapterCopy = get('light_chapters');
   const invitation = get('light_invitation');
+  const yourOS = get('your_os_intro');
   const [items, setItems] = useState<AcknowledgementNomination[]>([]);
   const [storyState, setStoryState] = useState<'loading'|'ready'|'error'>('loading');
   const storySection = useNearViewport<HTMLElement>('500px');
@@ -64,6 +65,7 @@ export default function LightHomePage() {
         <Link className="light-link" to="/chapters">{chapterCopy.subheadline}</Link>
       </section>}
       {invitation?.is_active && <section data-cms-key="light_invitation" className="light-section light-invitation"><p className="light-eyebrow">{invitation.label}</p><h2>{invitation.headline}</h2><p>{invitation.body}</p><Link className="light-button" to="/acknowledgement/nominate">{invitation.subheadline}</Link><Link className="light-link" to="/contact">{tr('Start a conversation')}</Link></section>}
+      {yourOS?.is_active !== false && <section data-cms-key="your_os_intro" className="light-section light-invitation" aria-label="YourOS"><p className="light-eyebrow">{yourOS?.label||'YourOS · Identity. Choices. Speed.'}</p><h2>{yourOS?.headline||'What do you want to be known for?'}</h2><p>{yourOS?.body||'Four simple questions. Three possible identities. Find a starting point for the choices you make next.'}</p><Link className="light-button" to="/youros">{yourOS?.subheadline||'Create your identity'}</Link></section>}
       </CmsSections>
     </main>
     <InstituteFooter />

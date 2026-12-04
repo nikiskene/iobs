@@ -12,7 +12,7 @@ export default function InstituteFooter() {
   const claim = get('light_footer') || get('site_claim');
   const columns = [
     [t('footer.award'), [[t('footer.categories'), '/categories'], [t('footer.judging'), '/judging'], [t('footer.nominate'), '/award/nominate'], [t('footer.enter'), '/enter']]],
-    [t('footer.institute'), [[tr('Acknowledgement'), '/acknowledgement'], [t('footer.team'), '/team'], [tr('Cases'), '/thesis'], [t('footer.voices'), '/voices'], [t('footer.assembly'), '/assembly'], [t('footer.experiences'), '/expeditions'], [t('footer.contact'), '/contact']]],
+    [t('footer.institute'), [['YourOS', '/youros'], [tr('Acknowledgement'), '/acknowledgement'], [t('footer.team'), '/team'], [tr('Cases'), '/thesis'], [t('footer.voices'), '/voices'], [t('footer.assembly'), '/assembly'], [t('footer.experiences'), '/expeditions'], [t('footer.contact'), '/contact']]],
     [t('footer.institutional'), [[tr('Chapters'), '/chapters'], [t('footer.foundingPartners'), '/partners'], [t('footer.governance'), '/judging'], [tr('Log in'), '/login'], [tr('Legal'), '/legal']]],
   ];
 

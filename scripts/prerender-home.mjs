@@ -11,7 +11,7 @@ endpoint.searchParams.set('order', 'display_order');
 endpoint.searchParams.set('locale', 'eq.en');
 const response = await fetch(endpoint, { headers: { apikey: key, Authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(20000) });
 if (!response.ok) throw new Error(`Homepage public CMS snapshot failed (${response.status}); refusing to publish stale copy.`);
-const rows = (await response.json()).filter(row => /^(light_|hero_)/.test(row.content_key) || ['site_claim','partners_intro'].includes(row.content_key) || ['publication','translations','page_text'].includes(row.section));
+const rows = (await response.json()).filter(row => /^(light_|hero_)/.test(row.content_key) || ['site_claim','partners_intro','your_os_intro'].includes(row.content_key) || ['publication','translations','page_text'].includes(row.section));
 const manifest = JSON.parse(await readFile('dist/.vite/manifest.json', 'utf8'));
 const server = await createServer({ server: { middlewareMode: true }, appType: 'custom' });
 try {

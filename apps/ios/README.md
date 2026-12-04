@@ -10,10 +10,11 @@ Compact layouts use one column. Wider layouts use adaptive story/chapter grids
 and a split hero, preserving native navigation when the available width changes.
 Headings scale with Dynamic Type.
 
-Account links open existing web tools for Work, waivers, inbox, email settings
-and administration. These tools still run on the website, and the browser may
-require its own sign-in. This prototype does not claim native parity for every
-administrative workflow.
+Profile name, biography and visibility settings are native. Administrators have
+native video review, English CMS text editing and a read-only member directory.
+Other Work, waiver, inbox, email and administration tools open in an in-app Safari
+controller and may require their own sign-in; complete native admin parity remains
+future work. No authentication tokens are placed in web URLs.
 
 ## Configure and build
 
@@ -40,15 +41,88 @@ generated from the web content source, then overridden by published CMS records.
 
 ## Release work remaining
 
-Physical-device testing, native Arabic localization, an approved app icon and
-App Store metadata/privacy disclosures, signing, TestFlight distribution and
-release review remain. Push notifications, offline record editing and universal
-links are not implemented. Existing backend permissions remain authoritative.
+Physical-device testing, native Arabic localization, App Store metadata/privacy
+disclosures and release review remain. Video drafts now support local editing;
+push notifications and universal links are not implemented. TestFlight signing
+and upload status is recorded in the release notes. Existing backend permissions remain authoritative.
 
-## Verification status
+## App navigation and journal — December 2026
 
-Generic iOS Simulator builds pass with the configured shared backend and preview
-web host. The local Device Hub listed an iPhone Duo target, but its live display
-connection timed out. Native runtime, folded/unfolded transitions and signed-in
-flows therefore remain unverified. Website phone/desktop and Arabic RTL checks
-were performed separately.
+The opening screen plays the bundled mobile ocean film, muted and looping, with
+only the CMS headline and Enter. Enter opens a structured Institute page with a
+prominent observation submission card. Signed-in accounts get Successes, Create
+and Journal action tiles. Tabs provide Home, Successes, Create, Journal and Settings;
+the festival preview remains reachable from Home. Reduce Motion pauses the ocean.
+
+Editorial scroll pages receive a finite viewport width before laying out text and
+images. Photos crop inside their given width. Headings wrap vertically, and the
+studio constrains the compact editor to its safe-area width. iPhone 17 Pro simulator
+checks cover nine screens at 320, 402 and 740 points without horizontal scrolling;
+rendered phone snapshots were inspected. Physical phone and authenticated admin
+save verification remain with the beta tester.
+
+Journal entries have stable IDs, entry/edit dates, moment, selected principle codes,
+reflection, scale and next step. The last 30 days are compared with the previous 30
+using tag frequencies, not a purported scientific success score. Entries can be
+created and edited. Device-local protected files are separated by signed-in account
+(or a separate signed-out device journal) and excluded from backup; cloud sync is
+not implemented. Export creates a deliberately shared versioned JSON dataset with
+ISO dates and full private writing. Persistence, account isolation, corruption
+preservation and export round trips are covered by native tests.
+
+## Native video studio — December 2026
+
+The Create tab records or imports a video up to 60 seconds. Drafts are stored in
+protected app-local files and excluded from device backups. On-device Speech
+Recognition supplies word times where supported; unavailable/denied recognition
+leaves the draft intact and offers a manually editable transcript. Correcting
+words preserves times when the word count is unchanged; changing the count
+redistributes timing and requires previewing before export.
+
+The studio has three caption fonts, size controls and three highlight palettes.
+The current word receives a coloured background. The finished 720×1280 MP4 burns
+in captions, frame, brand and speaker name; a separate name thumbnail is generated.
+Core Image/software composition avoids a crash in the installed Duo simulator's
+Core Animation video compositor. The compact screen stacks preview and editing;
+widths of 680 points or more place preview beside the controls and resize without
+assuming a particular hinge API.
+
+The speaker is distinct from the uploading account. Self-recordings start with
+the profile name and require the account's versioned media release acceptance.
+A guest has their own entered name and signs the existing release with PencilKit
+for that submission. Changing identity or contribution creates a new submission
+and invalidates the previous guest receipt. Uploaded media cannot be overwritten.
+
+Submit uploads privately and queues a server review. Only an approved movie with
+valid consent can be published. Account administrators have a native review
+screen with evidence/reasons; community films support reporting and contributor
+blocking. Withdrawal removes a film from public listings; already issued signed
+playback links expire after five minutes. Instagram publishing is not connected.
+
+The Festival tab uses the supplied wordmarks and shows September 2027 / WTC Dubai.
+The shared database prepares three programme days (exact dates unset), speakers,
+sessions, attendee enrollment, saved sessions, opt-in networking and announcements.
+These future participant functions have no active buttons in the preview.
+
+The app backend release SQL is in `docs/releases/2026-12-03-native-studio.sql`.
+The media release resource is generated from the existing server legal source by
+`node scripts/sync-ios-waiver.mjs`. Review worker setup is documented in
+`services/video-review/README.md`; database deployment alone does not run scans.
+
+The iPhone Duo simulator tests verify identity/signature invalidation, upload
+locking, word highlight changes, an actual portrait movie export and OCR of the
+speaker name on its thumbnail. Test images are in `docs/images/`. Physical camera,
+on-device recognition, guest signing and publication still require live device QA.
+
+App Store Connect app: 6842481289, bundle `cc.iobs.companion`, team Y56U8DFD7X.
+The App Store name is IOBS Beautiful Success because IOBS was already reserved.
+
+## YourOS
+
+Native four-question identity creation uses the same server endpoint and private
+identity records as `/youros`. Generation is public; an inline native login/signup
+sheet is required only to save. Draft answers, generated directions and edits
+persist in protected local storage without another API call. Account changes clear
+private drafts; initial private drafts stay hidden until auth restoration finishes.
+The eight public editorial CMS records drive the introduction and questions.
+See `docs/releases/2026-12-04-youros.md` for limits, caching and verification.

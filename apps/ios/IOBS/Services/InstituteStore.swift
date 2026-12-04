@@ -12,6 +12,7 @@ final class InstituteStore: ObservableObject {
     @Published var error: String?
     @Published var signingIn = false
     @Published var authError: String?
+    @Published var authReady = false
     private var baseContent: [String: ContentRow] = [:]
     let client: SupabaseClient?
 
@@ -32,6 +33,7 @@ final class InstituteStore: ObservableObject {
         guard let client else { return }
         for await (_, nextSession) in client.auth.authStateChanges {
             session = nextSession
+            authReady = true
             await loadProfile()
         }
     }
@@ -80,7 +82,7 @@ final class InstituteStore: ObservableObject {
         catch { authError = "Sign-out failed. Please try again." }
     }
 
-    private func loadProfile() async {
+    func loadProfile() async {
         guard let client, let user = session?.user else { profile = nil; return }
         do {
             profile = try await client.from("profiles")
