@@ -2,10 +2,13 @@ import SwiftUI
 
 struct YourOSView: View {
     @EnvironmentObject private var institute: InstituteStore
-    @StateObject private var engine = YourOSStore()
+    @StateObject private var engine: YourOSStore
+    @MainActor init(engine: YourOSStore? = nil) { _engine = StateObject(wrappedValue: engine ?? YourOSStore()) }
+    @FocusState private var answerFocused: Bool
     @State private var showAuth = false
     private var questions: [String] { ["Is this about you or your organization?", "What do you do?", "What makes you special?", "What are you most proud of?"].enumerated().map { index, fallback in institute.copy("your_os_question_\(index + 1)")?.headline ?? fallback } }
     var body: some View {
+        ScrollViewReader { scroll in
         PageScroll {
             EditorialHeading(label: institute.copy("your_os_intro")?.label ?? "YourOS · Based on WorldOS", title: institute.copy("your_os_intro")?.headline ?? "What do you want to be known for?")
             Text(institute.copy("your_os_intro")?.body ?? "Four simple questions. Three possible identities. A starting point for the choices you make next.").foregroundStyle(InstituteStyle.muted)
@@ -25,9 +28,9 @@ struct YourOSView: View {
                 }
                 Text("No account needed to try. On creation, your four answers go to OpenAI to generate suggestions. Avoid confidential details. Suggestions are cached privately for up to 25 hours. Your draft stays on this device.").font(.footnote).foregroundStyle(.secondary)
             }.padding(20).background(.white, in: RoundedRectangle(cornerRadius: 20)).disabled(engine.busy)
-            if engine.busy { ProgressView("Finding your directions…") }
-            if let error = engine.error { Text(error).font(.footnote).foregroundStyle(.red) }
-            if !engine.draft.suggestions.isEmpty { results }
+            if engine.busy { ProgressView("Finding your directions…").id("generation-status") }
+            if let error = engine.error { Label(error, systemImage: "exclamationmark.triangle").font(.footnote).foregroundStyle(.red).accessibilityIdentifier("youros.error").id("generation-error") }
+            if !engine.draft.suggestions.isEmpty { results.id("generation-results") }
             if let notice = engine.notice { Text(notice).font(.footnote).foregroundStyle(InstituteStyle.accent) }
             if !engine.saved.isEmpty {
                 Divider(); Text("Your saved identities").font(.system(.title2, design: .serif))
@@ -36,6 +39,10 @@ struct YourOSView: View {
                     VStack(alignment: .leading, spacing: 10) { Text(identity.statement).font(.system(.title3, design: .serif)); Text(identity.answers.subject == "individual" ? "Individual" : "Organization").font(.caption).foregroundStyle(.secondary) }.padding(18).frame(maxWidth: .infinity, alignment: .leading).background(.white, in: RoundedRectangle(cornerRadius: 16))
                 }
             }
+        }
+        .onChange(of: engine.busy) { _, busy in if busy { scroll.scrollTo("generation-status", anchor: .center) } }
+        .onChange(of: engine.error) { _, error in if error != nil { scroll.scrollTo("generation-error", anchor: .center) } }
+        .onChange(of: engine.draft.suggestions) { _, suggestions in if !suggestions.isEmpty { scroll.scrollTo("generation-results", anchor: .top) } }
         }.navigationTitle("YourOS").navigationBarTitleDisplayMode(.inline)
         .task(id: institute.session?.user.id) {
             if institute.authReady { engine.reconcile(owner: institute.session?.user.id) }
@@ -58,7 +65,7 @@ struct YourOSView: View {
                 }.pickerStyle(.menu).onChange(of: engine.draft.answers.activity) { _, _ in engine.draft.changedAnswers() }
             }
             Text(engine.draft.step == 1 ? doingLabel : engine.draft.step == 3 ? "Think of a person or moment—not necessarily an award or achievement." : "A few words are enough.").font(.subheadline)
-            TextField(engine.draft.step == 3 ? "One example is enough." : "Your answer", text: answerBinding, axis: .vertical).lineLimit(4...7).textFieldStyle(.roundedBorder).accessibilityLabel(questions[engine.draft.step])
+            TextField(engine.draft.step == 3 ? "One example is enough." : "Your answer", text: answerBinding, axis: .vertical).lineLimit(4...7).textFieldStyle(.roundedBorder).accessibilityLabel(questions[engine.draft.step]).focused($answerFocused).id(engine.draft.step)
             Text("\(answerBinding.wrappedValue.count) / 320").font(.caption).foregroundStyle(.secondary)
         }
     }
@@ -67,13 +74,19 @@ struct YourOSView: View {
         return ["product":"What do you sell?", "service":"How do you help?", "administration":"What do you administer?", "other":"What does your organization do?"][engine.draft.answers.activity] ?? "What do you do?"
     }
     private var answerBinding: Binding<String> {
-        Binding(get: { switch engine.draft.step { case 1: return engine.draft.answers.doing; case 2: return engine.draft.answers.special; default: return engine.draft.answers.proud } }, set: { value in
-            let text = String(value.prefix(320)); switch engine.draft.step { case 1: engine.draft.answers.doing = text; case 2: engine.draft.answers.special = text; default: engine.draft.answers.proud = text }; engine.draft.changedAnswers(); engine.error = nil; engine.notice = nil
+        let step = engine.draft.step
+        func current() -> String { switch step { case 1: return engine.draft.answers.doing; case 2: return engine.draft.answers.special; default: return engine.draft.answers.proud } }
+        return Binding(get: current, set: { value in
+            let text = String(value.prefix(320))
+            guard text != current() else { return }
+            switch step { case 1: engine.draft.answers.doing = text; case 2: engine.draft.answers.special = text; default: engine.draft.answers.proud = text }
+            engine.draft.changedAnswers(); engine.error = nil; engine.notice = nil
         })
     }
     @ViewBuilder private var actions: some View {
         if engine.draft.step > 0 { Button("Back") { engine.draft.step -= 1 }.buttonStyle(.bordered) }
         Button(engine.draft.step == 3 ? "Create my identities" : "Continue") {
+            answerFocused = false
             if engine.draft.step < 3 { engine.draft.step += 1 } else { Task { await engine.generate(institute: institute) } }
         }.buttonStyle(.borderedProminent).disabled(engine.draft.step > 0 && answerBinding.wrappedValue.trimmingCharacters(in: .whitespacesAndNewlines).count < 2)
     }
