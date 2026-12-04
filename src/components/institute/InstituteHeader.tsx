@@ -17,7 +17,7 @@ import { useNominationMode } from '../../providers/NominationModeProvider';
 
 export default function InstituteHeader() {
   const { get, translate: tr } = useAwardSiteContent();
-  const PUBLIC_LINKS = LIGHT_NAV.map(([path, key, field]) => [path, get(key)?.[field] || '']);
+  const PUBLIC_LINKS = [...LIGHT_NAV.map(([path, key, field]) => [path, get(key)?.[field] || '']), ['/youros', 'YourOS']];
   const { mode } = useNominationMode();
   const nominationLink = mode === 'acknowledgement' ? '/acknowledgement' : '/nominate';
   const { locale, setLocale, t } = useLocale();

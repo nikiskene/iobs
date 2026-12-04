@@ -116,3 +116,13 @@ on-device recognition, guest signing and publication still require live device Q
 
 App Store Connect app: 6842481289, bundle `cc.iobs.companion`, team Y56U8DFD7X.
 The App Store name is IOBS Beautiful Success because IOBS was already reserved.
+
+## YourOS
+
+Native four-question identity creation uses the same server endpoint and private
+identity records as `/youros`. Generation is public; an inline native login/signup
+sheet is required only to save. Draft answers, generated directions and edits
+persist in protected local storage without another API call. Account changes clear
+private drafts; initial private drafts stay hidden until auth restoration finishes.
+The eight public editorial CMS records drive the introduction and questions.
+See `docs/releases/2026-12-04-youros.md` for limits, caching and verification.

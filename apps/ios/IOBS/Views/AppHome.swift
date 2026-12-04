@@ -93,6 +93,13 @@ struct DiscoverView: View {
                     NavigationLink { JournalView() } label: { AppAction(title: "Journal", symbol: "book.closed") }
                 }.buttonStyle(.plain)
             }
+            NavigationLink { YourOSView() } label: {
+                VStack(alignment: .leading, spacing: 10) {
+                    Label("YourOS", systemImage: "person.text.rectangle").font(.headline)
+                    Text("What do you want to be known for?").font(.system(.title2, design: .serif))
+                    Text("Four simple questions. Three possible identities. Open to everyone.").font(.subheadline).foregroundStyle(.secondary)
+                }.padding(20).frame(maxWidth: .infinity, alignment: .leading).background(.white, in: RoundedRectangle(cornerRadius: 18))
+            }.buttonStyle(.plain)
             NavigationLink { SubmitObservationView() } label: {
                 VStack(alignment: .leading, spacing: 12) {
                     Label("Submit an observation", systemImage: "plus.circle.fill").font(.headline)

@@ -136,6 +136,7 @@ struct AccountView: View {
                 Section("Your account") {
                     Text(store.profile?.full_name ?? session.user.email ?? "Member")
                     if store.profile?.is_active == false { Text("Your membership is currently inactive.").foregroundStyle(.secondary) }
+                    NavigationLink("YourOS · Your identities") { YourOSView() }
                     NavigationLink("Profile and settings") { NativeProfileView() }
                     NavigationLink("Messages") { InstituteWebView(path: "/dashboard/inbox", title: "Messages") }
                     NavigationLink("IOBS email") { InstituteWebView(path: "/dashboard/settings/email", title: "IOBS email") }

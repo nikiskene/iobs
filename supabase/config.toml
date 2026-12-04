@@ -16,3 +16,7 @@ verify_jwt = false
 
 [functions.video-playback]
 verify_jwt = false
+
+[functions.your-os]
+# Open generation. Signed-in tokens are verified inside; private saves use owner RPCs.
+verify_jwt = false

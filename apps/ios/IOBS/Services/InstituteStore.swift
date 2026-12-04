@@ -12,6 +12,7 @@ final class InstituteStore: ObservableObject {
     @Published var error: String?
     @Published var signingIn = false
     @Published var authError: String?
+    @Published var authReady = false
     private var baseContent: [String: ContentRow] = [:]
     let client: SupabaseClient?
 
@@ -32,6 +33,7 @@ final class InstituteStore: ObservableObject {
         guard let client else { return }
         for await (_, nextSession) in client.auth.authStateChanges {
             session = nextSession
+            authReady = true
             await loadProfile()
         }
     }

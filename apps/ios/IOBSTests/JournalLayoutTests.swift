@@ -30,7 +30,7 @@ import SwiftUI
         let store = InstituteStore()
         store.stories = [SuccessStory(id: UUID(), company_name: "A beautifully long organisation name that must wrap inside the phone", image_url: nil, description: String(repeating: "A contribution that makes life better. ", count: 15), ray: "community", principles: [:])]
         for width in [320.0, 402.0, 740.0] {
-            for (name, view) in [("home", AnyView(DiscoverView())), ("successes", AnyView(StoriesView())), ("journal", AnyView(JournalView())), ("submit", AnyView(SubmitObservationView())), ("chapters", AnyView(ChaptersView())), ("festival", AnyView(FestivalView())), ("create", AnyView(StudioView())), ("settings", AnyView(AccountView())), ("community", AnyView(CommunityVideosView()))] {
+            for (name, view) in [("home", AnyView(DiscoverView())), ("successes", AnyView(StoriesView())), ("journal", AnyView(JournalView())), ("submit", AnyView(SubmitObservationView())), ("chapters", AnyView(ChaptersView())), ("festival", AnyView(FestivalView())), ("create", AnyView(StudioView())), ("settings", AnyView(AccountView())), ("community", AnyView(CommunityVideosView())), ("youros", AnyView(YourOSView()))] {
                 let controller = UIHostingController(rootView: NavigationStack { view }.environmentObject(store).tint(InstituteStyle.accent))
                 let window = UIWindow(frame: CGRect(x: 0, y: 0, width: width, height: 760)); window.rootViewController = controller; window.isHidden = false
                 controller.view.frame = window.bounds; controller.view.layoutIfNeeded()

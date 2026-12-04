@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 // src/pages/public/MethodWorldOSPage.tsx
 export default function MethodWorldOSPage() {
   return (
@@ -10,8 +11,8 @@ export default function MethodWorldOSPage() {
         </div>
       </section>
       <section className="ibs-section">
-        <div className="ibs-section-head"><h2>From identity to reality.</h2><p>The complete method is the next chapter of the public beta. The Identity Engine remains private while its core is refined.</p></div>
-      </section>
+        <div className="ibs-section-head"><h2>From identity to reality.</h2><p>WorldOS connects Identity, Choices and Speed: who you want to be, the decisions that make it real, and turning intention into action. Start with YourOS—four simple questions to discover an identity you can use.</p></div>
+      <Link className="light-button" to="/youros">Explore YourOS</Link></section>
     </main>
   );
 }
