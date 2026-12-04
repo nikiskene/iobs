@@ -57,7 +57,7 @@ struct YourOSView: View {
                     Text("Product").tag("product"); Text("Service").tag("service"); Text("Administration").tag("administration"); Text("Something else").tag("other")
                 }.pickerStyle(.menu).onChange(of: engine.draft.answers.activity) { _, _ in engine.draft.changedAnswers() }
             }
-            Text(engine.draft.step == 1 ? doingLabel : "A few words are enough.").font(.subheadline)
+            Text(engine.draft.step == 1 ? doingLabel : engine.draft.step == 3 ? "Think of a person or moment—not necessarily an award or achievement." : "A few words are enough.").font(.subheadline)
             TextField(engine.draft.step == 3 ? "One example is enough." : "Your answer", text: answerBinding, axis: .vertical).lineLimit(4...7).textFieldStyle(.roundedBorder).accessibilityLabel(questions[engine.draft.step])
             Text("\(answerBinding.wrappedValue.count) / 320").font(.caption).foregroundStyle(.secondary)
         }
@@ -85,9 +85,11 @@ struct YourOSView: View {
                 Button { engine.draft.selected = index; engine.draft.statement = suggestion.statement; engine.draft.saveID = UUID(); engine.notice = nil } label: {
                     VStack(alignment: .leading, spacing: 14) {
                         HStack(alignment: .top, spacing: 10) { Text(suggestion.statement).font(.system(.title3, design: .serif)).fixedSize(horizontal: false, vertical: true); Spacer(minLength: 0); if engine.draft.selected == index { Image(systemName: "checkmark.circle.fill") } }
-                        Text(suggestion.why).font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                     }.padding(18).frame(maxWidth: .infinity, alignment: .leading).background(engine.draft.selected == index ? InstituteStyle.accent.opacity(0.09) : .white, in: RoundedRectangle(cornerRadius: 16))
                 }.buttonStyle(.plain).accessibilityAddTraits(engine.draft.selected == index ? .isSelected : [])
+                DisclosureGroup("Why this direction?") {
+                    Text(suggestion.why).font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                }.font(.footnote)
             }
             Text("Your identity · edit freely").font(.headline)
             TextField("Your identity", text: Binding(get: { engine.draft.statement }, set: { engine.draft.statement = String($0.prefix(500)); engine.notice = nil }), axis: .vertical).lineLimit(3...8).textFieldStyle(.roundedBorder)
