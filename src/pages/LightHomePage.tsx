@@ -51,7 +51,7 @@ export default function LightHomePage() {
             <div className="light-story-image">{safeWebUrl(item.image_url) ? <ResponsivePublicImage src={item.image_url} sizes="(max-width: 1000px) 45vw, 24vw" loading="lazy" alt="" /> : <span>{item.company_name.charAt(0)}</span>}</div>
             <h3>{item.company_name}</h3><p className="light-story-preview">{tr(acknowledgementPreview(item))}</p>
           </Link>
-          <details className="light-story-ray"><summary>{tr('Ray of impact')} <span aria-hidden="true">+</span></summary><p>{tr(HOME_V3_SCALES.find(ray => ray.id === item.ray)?.label || item.ray)}</p></details>
+          <p className="light-story-ray">{tr(HOME_V3_SCALES.find(ray => ray.id === item.ray)?.label || item.ray)}</p>
         </article>)}</div>
         <Link className="light-link" to="/acknowledgement">{stories.subheadline}</Link>
       </section>}

@@ -11,7 +11,9 @@ function thumbnail(source: string, width: number) {
   url.pathname = url.pathname.replace('/storage/v1/object/public/', '/storage/v1/render/image/public/');
   url.searchParams.set('width', String(width));
   url.searchParams.set('quality', '80');
-  url.searchParams.set('resize', 'cover');
+  // Width-only cover crops against the original height, producing narrow strips.
+  // Preserve the composition here; the display frame handles its own crop.
+  url.searchParams.set('resize', 'contain');
   return url.href;
 }
 export default function ResponsivePublicImage({src, sizes, ...props}: Omit<ImgHTMLAttributes<HTMLImageElement>, 'src'|'srcSet'> & {src: string}) {
