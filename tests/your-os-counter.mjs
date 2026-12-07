@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {PGlite} from '@electric-sql/pglite';
+const db=new PGlite();
+await db.exec(`create role anon;create role authenticated;create role service_role bypassrls;
+create table your_os_requests(id uuid primary key,state text,result jsonb,created_at timestamptz not null default now());
+grant usage on schema public to anon,authenticated;
+insert into your_os_requests values('00000000-0000-4000-8000-000000000001','complete','{"suggestions":[1,2,3]}',now()-interval '2 hours');`);
+await db.exec(await readFile('supabase/migrations/20261207120000_your_os_suggestion_counter.sql','utf8'));
+const total=async()=>Number((await db.query('select get_your_os_suggestion_count() as stats')).rows[0].stats.total);
+assert.equal(await total(),3,'Backfill only retained successful results');
+await db.exec(`insert into your_os_requests(id,state) values('00000000-0000-4000-8000-000000000002','pending');`);
+assert.equal(await total(),3);
+await db.exec(`update your_os_requests set state='failed' where state='pending'`);
+assert.equal(await total(),3);
+await db.exec(`update your_os_requests set state='complete',result='{"suggestions":[1,2,3]}' where id='00000000-0000-4000-8000-000000000002'`);
+assert.equal(await total(),6);
+await db.exec(`update your_os_requests set result='{"suggestions":[1,2,3]}';update your_os_requests set state='failed';update your_os_requests set state='complete';`);
+assert.equal(await total(),6,'Repeated completion cannot double count');
+await db.exec('delete from your_os_requests');
+assert.equal(await total(),6,'Cache expiry preserves the counter');
+await db.exec(`insert into your_os_requests(id,state,result) values('00000000-0000-4000-8000-000000000002','complete','{"suggestions":[1,2,3]}')`);
+assert.equal(await total(),6,'Replayed IDs remain counted only once after expiry');
+await db.exec(`insert into your_os_requests(id,state,result) values('00000000-0000-4000-8000-000000000003','complete','{"suggestions":[1,2,3]}')`);
+assert.equal(await total(),9);
+for(const role of ['anon','authenticated']){
+ await db.exec(`set role ${role}`);
+ assert.equal(await total(),9);
+ await assert.rejects(db.exec('select * from your_os_generation_counts'),/permission denied/);
+ await assert.rejects(db.exec('update your_os_suggestion_counter set total=999'),/permission denied/);
+ await assert.rejects(db.exec(`insert into your_os_generation_counts values(gen_random_uuid(),999,now())`),/permission denied/);
+ await db.exec('reset role');
+}
+await db.close();
+console.log('YourOS counter: verified backfill, success-only increments, retry/expiry safety and public aggregate-only permissions passed.');

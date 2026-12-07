@@ -13,6 +13,12 @@ export default function YourOSPage() {
  const [draft,setDraft]=useState<IdentityDraft>(readIdentityDraft);
  const [busy,setBusy]=useState(false),[saving,setSaving]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState(''),[auth,setAuth]=useState(false);
  const [saved,setSaved]=useState<SavedIdentity[]>([]);
+ const [suggestionCount,setSuggestionCount]=useState<{total:number;counting_since:string}|null>(null);
+ async function refreshSuggestionCount() {
+  const {data,error}=await supabase.rpc('get_your_os_suggestion_count');
+  if(!error&&Number.isSafeInteger(data?.total)&&data.total>=0&&Number.isFinite(Date.parse(data.counting_since)))setSuggestionCount(data);
+ }
+ useEffect(()=>{void refreshSuggestionCount();},[]);
  const generationEpoch=useRef(0);
  const heading=useRef<HTMLHeadingElement>(null),lastOwner=useRef<string|undefined>(draft.owner);
  useEffect(()=>persistIdentityDraft(draft),[draft]);
@@ -37,6 +43,7 @@ export default function YourOSPage() {
    const response=await fetch(import.meta.env.VITE_SUPABASE_URL+'/functions/v1/your-os',{method:'POST',headers:{'Content-Type':'application/json',apikey:import.meta.env.VITE_SUPABASE_ANON_KEY||import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,...(session?{Authorization:'Bearer '+session.access_token}:{})},body:JSON.stringify({request_id,answers:draft.answers,previous})});
    const result=await response.json();if(epoch!==generationEpoch.current)return;if(!response.ok){if(result.code!=='pending')setDraft(d=>({...d,request_id:crypto.randomUUID()}));throw new Error(result.error||'Your suggestions could not be completed.');}
    if(!Array.isArray(result.suggestions)||result.suggestions.length!==3)throw new Error('Your suggestions could not be completed.');
+   void refreshSuggestionCount();
    setDraft(d=>({...d,suggestions:result.suggestions as IdentitySuggestion[],selected:0,statement:result.suggestions[0].statement,save_id:crypto.randomUUID(),owner:session?.user.id}));
    requestAnimationFrame(()=>document.getElementById('youros-results')?.focus());
   } catch(e){if(epoch===generationEpoch.current)setError(e instanceof Error?e.message:'Please try again. Your answers are still here.');}finally{setBusy(false);}
@@ -57,6 +64,7 @@ export default function YourOSPage() {
  if(authLoading&&draft.owner)return <main className="youros"><p role="status">Opening your profile…</p></main>;
  return <main className="youros" id="youros">
   <header className="youros-intro"><p className="youros-eyebrow">{intro?.label||'YourOS · Based on WorldOS'}</p><h1>{intro?.headline||'What do you want to be known for?'}</h1><p>{intro?.body||'Four simple questions. Three possible identities. A starting point for the choices you make next.'}</p></header>
+  {suggestionCount&&<div className="youros-counter" role="status"><span><strong>{suggestionCount.total.toLocaleString('en-GB')}</strong> {suggestionCount.total===1?'identity suggestion created':'identity suggestions created'}</span><small>Counted since {new Date(suggestionCount.counting_since).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}</small></div>}
   <section className="youros-world" aria-label="WorldOS principles">{[['identity','Identity','Who you want to be.'],['choices','Choices','Decisions that make it real.'],['speed','Speed','Turn intention into action and learn.']].map(([key,title,body])=><div key={key}><h2>{get('your_os_'+key)?.headline||title}</h2><p>{get('your_os_'+key)?.body||body}</p></div>)}</section>
   <div className="youros-workspace"><section className="youros-card" aria-label="Identity creator" aria-busy={busy}>
    <p className="youros-eyebrow">Question {draft.step+1} of 4</p><div className="youros-progress" aria-hidden="true">{questions.map((_,i)=><span key={i} className={i<=draft.step?'is-filled':''}/>)}</div>
