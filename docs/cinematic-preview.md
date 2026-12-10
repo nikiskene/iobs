@@ -1,0 +1,134 @@
+# Local homepage review: /b
+
+Updated 10 December 2026. The user approved this version for the homepage; the release notes below supersede the earlier preview-only constraints.
+
+## Run and isolation
+
+- Checkout: `/Users/iacy/.codex/worktrees/iobs-cinematic/iobs`
+- Branch: `preview/cinematic-b`
+- Preview: `http://127.0.0.1:5178/b`
+- Start if needed: `npm run dev -- --host 127.0.0.1 --port 5178`
+- The original `/` page, `LightHomePage.tsx`, `ScrollHero.tsx` and platform styles remain unchanged.
+- No push, merge, hosting publication, schema migration or production database write was performed.
+- The rejected first preview is retained locally under `.preview-history/rejected-v1/`.
+
+## Agreed story order
+
+1. Hero: the existing proposition and one next step.
+2. Introduction: the Institute and its central idea.
+3. Evidence: real public stories, ahead of the philosophy.
+4. Principles: five directly selectable questions, with existing CMS explanations.
+5. Seven Rays: an expanding perspective.
+6. Participation: acknowledgement as the primary action, YourOS and chapters as onward paths.
+7. Close: the Institute, contact and navigation.
+
+## What changed in this revision
+
+- Stronger sans-serif typography, the current CMS logo and its pink accents, and brighter green surfaces replace the rejected museum/gold treatment.
+- A custom five-part ribbon sculpture replaces the rectangular display-case model. It uses closed surfaces, physical materials, environment lighting and a soft contact shadow.
+- Principle selection rotates the sculpture. Exploring OFFER separates a component; CREATE opens the form; ECHO sends a wave through the parts; MOMENTUM keeps the form moving; LEGACY lets one component recede while the rest remains.
+- All five names remain available. Drag, arrow keys and buttons provide navigation. Explanations use the existing CMS content and link to the original reading page.
+- Mobile, reduced motion and failed WebGL use a deterministic SVG still derived from the same ribbon surface. The mobile branch does not request the Three.js component.
+- Seven Rays expands an aperture and the field of view of the coastline image from the approved frame-planning conversation. It is an artistic illustration, not a geographic simulation.
+- Public stories and chapters load near the viewport using existing read-only queries. Loading, error and empty states do not invent content.
+- Existing acknowledgement reading, nomination, principles, chapter, YourOS, contact, legal and login routes remain available.
+
+## Hero handoff
+
+The temporary hero uses the existing real waves footage and its existing still. No additional video has been generated or installed. The rejected glass hero is not used.
+
+When the approved, stitched 30-second film is ready, update `src/components/cinematic/heroMedia.ts` with the desktop video, mobile video and a matching poster. The hero already supports muted inline playback, pausing, offscreen suspension, reduced motion and a still fallback. The new film's joins and mobile crop must be checked after installation; neither is implied by today's checks.
+
+## Validation
+
+- TypeScript check passed.
+- ESLint passed for the new page, sculpture and media configuration.
+- Vite build and existing homepage prerender passed. The original homepage prerender still produces its existing React SSR/fetchPriority warnings.
+- Browser checks at 1440 × 900 and 390 × 844: no horizontal overflow; stories and their images load; mobile menu opens and navigates; five principle controls and explanations work; exploration state and completion message work; seven perspectives remain selectable.
+- Native pointer drag and keyboard arrows change the selected principle.
+- Still view removes the 3D canvas. Emulated reduced motion removes both the canvas and hero video while leaving content available.
+- The temporary desktop waves video reached readyState 4 and was observed playing. Responsive selection uses the mobile source at the mobile breakpoint. The global pause control removes the video and stops choreography.
+- A public story link opened the existing acknowledgement page and full reading dialog. No votes, nominations, forms or other write operations were submitted.
+
+## Remaining limits
+
+- This is a revised visual direction for review, not a claim of artistic approval.
+- The sculpture is stylized procedural artwork. It does not contain five photoreal portal worlds or authored cinematic films.
+- The Seven Rays is a photographic perspective treatment, not a continuous person-to-cosmos 3D world.
+- The new editorial text is English. Existing destination pages retain their current locale behavior; this preview has not received a full Arabic/RTL pass.
+- Browser mobile emulation was tested; physical-phone performance and Safari were not.
+- No authentication, voting, nomination submission, payment or other production write flow was tested.
+- The new day-cycle hero video and its seamless loop remain pending.
+
+## First parallax pass (superseded below)
+
+The approved direction was retained while adding depth on desktop:
+
+- The hero film drifts behind the headline, which moves at a different speed.
+- Public story photographs move inside oversized clipped layers. The middle story travels slightly farther than the outer stories.
+- The principles artwork and its background word travel at different speeds. A separate Three.js group gently turns the sculpture with scroll without changing the selected principle or overriding its controls.
+- The Seven Rays photograph has a scroll layer separate from its selection-driven zoom.
+- The closing statement moves gently into place.
+
+GSAP ScrollTrigger follows native scrolling in both directions. No pinned screen, custom scrolling engine or extra scroll distance was introduced. A ResizeObserver refreshes the coordinates when public content or fonts change the page height. Context cleanup removes the transforms when motion is paused, reduced motion is enabled or the mobile breakpoint is entered.
+
+Validation after this refinement: TypeScript, changed-file ESLint, diff checks and the build passed. Browser checks at 1440 × 900 confirmed forward/reverse hero transforms, full image coverage, story-layer movement, preserved principle selection and independent ray selection. At 390 × 844, sustained parallax transforms were absent and there was no horizontal overflow. Both the pause control and desktop reduced-motion emulation removed the added transforms, video and 3D canvas. No browser warnings or errors were reported during the final checks. Physical-device performance remains untested.
+
+## Dramatic scroll revision (superseded by the specified sequence below)
+
+This replaces the gentle parallax pass above. The layout, storytelling order and current visual identity are retained.
+
+- Scroll-scrubbed movement now uses an immediate one-to-one mapping. The old timed section entrances and inertial text-follow motion were removed.
+- On large desktop viewports (at least 1200 × 850), the full-height hero holds for 85% of one viewport of additional scrolling. The image pushes from 1× to 1.5× while the headline grows, moves out of frame and fades. The image then releases into the introduction.
+- The three public story cards open into their grid from substantially different positions and angles, with the caption and photograph kept together. Image motion inside each frame has increased, with larger overscan to prevent exposed edges.
+- The principles chapter holds for 95% of one viewport. Its five selectors, explanation and navigation stay available while the sculpture rotates about 86 degrees and scales from 0.82× to 1.2×. The large background word crosses the scene. The renderer consumes the same progress value as the pinned chapter, avoiding a competing scroll track.
+- The coastline opens from a small rounded aperture into the full photograph. The closing statement grows into position.
+- Smaller desktop windows retain stronger unpinned transformations. Mobile, pause and reduced-motion states use normal flow without either pinned chapter.
+
+Checks: TypeScript and changed-file ESLint pass. Browser checks confirmed two pins at 1440 × 900, a fixed chapter position while progress advanced from 0 to 0.47 to 0.89, preserved principle selection and readable expanded explanations. The full-screen hero was observed held at top=0 with image scale increasing directly with scrolling. At 1440 × 700 and 390 × 844 there were no pins; mobile had no horizontal overflow. Pause and emulated reduced motion removed both pins, the video and the canvas. No browser errors or warnings were reported during the final checks. The original homepage source and production remain unchanged.
+
+## Specified scene sequence
+
+Implemented the user's scene-by-scene direction locally. Titles, rather than the repeated section numbers in the request, define the order:
+
+1. Hero starts on a still frame with its video paused. The first scroll starts muted playback. The video remains stationary as the headline rises away.
+2. The perspective statement rises as a pale full-screen panel. Halfway through its arrival, the original film slides upward. The statement holds and fades as evidence arrives.
+3. Public acknowledgements shuffle and roll into their grid more strongly. The completed evidence scene splits into two inert visual curtain panels, opening left and right to reveal the principles behind it.
+4. Principles are one compact scene. Pointer movement turns the sculptural composition; a click on a ribbon selects that principle, and a background click advances to the next. The existing buttons and keyboard navigation remain. Each activation opens its current CMS explanation. The scene fades away as the Rays arrive.
+5. The compact Rays scene has the exact same configured film as the hero behind its expanding lens. Its exit divides the current scene into 40 rotating facets, revealing the celebration section. The film frame is captured once for the facet copies so the effect does not create 40 playing decoders.
+6. The celebration keeps its acknowledgement action. YourOS was removed from this section.
+7. Around the world restores the four current public chapter photographs and animates them into a grid. This follows the celebration through normal scrolling.
+8. The final contact-led closing panel was removed. Contact remains available in the existing footer navigation.
+
+The header now reuses the unchanged existing InstituteHeader, including The Institute, Principles, Acknowledgements, Chapters, Insights, YourOS, language, nomination and account controls. The footer reuses the unchanged existing InstituteFooter, with all three details groups collapsed by default.
+
+The cinematic sequence uses CSS sticky scene tracks and scroll-driven transitions on viewports at least 1100 × 740. Smaller screens, pause and reduced-motion states keep the complete content in normal document flow. Curtain and mosaic copies are inert and aria-hidden, with duplicate IDs removed. Reversing a transition restores the accessible source and releases its temporary visual copies.
+
+Validation: TypeScript, changed-file ESLint and production build passed. Browser checks at 1440 × 900 confirmed paused video at time 0 before scrolling, playback beginning on scroll while the film's transform stayed unchanged, the statement handoff, two curtain panels, direct principle activation by clicking the sculpture, shared hero/lens video URLs and the 40-facet exit. At 1280 × 800 both compact scenes measured exactly one viewport high. All four chapter photographs loaded. The three footer groups toggled and returned to their closed state. Mobile at 390 × 844 had no horizontal overflow, no temporary transition copies, working direct principle activation, and the preserved expandable menu. Reduced-motion emulation removed both video elements and the WebGL canvas and restored all source sections. Reversing to the top left no curtain or facet copies; the hero was again paused at time 0. No browser errors or warnings were reported during the final checks.
+
+The existing homepage, original header/footer component sources and production remain unchanged. The new user-produced film is still pending; the shared source remains the existing waves clip. Physical-device performance and Safari remain unverified.
+
+## Brand typography, spacing and load optimization — 10 December 2026
+
+Verified the live iobs.cc computed styles: Cormorant Garamond 400 for headings, DM Sans for navigation and body copy. The preview now uses the existing theme font variables and locally hosted font files. Refined serif tracking, line heights, optical heading sizes, section gaps, card captions and mobile proportions. Enlarged small controls and corrected muted text contrast without changing the approved scene sequence.
+
+The paused hero now loads only its poster initially. Video is created on scroll/play and only near the visible scene; both scenes still share the same film source. The Three.js component is requested as its sculpture approaches the viewport. Static and direct-navigation fallbacks remain available. Added a valid robots.txt instead of allowing the SPA fallback HTML to answer that request.
+
+Measured the final production build, served at http://127.0.0.1:4178/b, with Lighthouse 13.8.0, fresh browser storage, the standard simulated mobile profile and desktop preset. No custom CPU/network relaxation or content suppression was used. The four requested web quality categories were selected; the experimental agentic-browsing category was excluded.
+
+| Category | Mobile | Desktop |
+| --- | ---: | ---: |
+| Performance | 97 | 100 |
+| Accessibility | 100 | 100 |
+| Best practices | 100 | 100 |
+| SEO | 100 | 100 |
+
+Mobile FCP 0.9 s, LCP 2.6 s, TBT 10 ms, CLS 0. Desktop FCP 0.4 s, LCP 0.7 s, TBT 0 ms, CLS 0.001. The initial mobile network log contains no MP4 or Pentad/Three.js requests. The earlier baseline was 86/92/100/92. Reports: artifacts/lighthouse/final-mobile.report.html and final-desktop.report.html, with JSON alongside them.
+
+Typecheck, changed-file ESLint and production build passed. Visual checks at 1440 × 900 and 390 × 844 confirmed the brand fonts, readable spacing and no horizontal overflow. Expanded Legacy content remains within the compact desktop scene. Film playback starts after scrolling, and returning to the top restores the paused poster. No browser errors were observed.
+
+These are local lab results, not a Google ranking or deployed PageSpeed guarantee. Hosting, cache/compression headers, the eventual replacement film, real networks, Safari and physical devices still require verification. Google field measurements require a public deployment and sufficient traffic; see https://developers.google.com/speed/docs/insights/v5/about. No deploy, merge, push or database write was performed. Original homepage and shared header/footer sources remain unchanged.
+
+## Homepage promotion
+
+The approved cinematic design is now the synchronous `/` route, preserving server-rendered public content and hydration. `/b` remains a local alias; the existing production 301 points `/b` to `/`. Responsive state initializes consistently on server and client and updates after mounting. The previous LightHomePage and its assets remain in Git for rollback. Existing database migrations and functions are not part of this release. The acknowledgement photographs remain until the user supplies the three Mux playback IDs.

@@ -5,8 +5,9 @@ import { Navigate, Route, useLocation } from 'react-router-dom';
 import PublicLayout from './PublicLayout';
 
 import InstitutePublicFrame from '../components/institute/InstitutePublicFrame';
-import LightHomePage from '../pages/LightHomePage';
 
+
+const CinematicPreviewPage = lazy(() => import('../pages/CinematicPreviewPage'));
 const PrinciplesPreviewPage = lazy(() => import('../pages/LightPrinciplesPage'));
 
 
@@ -51,9 +52,9 @@ function HomepageRedirect() {
 export default function PublicRoutes() {
   return (
     <>
-      <Route path="/" element={<LightHomePage />} />
+      <Route path="/" element={<CinematicPreviewPage />} />
       <Route path="/b1" element={<HomepageRedirect />} />
-      <Route path="/b" element={<HomepageRedirect />} />
+      <Route path="/b" element={<CinematicPreviewPage />} />
       <Route path="/principles" element={<PrinciplesPreviewPage />} />
 
       <Route path="/schedule" element={<InstitutePublicFrame><SchedulePage /></InstitutePublicFrame>} />
