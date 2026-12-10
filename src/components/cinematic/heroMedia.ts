@@ -1,7 +1,6 @@
-import waves from '../../assets/homepage-preview-waves.mp4';
-import mobileWaves from '../../assets/homepage-preview-waves-mobile.mp4';
-import poster from '../../assets/homepage-preview-waves.webp';
+import poster from '../../assets/homepage-hero-coast.webp';
 
-// Shared homepage film. Replace these URLs together when the approved 30s film
-// is ready; the hero already handles playback, failure and reduced motion.
-export const heroMedia = { desktop: waves, mobile: mobileWaves, poster };
+export const heroPlaybackId = '77tghnB4iygVMhkZhsGZK013M019tUbvgEa7G8aMM93VI';
+const stream = `https://stream.mux.com/${heroPlaybackId}.m3u8`;
+// One film for the hero and lens. HLS adapts quality to the viewport/network.
+export const heroMedia = { desktop: stream, mobile: stream, poster };

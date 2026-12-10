@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import ts from 'typescript';
+const source = await readFile(new URL('../src/components/cinematic/filmLoop.ts', import.meta.url), 'utf8');
+const js = ts.transpileModule(source, {compilerOptions:{module:ts.ModuleKind.ES2022,target:ts.ScriptTarget.ES2022}}).outputText;
+const {createFilmLoop} = await import(`data:text/javascript;base64,${Buffer.from(js).toString('base64')}`);
+const video=()=>({currentTime:0,duration:20,readyState:4,seeking:false,paused:true,ended:false,style:{},play(){this.paused=false;return Promise.resolve();},pause(){this.paused=true;}});
+const a=video(),b=video(),loop=createFilmLoop([a,b],1.8);
+loop.setRunning(true);assert.equal(a.paused,false);assert.equal(b.paused,true);
+a.currentTime=18.3;loop.tick();assert.equal(b.paused,false);assert.equal(b.style.opacity,'0');assert.equal(a.style.opacity,'1');
+b.currentTime=.9;loop.tick();assert.ok(Math.abs(Number(b.style.opacity)-.5)<.001);
+loop.setRunning(false);assert.equal(a.paused,true);assert.equal(b.paused,true);loop.tick();assert.ok(Math.abs(Number(b.style.opacity)-.5)<.001);
+loop.setRunning(true);b.readyState=1;b.currentTime=1.2;loop.tick();assert.ok(Math.abs(Number(b.style.opacity)-.5)<.001);assert.equal(a.style.opacity,'1');
+b.readyState=4;b.currentTime=1.81;loop.tick();assert.equal(b.style.opacity,'1');assert.equal(a.paused,true);assert.equal(a.currentTime,0);assert.equal(b.currentTime,1.81);
+b.currentTime=18.3;loop.tick();a.currentTime=1.81;loop.tick();assert.equal(a.style.opacity,'1');assert.equal(b.currentTime,0);assert.equal(b.paused,true);
+loop.dispose();assert.equal(a.paused,true);
+const c=video(),d=video(),waiting=createFilmLoop([c,d]);waiting.setRunning(true);c.currentTime=20;c.ended=true;d.readyState=0;waiting.tick();assert.equal(c.style.opacity,'1');assert.equal(d.style.opacity,'0');d.readyState=4;waiting.tick();d.currentTime=1.81;waiting.tick();assert.equal(d.style.opacity,'1');waiting.dispose();
+console.log('Loop checks passed: two handoffs, frame-based dissolve, pause, buffering and delayed standby readiness.');
