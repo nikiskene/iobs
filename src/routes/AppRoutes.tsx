@@ -1,4 +1,4 @@
-import { lazy } from 'react';
+import { lazy, Suspense } from 'react';
 import { useLocation } from 'react-router-dom';
 import CinematicPreviewPage from '../pages/CinematicPreviewPage';
 
@@ -7,5 +7,5 @@ import CinematicPreviewPage from '../pages/CinematicPreviewPage';
 const SecondaryRoutes = lazy(() => import('./SecondaryRoutes'));
 export default function AppRoutes() {
   const { pathname } = useLocation();
-  return ['/', '/b', '/b/'].includes(pathname) ? <CinematicPreviewPage /> : <SecondaryRoutes />;
+  return ['/', '/b', '/b/'].includes(pathname) ? <CinematicPreviewPage /> : <Suspense fallback={<div className="route-loader" aria-label="Loading" />}><SecondaryRoutes /></Suspense>;
 }
