@@ -5,6 +5,7 @@ import { Route, Navigate } from 'react-router-dom';
 import Navigation from '../components/Navigation';
 import DashboardLayout from '../components/DashboardLayout';
 import AdminRoute from './AdminRoute';
+const VoicesAdmin = lazy(() => import('../pages/admin/VoicesAdmin'));
 const NominationsAdmin = lazy(() => import('../pages/admin/NominationsAdmin'));
 const BeauAdmin = lazy(() => import('../pages/beau/BeauAdmin'));
 const CmsPagesAdmin = lazy(() => import('../pages/admin/CmsPagesAdmin'));
@@ -40,6 +41,7 @@ export default function AdminRoutes() {
       <Route path="settings" element={<AdminCategoryPage title="Settings" />} />
       <Route path="content/homepage" element={<Navigate to="/admin/content/site-copy" replace />} />
       <Route path="content/site-copy" element={<AwardSiteContentAdmin />} />
+      <Route path="content/voices" element={<VoicesAdmin />} />
       <Route path="content/acknowledgements" element={<NominationsAdmin />} />
       <Route path="content/nominations" element={<Navigate to="/admin/content/acknowledgements" replace />} />
       <Route path="content/recognitions" element={<Navigate to="/admin/content/acknowledgements" replace />} />

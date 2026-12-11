@@ -1,23 +1,33 @@
-import { useEditablePageCopy } from '../../hooks/useEditablePageCopy';
-// src/pages/awards/VoicesPage.tsx
+import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import AwardPageHero from '../../components/awards/AwardPageHero';
-import { useLocale, type Locale } from '../../providers/LocaleProvider';
+import { ArrowDown } from 'lucide-react';
+import { supabase } from '../../lib/supabase';
+import { useAuth } from '../../hooks/useAuth';
+import { voicePaths, type Voice, type VoiceSubmission } from '../../lib/voices';
+import FramedVoice from '../../components/voices/FramedVoice';
+import VoiceRecorder from '../../components/voices/VoiceRecorder';
+import '../../components/voices/voices.css';
 
-const COPY: Record<Locale,{eyebrow:string;title:string;intro:string;label:string;promptTitle:string;questions:string[];announce:string;invite:string;button:string}> = {
-  en:{eyebrow:'Founding Voices',title:'What does beautiful success mean to you?',intro:'A growing global archive of leaders, builders, artists and citizens defining what humanity should celebrate as success.',label:'The Beautiful Success Question',promptTitle:'Four prompts. One defining conversation.',questions:['Beautiful success is…','A success I consider beautiful is…','We need to stop celebrating…','We should begin celebrating…'],announce:'Founding voices will be announced here.',invite:'Contributions are invitation-led during the founding phase.',button:'Contribute a perspective'},
-  de:{eyebrow:'Gründungsstimmen',title:'Was bedeutet Beautiful Success für dich?',intro:'Ein wachsendes globales Archiv von Führungspersönlichkeiten, Gestaltern, Künstlern und Bürgern, die definieren, was die Menschheit als Erfolg feiern sollte.',label:'Die Beautiful Success Frage',promptTitle:'Vier Impulse. Ein prägendes Gespräch.',questions:['Beautiful Success ist…','Ein Erfolg, den ich schön finde, ist…','Wir sollten aufhören, … zu feiern.','Wir sollten beginnen, … zu feiern.'],announce:'Die Gründungsstimmen werden hier vorgestellt.',invite:'Beiträge entstehen in der Gründungsphase auf Einladung.',button:'Perspektive beitragen'},
-  fr:{eyebrow:'Voix fondatrices',title:'Que signifie Beautiful Success pour vous ?',intro:'Une archive mondiale grandissante de dirigeants, bâtisseurs, artistes et citoyens qui définissent ce que l’humanité devrait célébrer comme réussite.',label:'La question Beautiful Success',promptTitle:'Quatre questions. Une conversation déterminante.',questions:['Beautiful Success, c’est…','Une réussite que je trouve belle est…','Nous devons arrêter de célébrer…','Nous devrions commencer à célébrer…'],announce:'Les voix fondatrices seront annoncées ici.',invite:'Durant la phase fondatrice, les contributions se font sur invitation.',button:'Partager une perspective'},
-  ar:{eyebrow:'الأصوات المؤسسة',title:'ماذا يعني Beautiful Success بالنسبة لك؟',intro:'أرشيف عالمي متنامٍ من القادة والبنّائين والفنانين والمواطنين الذين يعرّفون ما ينبغي للبشرية أن تحتفي به بوصفه نجاحاً.',label:'سؤال Beautiful Success',promptTitle:'أربعة أسئلة. محادثة واحدة حاسمة.',questions:['Beautiful Success هو…','نجاح أراه جميلاً هو…','علينا أن نتوقف عن الاحتفاء بـ…','علينا أن نبدأ بالاحتفاء بـ…'],announce:'سيتم الإعلان عن الأصوات المؤسسة هنا.',invite:'المساهمات في المرحلة التأسيسية تتم بالدعوة.',button:'شارك منظوراً'},
-  zh:{eyebrow:'创始之声',title:'Beautiful Success 对你意味着什么？',intro:'一个不断增长的全球档案：领导者、建设者、艺术家与普通公民共同定义人类应该庆祝怎样的成功。',label:'Beautiful Success 之问',promptTitle:'四个提示，一场定义未来的对话。',questions:['Beautiful Success 是……','我认为美好的成功是……','我们应该停止庆祝……','我们应该开始庆祝……'],announce:'创始之声将在这里公布。',invite:'创始阶段的贡献将以邀请制进行。',button:'分享你的视角'},
-  es:{eyebrow:'Voces fundadoras',title:'¿Qué significa Beautiful Success para ti?',intro:'Un archivo global en crecimiento de líderes, creadores, artistas y ciudadanos que definen qué debería celebrar la humanidad como éxito.',label:'La pregunta Beautiful Success',promptTitle:'Cuatro preguntas. Una conversación definitoria.',questions:['Beautiful Success es…','Un éxito que considero bello es…','Debemos dejar de celebrar…','Deberíamos empezar a celebrar…'],announce:'Las voces fundadoras se anunciarán aquí.',invite:'Durante la fase fundadora, las contribuciones son por invitación.',button:'Aportar una perspectiva'},
-};
-
-export default function VoicesPage() {
-  const { locale } = useLocale(); const copy = useEditablePageCopy(COPY[locale]);
-  return <main>
-    <AwardPageHero eyebrow={copy.eyebrow} title={copy.title}>{copy.intro}</AwardPageHero>
-    <section className="ibs-section voice-prompts"><div><p className="award-label">{copy.label}</p><h2>{copy.promptTitle}</h2></div><ol>{copy.questions.map((question,index) => <li key={question}><span>0{index + 1}</span>{question}</li>)}</ol></section>
-    <section className="ibs-section award-cta"><h2>{copy.announce}</h2><p>{copy.invite}</p><Link className="award-button" to="/contact?reason=Founding%20Voices">{copy.button}</Link></section>
-  </main>;
+export default function VoicesPage(){
+ const {user,isAdmin}=useAuth();
+ const [voices,setVoices]=useState<Voice[]>([]),[mine,setMine]=useState<VoiceSubmission[]>([]),[loading,setLoading]=useState(true),[error,setError]=useState(''),[more,setMore]=useState(false),[busy,setBusy]=useState(false);
+ const load=useCallback(async(append=false)=>{
+  setBusy(true);setError('');const offset=append?voices.length:0;
+  const {data,error}=await supabase.rpc('list_public_web_voices').range(offset,offset+11);
+  if(error)setError('The films could not be loaded. Please try again.');else{setVoices(current=>append?[...current,...(data||[])]:data||[]);setMore((data||[]).length===12);}
+  setLoading(false);setBusy(false);
+ },[voices.length]);
+ useEffect(()=>{void load();/* Fetch once; pagination is explicit. */ // eslint-disable-next-line react-hooks/exhaustive-deps
+ },[]);
+ const loadMine=useCallback(async()=>{if(!user){setMine([]);return;}const {data}=await supabase.from('web_voices').select('id,owner_id,speaker_name,movie_name,state,review_reason,created_at').eq('owner_id',user.id).order('created_at',{ascending:false});setMine(data||[]);},[user]);
+ useEffect(()=>{void loadMine();},[loadMine]);
+ async function withdraw(id:string){const result=await supabase.rpc('withdraw_web_voice',{p_id:id});if(result.error){setError(result.error.message);return;}void loadMine();void load();}
+ return <main className="voices-page"><header className="voices-intro"><p className="voice-eyebrow">Beautiful Success, in your words</p><h1>What is your definition<br/>of Beautiful Success?</h1><p>Different lives. Different perspectives.<br/>A growing collection of voices exploring what success can mean.</p><a className="voice-link" href="#record">Share your definition <ArrowDown size={17}/></a>{isAdmin&&<Link className="voice-link" to="/admin/content/voices">Review submissions</Link>}</header>
+ <section className="voices-gallery" aria-labelledby="voices-gallery-title"><div className="voices-gallery-heading"><h2 id="voices-gallery-title">A world of perspectives.</h2><p>Every film here has been reviewed and approved by the Institute.</p></div>
+ {loading&&<p role="status">Loading perspectives…</p>}{error&&<p role="alert">{error} <button type="button" onClick={()=>void load()}>Try again</button></p>}
+ {!loading&&!error&&!voices.length&&<div className="voice-gallery-empty"><p>The first approved perspectives will appear here.</p><a className="voice-link" href="#record">Be part of the conversation</a></div>}
+ <div className="voices-grid">{voices.map(voice=><FramedVoice key={voice.id} voice={voice}/>)}</div>{more&&<button type="button" className="voice-primary" disabled={busy} onClick={()=>void load(true)}>{busy?'Loading…':'More perspectives'}</button>}</section>
+ <VoiceRecorder onSubmitted={()=>void loadMine()}/>
+ {!!mine.length&&<section className="voice-mine"><h2>Your submissions</h2><p>Pending films are visible only to you and the review team.</p><div className="voices-grid">{mine.map(row=><div key={row.id}><FramedVoice voice={voicePaths(row)}/><p className="voice-submission-state">{({draft:'Upload incomplete',pending:'Awaiting admin approval',approved:'Published',rejected:'Not approved',withdrawn:'Withdrawn'} as Record<string,string>)[row.state]}</p>{row.review_reason&&<p>{row.review_reason}</p>}{row.state!=='withdrawn'&&<button type="button" className="voice-link" onClick={()=>void withdraw(row.id)}>Withdraw this film</button>}</div>)}</div></section>}
+ </main>;
 }

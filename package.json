@@ -20,7 +20,8 @@
     "test:cookies:browser": "playwright test -c playwright.cookies.config.mjs",
     "test:video": "node tests/video-studio.mjs",
     "test:video:media": "node tests/video-worker-media.mjs",
-    "test:youros": "node tests/your-os.mjs"
+    "test:youros": "node tests/your-os.mjs",
+    "test:voices": "node tests/web-voices-security.mjs"
   },
   "dependencies": {
     "@mux/mux-player-react": "^3.13.2",

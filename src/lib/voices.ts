@@ -1,0 +1,23 @@
+import { supabase } from './supabase';
+export const VOICE_BUCKET='voice-videos';
+export type Voice={id:string;speaker_name:string;movie_path:string;thumbnail_path:string;published_at?:string};
+export type VoiceSubmission={id:string;owner_id:string;speaker_name:string;movie_name:string;state:string;review_reason:string|null;created_at:string};
+export function voicePaths(row:VoiceSubmission):Voice {const root=`${row.owner_id}/${row.id}`;return {...row,movie_path:`${root}/${row.movie_name}`,thumbnail_path:`${root}/thumbnail.jpg`};}
+export async function voiceMedia(voice:Voice){
+ const {data,error}=await supabase.storage.from(VOICE_BUCKET).createSignedUrls([voice.movie_path,voice.thumbnail_path],300);
+ if(error||!data?.[0]?.signedUrl||!data?.[1]?.signedUrl)throw new Error('This film is currently unavailable.');
+ return {movie:data[0].signedUrl,poster:data[1].signedUrl};
+}
+export async function frameFromVideo(video:HTMLVideoElement){
+ if(video.readyState<2||!video.videoWidth)throw new Error('Wait for the video preview before selecting its still.');
+ const canvas=document.createElement('canvas'),scale=Math.min(1,720/video.videoWidth);
+ canvas.width=Math.round(video.videoWidth*scale);canvas.height=Math.round(video.videoHeight*scale);
+ canvas.getContext('2d')!.drawImage(video,0,0,canvas.width,canvas.height);
+ return new Promise<Blob>((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('The still image could not be created.')),'image/jpeg',.85));
+}
+export function movieName(type:string,name=''){
+ if(type.startsWith('video/webm')||/\.webm$/i.test(name))return 'movie.webm';
+ if(type==='video/quicktime'||/\.mov$/i.test(name))return 'movie.mov';
+ if(type.startsWith('video/mp4')||/\.mp4$/i.test(name))return 'movie.mp4';
+ throw new Error('Please use an MP4, WebM or MOV video.');
+}
