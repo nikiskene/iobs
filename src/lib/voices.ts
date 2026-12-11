@@ -1,7 +1,7 @@
 import { supabase } from './supabase';
 export const VOICE_BUCKET='voice-videos';
 export type Voice={id:string;speaker_name:string;movie_path:string;thumbnail_path:string;published_at?:string};
-export type VoiceSubmission={id:string;owner_id:string;speaker_name:string;movie_name:string;state:string;review_reason:string|null;created_at:string};
+export type VoiceSubmission={id:string;owner_id:string;speaker_name:string;movie_name:string;state:string;review_reason:string|null;created_at:string;consent_kind?:'self'|'waiver';waiver_id?:string|null};
 export function voicePaths(row:VoiceSubmission):Voice {const root=`${row.owner_id}/${row.id}`;return {...row,movie_path:`${root}/${row.movie_name}`,thumbnail_path:`${root}/thumbnail.jpg`};}
 export async function voiceMedia(voice:Voice){
  const {data,error}=await supabase.storage.from(VOICE_BUCKET).createSignedUrls([voice.movie_path,voice.thumbnail_path],300);
@@ -21,3 +21,6 @@ export function movieName(type:string,name=''){
  if(type.startsWith('video/mp4')||/\.mp4$/i.test(name))return 'movie.mp4';
  throw new Error('Please use an MP4, WebM or MOV video.');
 }
+
+export type SignedVoiceWaiver={id:string;full_name:string;email:string;signed_at:string;legal_version:string;legal_text?:string;signature_path?:string};
+export const VOICE_ADMIN_FIELDS='id,owner_id,speaker_name,movie_name,state,review_reason,created_at,consent_kind,waiver_id';
