@@ -5,6 +5,7 @@ import { PARTNER_GROUPS, partnerRole } from '../../content/partnerRoles';
 import { useAwardSiteContent } from '../../providers/AwardSiteContentProvider';
 import { useLocale, type Locale } from '../../providers/LocaleProvider';
 import { useNearViewport } from '../../hooks/useNearViewport';
+import './partnerLogoStripe.css';
 
 type PartnerLogo = { id:string; media_url:string; subheadline:string|null };
 const GROUP_LABELS: Record<Locale,string[]> = {
