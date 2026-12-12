@@ -1,0 +1,13 @@
+# A quieter IOBS /b preview
+
+Isolated checkout: `/Users/iacy/.codex/worktrees/iobs-quiet/iobs`.
+Branch: `preview/quiet-b`; based on production commit `980124f`.
+
+Run `npm run dev -- --host 127.0.0.1 --port 5186`, then open `http://127.0.0.1:5186/b`.
+No deployment, merge or database migration is part of this preview. The homepage route still uses the original cinematic page. All original routes and access gates remain intact.
+
+Design: the app's 1.3 MB ocean loop, IOBS identity and Enter. Then an editorial column browser: index → collection → reading pane. No GSAP choreography, parallax, 3D carousel, auto-advancing content or animated page transitions inside the preview. Ordinary scrolling and explicit selection only. Mobile uses successive index/list/detail pages with explicit back controls, shareable URLs and browser history. Reduced motion uses a still entrance. Film pauses while hidden and has a visible pause control.
+
+Content: public acknowledgement nominations and all their principle responses; active chapter descriptions/photos; approved Voices using the existing secure player, frame preference and trim metadata; the existing principles, seven rays and CMS mission copy. Data access is read-only. Participation forms, voting, account/Profile, BEAU, YourOS, contact, partners and legal open their existing functional routes. Those workflows are not redesigned or embedded into the column shell yet. This is an English visual preview, not a fully localized release. The acknowledgements fetch the first 100 at most, with the full collection route available; larger future collections need search/pagination.
+
+Browser validation: entrance/Enter, real nomination selection and image loading, three approved Voices listed (one selected without playing), chapter selection, mobile 390px list/detail/index and back controls, expandable Seven Rays, no horizontal overflow at 390px or 1280px. Desktop right-pane reading stays separate from the index. No content was submitted, published, edited, voted on or deleted. Physical Safari/iOS, slow-network behavior and signed-in member workflows have not been tested for this design.

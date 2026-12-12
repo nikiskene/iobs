@@ -8,6 +8,7 @@ import InstitutePublicFrame from '../components/institute/InstitutePublicFrame';
 
 
 const CinematicPreviewPage = lazy(() => import('../pages/CinematicPreviewPage'));
+const QuietPreviewPage = lazy(() => import('../pages/quiet/QuietPreviewPage'));
 const PrinciplesPreviewPage = lazy(() => import('../pages/LightPrinciplesPage'));
 
 
@@ -54,7 +55,7 @@ export default function PublicRoutes() {
     <>
       <Route path="/" element={<CinematicPreviewPage />} />
       <Route path="/b1" element={<HomepageRedirect />} />
-      <Route path="/b" element={<CinematicPreviewPage />} />
+      <Route path="/b" element={<QuietPreviewPage />} />
       <Route path="/principles" element={<PrinciplesPreviewPage />} />
 
       <Route path="/schedule" element={<InstitutePublicFrame><SchedulePage /></InstitutePublicFrame>} />
