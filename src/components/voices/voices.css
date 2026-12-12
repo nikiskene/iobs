@@ -27,3 +27,4 @@
 .voices-admin .voice-waiver-selected{background:#edf2eb;border-color:#b6c0b9}
 .voices-admin .voice-waiver-search li button:hover:not(:disabled){background:#edf2eb}
 .voices-admin .voice-error,.voices-admin [role=alert]{color:#922f38}
+.voice-review-section{margin-top:32px;scroll-margin-top:100px}.voice-review-section>h2{font:400 36px/1.1 var(--headline-font,'Cormorant Garamond',serif);margin-bottom:14px}.voice-status-badge{display:table;padding:5px 10px;background:#edf2eb;font-weight:600;border:1px solid #b6c0b9;border-radius:4px}.voice-publish-panel{margin-top:20px;padding:18px;border:1px solid #87988c;background:#f5f7f2}.voice-publish-panel h3{margin:0 0 14px;font-size:23px}.voice-publish-panel .voice-consent{display:flex;align-items:flex-start;gap:12px}.voice-publish-panel input[type=checkbox]{width:18px;height:18px;flex-shrink:0}.voice-publish-panel label{margin-top:14px}.voice-publish-panel .voice-tools{gap:10px}#voice-admin-new-upload{scroll-margin-top:100px}
