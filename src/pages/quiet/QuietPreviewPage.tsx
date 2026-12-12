@@ -35,7 +35,7 @@ function Entrance({onEnter}:{onEnter:()=>void}){
 }
 function Action({to,children,className=''}:{to:string;children:React.ReactNode;className?:string}){return <Link className={`quiet-action ${className}`} to={to}>{children}<ArrowUpRight size={17}/></Link>;}
 export default function QuietPreviewPage(){
- const [params,setParams]=useSearchParams();const raw=params.get('section');const section:Section=isSection(raw)?raw:'institute';const hasRoute=params.has('index')||params.has('screen')||isSection(raw);const [sessionEntered,setSessionEntered]=useState(()=>{try{return sessionStorage.getItem('iobs.b.entered')==='1';}catch{return false;}});const entered=!params.has('entrance')&&(hasRoute||sessionEntered);const item=params.get('item');const group:MobileGroup|null=params.get('group')==='beautiful'?'beautiful':params.get('group')==='you'?'you':null;const [mobile,setMobile]=useState(()=>typeof window!=='undefined'&&window.matchMedia('(max-width:760px)').matches);
+ const [params,setParams]=useSearchParams();const raw=params.get('section');const section:Section=isSection(raw)?raw:'institute';const hasRoute=params.has('index')||params.has('screen')||isSection(raw);const entered=!params.has('entrance')&&hasRoute;const item=params.get('item');const group:MobileGroup|null=params.get('group')==='beautiful'?'beautiful':params.get('group')==='you'?'you':null;const [mobile,setMobile]=useState(()=>typeof window!=='undefined'&&window.matchMedia('(max-width:760px)').matches);
  useEffect(()=>{const media=window.matchMedia('(max-width:760px)');const update=()=>setMobile(media.matches);media.addEventListener('change',update);return()=>media.removeEventListener('change',update);},[]);
  const location=useLocation(),navigationType=useNavigationType(),navigate=useNavigate();const list=useRef<HTMLElement>(null),indexNav=useRef<HTMLElement>(null),positions=useRef(new Map<string,{page:number;reading:number;list:number;index:number}>());
  const {get}=useAwardSiteContent();const {user,profile}=useAuth();const profileLabel=profile?.full_name?.trim()||profile?.profile_name?.trim()||'Your profile';const profileDestination=user?'/dashboard/profile':'/login?returnTo=%2Fdashboard%2Fprofile';const content=useRef<HTMLDivElement>(null);const title=useRef<HTMLHeadingElement>(null);const storiesLoaded=useRef(false),storyRetry=useRef(0);const [stories,setStories]=useState<AcknowledgementNomination[]>([]),[storyState,setStoryState]=useState('idle'),[retry,setRetry]=useState(0);const [voices,setVoices]=useState<Voice[]>([]),[voiceState,setVoiceState]=useState('idle');
@@ -44,7 +44,6 @@ export default function QuietPreviewPage(){
  useEffect(()=>{if(!entered||section!=='voices')return;let live=true;setVoiceState('loading');void Promise.resolve(supabase.rpc('list_public_web_voices')).then(({data,error})=>{if(!live)return;setVoices(data||[]);setVoiceState(error?'error':'ready');}).catch(()=>{if(live)setVoiceState('error');});return()=>{live=false;};},[entered,section,retry]);
  useEffect(()=>{if(!entered){document.title='IOBS · A quieter perspective';return;}const screenTitle=mobile?({beautiful:'Beautiful Success',you:'What about you?',profile:profileLabel} as Record<string,string>)[params.get('screen')||'']:undefined;document.title=`${screenTitle||categories.find(([id])=>id===section)?.[1]} · IOBS / B`;if(item)title.current?.focus({preventScroll:true});},[entered,section,item,mobile,params,profileLabel]);
  useEffect(()=>{const node=document.createElement('meta');node.name='robots';node.content='noindex,nofollow';document.head.appendChild(node);return()=>node.remove();},[]);
- useEffect(()=>{if(!entered)return;setSessionEntered(true);try{sessionStorage.setItem('iobs.b.entered','1');}catch{/* Storage is optional. */}},[entered]);
  useLayoutEffect(()=>{const key=location.key,reading=content.current,choices=list.current,index=indexNav.current;const saved=navigationType==='POP'?positions.current.get(key):undefined;
   const restore=()=>{window.scrollTo(0,saved?.page||0);if(reading)reading.scrollTop=saved?.reading||0;if(choices)choices.scrollTop=saved?.list||0;if(index)index.scrollTop=saved?.index||0;};restore();const frame=requestAnimationFrame(restore);
   return()=>cancelAnimationFrame(frame);
@@ -54,7 +53,7 @@ export default function QuietPreviewPage(){
  function back(){if(params.has('index')){setParams(group?{index:'1'}:{section:'institute',item:'introduction'});return;}if(location.state?.quietBack===(item?'list':'index')||location.state?.quietBack==='group'||location.state?.quietBack==='screen')navigate(-1);else setParams(item?{section}:{screen:['principles','chapters'].includes(section)?'beautiful':'you'},{replace:true});}
  function openScreen(next:MobileScreen){setParams(next==='institute'?{section:'institute',item:'introduction'}:{screen:next});}
 
- function enter(){setSessionEntered(true);choose('institute','introduction');}
+ function enter(){choose('institute','introduction');}
  function ocean(){setParams({entrance:'1'});}
  const indexStage=params.has('index');
 
