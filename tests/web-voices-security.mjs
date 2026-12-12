@@ -19,6 +19,7 @@ grant usage on schema public,auth,storage to anon,authenticated,service_role;gra
 `);
 await db.exec(await readFile('supabase/migrations/20261211120000_web_voices.sql','utf8'));
 await db.exec(await readFile('supabase/migrations/20261211180000_admin_voice_uploads.sql','utf8'));
+await db.exec(await readFile('supabase/migrations/20261212120000_voice_editing_and_delete.sql','utf8'));
 async function role(name,uid=''){await db.exec(`reset role;set role ${name};select set_config('request.jwt.claim.sub','${uid}',false);`);}
 const count=async()=>Number((await db.query('select count(*) as n from public.list_public_web_voices()')).rows[0].n);
 const create=`select public.create_web_voice('${id}','Speaker','movie.webm',12,'test')`;
@@ -85,4 +86,27 @@ await role('postgres');await db.exec(`delete from storage.objects where bucket_i
 await role('anon');assert.equal(await count(),1);
 await role('authenticated',admin);await db.exec(`select public.withdraw_web_voice('${guest}')`);await assert.rejects(db.exec(`select public.link_web_voice_waiver('${guest}','${waiver2}')`),/withdrawn/);
 await role('anon');assert.equal(await count(),0);
+// Editing preserves immutable originals and requires a fresh approval.
+await role('postgres');await db.exec(`insert into storage.objects(bucket_id,name) values('waiver-signatures','test-guest.png')`);
+const poster='poster-40000000-0000-4000-8000-000000000001.jpg',root=`${admin}/${guest2}/`;
+await role('authenticated',a);await assert.rejects(db.exec(`select public.edit_web_voice('${guest2}',1,110,3,'thumbnail.jpg')`),/Editable/);await assert.rejects(db.exec(`select * from public.delete_web_voice('${guest2}')`),/Administrator/);
+await role('anon');await assert.rejects(db.exec(`select * from public.delete_web_voice('${guest2}')`),/permission denied/);
+await role('authenticated',admin);
+await assert.rejects(db.exec(`select public.edit_web_voice('${guest2}',1,110,3,'${poster}')`),/thumbnail first/);
+await db.exec(`insert into storage.objects(bucket_id,name) values('voice-videos','${root}${poster}')`);
+for(const range of ['-1,110,3','3,2,3','1,121,3','1,110,0',"1,'NaN',3",'1,110,110'])await assert.rejects(db.exec(`select public.edit_web_voice('${guest2}',${range},'${poster}')`),/check constraint/);
+await db.exec(`select public.edit_web_voice('${guest2}',2,110,3,'${poster}')`);
+const edited=(await db.query(`select state,reviewer_id from public.web_voices where id='${guest2}'`)).rows[0];assert.equal(edited.state,'pending');assert.equal(edited.reviewer_id,null);
+await role('anon');assert.equal(await count(),0);
+await role('authenticated',admin);await db.exec(`select public.review_web_voice('${guest2}',true,'Watched the trimmed version and checked its thumbnail')`);
+await role('anon');const cut=(await db.query('select * from public.list_public_web_voices()')).rows[0];assert.equal(Number(cut.trim_start_seconds),2);assert.equal(Number(cut.trim_end_seconds),110);assert.equal(cut.thumbnail_path,root+poster);assert.equal((await db.query(`select * from storage.objects where name='${root}thumbnail.jpg'`)).rows.length,0);
+await role('authenticated',admin);
+assert.equal((await db.query(`delete from storage.objects where bucket_id='voice-videos' and name='${root}movie.mp4' returning id`)).rows.length,0);
+const paths=(await db.query(`select * from public.delete_web_voice('${guest2}')`)).rows.map(x=>x.path);assert.equal(paths.length,3);assert(paths.every(x=>x.startsWith(root)));
+await role('anon');assert.equal(await count(),0);assert.equal((await db.query(`select * from storage.objects where bucket_id='voice-videos'`)).rows.length,0);
+await role('authenticated',a);assert.equal((await db.query(`delete from storage.objects where bucket_id='voice-videos' returning id`)).rows.length,0);
+await role('authenticated',admin);assert.equal((await db.query(`delete from storage.objects where bucket_id='voice-videos' and name like '${root}%' returning id`)).rows.length,3);assert.equal((await db.query(`select * from public.delete_web_voice('${guest2}')`)).rows.length,0);
+await assert.rejects(db.exec(`select public.edit_web_voice('${guest2}',1,110,3,'${poster}')`),/Editable/);
+await role('postgres');assert.equal((await db.query(`select * from public.media_waivers where id='${waiver}'`)).rows.length,1);
+console.log('Editing/deletion passed: bounded ranges, private replacement posters, mandatory re-review, admin-only deletion, immediate public removal, retryable file cleanup and preserved waivers.');
 await db.close();console.log('Admin imports passed: existing signature required, admin-only lookup/linking, one waiver across multiple clips, long admin clips, canonical signed name, no publication before review, permission changes force re-review, missing signatures and withdrawn clips stay private.');console.log('Web Voices permissions passed: consent, private pending media, mandatory admin approval, immutable uploads, rejection, withdrawal and legacy-policy isolation.');

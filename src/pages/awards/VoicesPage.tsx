@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowDown } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../hooks/useAuth';
-import { voicePaths, type Voice, type VoiceSubmission } from '../../lib/voices';
+import { voicePaths, VOICE_ADMIN_FIELDS, type Voice, type VoiceSubmission } from '../../lib/voices';
 import FramedVoice from '../../components/voices/FramedVoice';
 import VoiceRecorder from '../../components/voices/VoiceRecorder';
 import '../../components/voices/voices.css';
@@ -19,7 +19,7 @@ export default function VoicesPage(){
  },[voices.length]);
  useEffect(()=>{void load();/* Fetch once; pagination is explicit. */ // eslint-disable-next-line react-hooks/exhaustive-deps
  },[]);
- const loadMine=useCallback(async()=>{if(!user){setMine([]);return;}const {data}=await supabase.from('web_voices').select('id,owner_id,speaker_name,movie_name,state,review_reason,created_at').eq('owner_id',user.id).order('created_at',{ascending:false});setMine(data||[]);},[user]);
+ const loadMine=useCallback(async()=>{if(!user){setMine([]);return;}const {data}=await supabase.from('web_voices').select(VOICE_ADMIN_FIELDS).eq('owner_id',user.id).order('created_at',{ascending:false});setMine((data||[]).filter(row=>!row.deleted_at));},[user]);
  useEffect(()=>{void loadMine();},[loadMine]);
  async function withdraw(id:string){const result=await supabase.rpc('withdraw_web_voice',{p_id:id});if(result.error){setError(result.error.message);return;}void loadMine();void load();}
  return <main className="voices-page"><header className="voices-intro"><p className="voice-eyebrow">Beautiful Success, in your words</p><h1>What is your definition<br/>of Beautiful Success?</h1><p>Different lives. Different perspectives.<br/>A growing collection of voices exploring what success can mean.</p><a className="voice-link" href="#record">Share your definition <ArrowDown size={17}/></a>{isAdmin&&<Link className="voice-link" to="/admin/content/voices">Review submissions</Link>}</header>

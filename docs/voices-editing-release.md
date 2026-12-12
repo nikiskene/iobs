@@ -1,0 +1,13 @@
+# Voices editing and deletion release
+
+Approval discoverability was published separately in e53b1b3. The editor/deletion update must not be pushed before the database migration is applied.
+
+1. Run `supabase/migrations/20261212120000_voice_editing_and_delete.sql` once in the production Supabase SQL Editor (same project as the previous two Voices migrations). No existing video files are changed by the migration.
+2. Publish the prepared frontend after successful SQL execution.
+3. As a signed-in admin, open `/admin/content/voices`. Choose All clips. Link a signed waiver where missing, review the clip, tick the review confirmation and select Approve and publish. Admin imports require the same approval as contributor uploads.
+4. Check a real clip: edit the thumbnail/start/end, save for review, confirm it disappears publicly, approve it again, and confirm the selected playback range. MP4 is the most reliable cross-browser source format.
+5. Deletion requires a confirmation. It hides the clip first, then removes all video/poster objects under that clip's exact directory through the Storage API. A withdrawn audit row and the original signed waiver remain. If removal fails, use Retry file deletion. Already downloaded files/browser buffers cannot be recalled.
+
+Trimming is non-destructive playback metadata, not transcoding or redaction: the original full media remains stored and a signed source URL can still retrieve it. Clips are not exported as new shortened files. The browser controls playback boundaries; this is not frame-accurate editing software. Public original-source uploads retain the existing 60-second limit and all files retain the 100 MB cap.
+
+Validation: PGlite security tests (all three migrations), TypeScript, targeted ESLint, production build; local browser timeline/thumbnail capture, selected-range preview and narrow-screen overflow checks. No test media was uploaded, no production clip was approved/deleted, and authenticated production end-to-end testing remains for the real admin session.
