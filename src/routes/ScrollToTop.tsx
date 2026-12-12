@@ -6,6 +6,8 @@ export default function ScrollToTop() {
   const { pathname, search, hash } = useLocation();
 
   useLayoutEffect(() => {
+    // The column preview restores each level's own reading/list position.
+    if (pathname === '/b' || pathname === '/b/') return;
     if ('scrollRestoration' in window.history) {
       window.history.scrollRestoration = 'manual';
     }
