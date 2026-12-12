@@ -1,3 +1,4 @@
-/b     /            301
+/b     /index.html  200
+/b/    /index.html  200
 /b1    /            301
 /*    /index.html   200

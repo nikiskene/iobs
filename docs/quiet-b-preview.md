@@ -19,3 +19,5 @@ Profile refinement: the generic Profile index item is replaced by the signed-in 
 ## Mobile release
 
 The approved mobile version uses a sticky Back/context header with the IOBS index mark, index → choices → content pages, native browser history, and per-history-entry list/reading scroll restoration. The ocean is shown once per tab visit (optional sessionStorage); Return to the ocean explicitly reopens it. Mobile Enter opens the index. The Voices grid uses two columns; tapping opens a native modal dialog with focus trapping, Escape/Close, best-effort autoplay with manual playback fallback, and unchanged grid position on close. Desktop retains inline playback and its three-column layout. Signed-in names link directly to the unchanged protected profile area. /b and /b/ carry noindex and revalidation headers. No database changes are part of this release.
+
+Hosting: explicit 200 rewrites for `/b` and `/b/` replace the legacy `/b → /` 301 redirect. The `/b1` legacy redirect and general SPA fallback remain unchanged.
