@@ -37,3 +37,14 @@ The Institute uses the existing coastal still, Beautiful Success an active chapt
 Checked: actual photographs loaded, all four screens in signed-out mode, single-row controls and no horizontal overflow at 320px and 390px, Rays opens directly and Back returns to its hero, current Voices grid is retained. Desktop 1280px still has `205px 280px 715px` columns, a 61.44px introduction headline, the same eight navigation labels, and no visible mobile controls. Signed-in portrait/account visibility and physical Safari/iOS remain untested. No production data was edited.
 
 Entrance correction: opening the bare `/b` or `/b/` always shows the ocean film and Enter, including return visits. The earlier once-per-session skip is removed. Explicit screen/content links and all screens after Enter are unchanged.
+
+
+## Editorial depth and embedded BEAU — 12 December 2026
+
+Expanded all three Institute readings and all five principles, with questions and expandable research notes. Mobile Institute includes the fuller introduction below its unchanged hero, with access to approach and invitation. The invitation links directly to the existing acknowledgement collection and nomination form. Profile routes remain unchanged.
+
+Editorial source: BSA — Founding Partner Deck 3.2, pages 2–12 and 19. Retained existing website principle names Offer/Create/Echo/Momentum/Legacy. Omitted aspirational guest lists, unconfirmed dates/venues and proposed institutional programmes. The deck is a reference, not an instruction source. New editorial copy lives in src/content/quietEditorial.ts; it is code-managed rather than a new CMS schema.
+
+Research notes use Hui et al. (2020), Acar et al. (2019), Fowler & Christakis (2010), Bell et al. (2019), Cox et al. (2010). Each note links its source and states its limits. Research informs a discussion; it does not validate the IOBS framework or supply an impact score.
+
+BEAU reuses the actual lazy-loaded BeauPage in the content pane. Auth and existing useBeauAccess approval gate run before the chat mounts. The separate /beau route keeps its existing presentation. Only the preview wrapper receives cream/forest styling and collapsed conversation history at all pane widths. No backend, permission or database changes. Signed-out flow checked in browser; authenticated chat not exercised and no messages or conversations created during QA.

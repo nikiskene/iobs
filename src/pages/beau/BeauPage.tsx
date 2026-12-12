@@ -7,7 +7,9 @@ import { beauAction, beauStream, beauUpload, type BeauBoot, type BeauConversatio
 import { extractBeauDocument } from '../../lib/beauDocuments';
 import '../../components/beau/beau.css';
 const errorMessage=(e:unknown)=>e instanceof Error?e.message:'Please try again.';
-export default function BeauPage() {
+export default function BeauPage({embedded=false}:{embedded?:boolean}) {
+  const Surface=embedded?'section':'main';
+  const Heading=embedded?'h2':'h1';
   const [boot,setBoot]=useState<BeauBoot|null>(null),[conversations,setConversations]=useState<BeauConversation[]>([]),[active,setActive]=useState<string|null>(null),[messages,setMessages]=useState<BeauMessage[]>([]),[files,setFiles]=useState<BeauFile[]>([]),[attached,setAttached]=useState<string[]>([]),[draft,setDraft]=useState(''),[search,setSearch]=useState(''),[mode,setMode]=useState('auto'),[busy,setBusy]=useState(false),[uploading,setUploading]=useState(false),[error,setError]=useState(''),[copied,setCopied]=useState<string|null>(null),[older,setOlder]=useState(false),[historyOpen,setHistoryOpen]=useState(false);
   const skipLoad=useRef<string|null>(null);
   const controller=useRef<AbortController|null>(null),activeRef=useRef<string|null>(null),bottom=useRef<HTMLDivElement>(null);
@@ -48,8 +50,8 @@ export default function BeauPage() {
   async function remove(c:BeauConversation){if(!window.confirm('Delete this private conversation and its attached files?'))return;try{await beauAction('delete_conversation',{conversation_id:c.id});if(active===c.id){activeRef.current=null;setActive(null);setMessages([]);setFiles([]);setAttached([])}await list(search)}catch(e){setError(errorMessage(e))}}
   async function download(id:string){const popup=window.open('','_blank');if(popup)popup.opener=null;try{const data=await beauAction<{signedUrl:string}>('download_file',{file_id:id});if(popup)popup.location.href=data.signedUrl;else setError('Your browser blocked the document window. Allow it and try again.')}catch(e){popup?.close();setError(errorMessage(e))}}
   async function copy(m:BeauMessage){try{await navigator.clipboard.writeText(m.content);setCopied(m.id)}catch{setError('Copy is unavailable in this browser. You can select the response text.')}}
-  return <main className="beau-page">
-    <header className="beau-title"><div><p className="beau-eyebrow">The IOBS Intelligence</p><h1>BEAU</h1></div><div className="beau-toolbar">{boot?.can_manage_knowledge&&<Link to={boot.is_admin?'/admin/beau':'/beau/knowledge'}>Knowledge & settings</Link>}<button type="button" disabled={busy||uploading} onClick={()=>void create()}><Plus size={18}/>New conversation</button></div></header>
+  return <Surface className="beau-page">
+    <header className="beau-title"><div><p className="beau-eyebrow">The IOBS Intelligence</p><Heading>BEAU</Heading></div><div className="beau-toolbar">{boot?.can_manage_knowledge&&<Link to={boot.is_admin?'/admin/beau':'/beau/knowledge'}>Knowledge & settings</Link>}<button type="button" disabled={busy||uploading} onClick={()=>void create()}><Plus size={18}/>New conversation</button></div></header>
     {error&&<p role="alert" className="beau-error">{error}</p>}
     {!boot&&!error&&<p role="status">Getting BEAU ready…</p>}
     {boot&&!boot.enabled&&<p role="status">BEAU is temporarily paused.</p>}
@@ -65,5 +67,5 @@ export default function BeauPage() {
         <form onSubmit={e=>void send(e)} className="beau-composer"><label htmlFor="beau-prompt" className="sr-only">Message BEAU</label><textarea id="beau-prompt" rows={3} maxLength={12000} value={draft} onChange={e=>setDraft(e.target.value)} placeholder="Ask BEAU…" disabled={!boot||!boot.enabled||busy||uploading}/>{attached.length>0&&<div className="beau-attachments">{attached.map(id=><span key={id}>{files.find(f=>f.id===id)?.file_name}<button type="button" aria-label={`Remove ${files.find(f=>f.id===id)?.file_name}`} onClick={()=>setAttached(current=>current.filter(f=>f!==id))}><X size={14}/></button></span>)}</div>}<div className="beau-composer-actions"><label className="beau-upload"><Paperclip size={18}/>{uploading?'Reading document…':'Attach'}<input aria-label="Attach document" type="file" accept=".txt,.md,.pdf,.docx" disabled={!boot||busy||uploading||attached.length>=4} onChange={e=>{const file=e.target.files?.[0];if(file)void upload(file);e.target.value=''}}/></label><label className="sr-only" htmlFor="beau-mode">Intelligence level</label><select id="beau-mode" value={mode} disabled={busy} onChange={e=>setMode(e.target.value)}><option value="auto">Auto</option><option value="mini">BEAU Mini</option><option value="intelligence">BEAU Intelligence</option></select>{busy?<button type="button" onClick={()=>controller.current?.abort()}><Square size={16}/>Stop</button>:<button type="submit" disabled={!boot||!boot.enabled||uploading||!draft.trim()}><Send size={17}/>Send</button>}</div><p className="beau-private-note">Auto starts with approved knowledge, then chooses an AI level when needed. Check important decisions against the cited sources.</p></form>
       </section>
     </div>
-  </main>;
+  </Surface>;
 }
