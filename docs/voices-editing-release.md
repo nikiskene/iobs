@@ -21,3 +21,7 @@ Validated with all four migrations in PGlite: non-admin and anonymous attempts d
 ## Optional IOBS frame
 
 Run `supabase/migrations/20261212170000_voice_frame_visibility.sql` after the admin permission migration. Each active admin review card offers **Remove frame**, changing to **Add frame** for reversal. The gallery and existing-clip editor respect this setting. All existing/new clips default to the frame being visible. This changes only the IOBS thumbnail overlay, not imagery embedded inside the uploaded video. It leaves publication status unchanged because the source video and selected thumbnail are unchanged. Only administrators can save the setting; withdrawn/deleted records cannot be changed.
+
+## Direct approval without a linked waiver
+
+The approval panel no longer requires separately opening/saving the publication-basis form for an admin upload without a waiver. The main review checkbox explicitly authorizes publication without a signed waiver; clicking Approve and publish records that admin authorization (with the optional review note), submits a draft if needed, then performs normal review. Failed permission/submission calls stop before approval. Existing linked waivers and previously recorded admin bases are preserved. No new SQL is required. The flow regression test is `node tests/voice-review-flow.mjs`.
