@@ -20,6 +20,7 @@ grant usage on schema public,auth,storage to anon,authenticated,service_role;gra
 await db.exec(await readFile('supabase/migrations/20261211120000_web_voices.sql','utf8'));
 await db.exec(await readFile('supabase/migrations/20261211180000_admin_voice_uploads.sql','utf8'));
 await db.exec(await readFile('supabase/migrations/20261212120000_voice_editing_and_delete.sql','utf8'));
+await db.exec(await readFile('supabase/migrations/20261212160000_voice_admin_permission.sql','utf8'));
 async function role(name,uid=''){await db.exec(`reset role;set role ${name};select set_config('request.jwt.claim.sub','${uid}',false);`);}
 const count=async()=>Number((await db.query('select count(*) as n from public.list_public_web_voices()')).rows[0].n);
 const create=`select public.create_web_voice('${id}','Speaker','movie.webm',12,'test')`;
@@ -109,4 +110,25 @@ await role('authenticated',admin);assert.equal((await db.query(`delete from stor
 await assert.rejects(db.exec(`select public.edit_web_voice('${guest2}',1,110,3,'${poster}')`),/Editable/);
 await role('postgres');assert.equal((await db.query(`select * from public.media_waivers where id='${waiver}'`)).rows.length,1);
 console.log('Editing/deletion passed: bounded ranges, private replacement posters, mandatory re-review, admin-only deletion, immediate public removal, retryable file cleanup and preserved waivers.');
+// Admin publication without a signed waiver is explicit, audited and reviewed.
+const robot='50000000-0000-4000-8000-000000000001';
+await role('authenticated',a);await assert.rejects(db.exec(`select public.set_web_voice_admin_permission('${robot}','Non-human subject; permission to use this footage confirmed')`),/Administrator/);
+await role('anon');await assert.rejects(db.exec(`select public.set_web_voice_admin_permission('${robot}','Non-human subject; permission to use this footage confirmed')`),/permission denied/);
+await role('authenticated',admin);await db.exec(`select public.create_admin_web_voice('${robot}','Humanoid','movie.mp4',120);insert into storage.objects(bucket_id,name) values('voice-videos','${admin}/${robot}/movie.mp4'),('voice-videos','${admin}/${robot}/thumbnail.jpg')`);
+await assert.rejects(db.exec(`select public.submit_web_voice('${robot}')`),/basis|permission/);
+await assert.rejects(db.exec(`select public.set_web_voice_admin_permission('${robot}','short')`),/10 to 2000/);
+await db.exec(`select public.set_web_voice_admin_permission('${robot}','Humanoid demonstration; permission to use this footage confirmed')`);
+const basis=(await db.query(`select * from public.web_voices where id='${robot}'`)).rows[0];assert.equal(basis.state,'draft');assert.equal(basis.consent_kind,'admin');assert.equal(basis.waiver_id,null);assert.equal(basis.admin_permission_by,admin);assert(basis.admin_permission_at);
+await role('anon');assert.equal(await count(),0);
+await role('authenticated',admin);await db.exec(`select public.submit_web_voice('${robot}')`);
+await role('anon');assert.equal(await count(),0);
+await role('authenticated',admin);await db.exec(`select public.review_web_voice('${robot}',true,'Watched the clip and checked the recorded publication basis')`);
+await role('anon');assert.equal(await count(),1);assert(!('admin_permission_note' in (await db.query('select * from public.list_public_web_voices()')).rows[0]));
+await role('authenticated',admin);await db.exec(`select public.set_web_voice_admin_permission('${robot}','Permission confirmed directly with the friend featured in the video')`);
+assert.equal((await db.query(`select reviewer_id from public.web_voices where id='${robot}'`)).rows[0].reviewer_id,null);
+await role('anon');assert.equal(await count(),0);
+await role('authenticated',admin);await db.exec(`select public.link_web_voice_waiver('${robot}','${waiver}')`);
+const replaced=(await db.query(`select consent_kind,admin_permission_note from public.web_voices where id='${robot}'`)).rows[0];assert.equal(replaced.consent_kind,'waiver');assert.equal(replaced.admin_permission_note,null);
+await db.exec(`select public.withdraw_web_voice('${robot}')`);await assert.rejects(db.exec(`select public.set_web_voice_admin_permission('${robot}','Non-human subject; permission to use footage confirmed')`),/withdrawn/);
+console.log('Admin permission passed: admin-only attestation, required private basis and author, long clips, no fabricated waiver, mandatory review, basis changes force re-review, waiver replacement clears alternate basis and withdrawal stays final.');
 await db.close();console.log('Admin imports passed: existing signature required, admin-only lookup/linking, one waiver across multiple clips, long admin clips, canonical signed name, no publication before review, permission changes force re-review, missing signatures and withdrawn clips stay private.');console.log('Web Voices permissions passed: consent, private pending media, mandatory admin approval, immutable uploads, rejection, withdrawal and legacy-policy isolation.');

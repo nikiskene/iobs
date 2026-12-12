@@ -11,3 +11,9 @@ Approval discoverability was published separately in e53b1b3. The editor/deletio
 Trimming is non-destructive playback metadata, not transcoding or redaction: the original full media remains stored and a signed source URL can still retrieve it. Clips are not exported as new shortened files. The browser controls playback boundaries; this is not frame-accurate editing software. Public original-source uploads retain the existing 60-second limit and all files retain the 100 MB cap.
 
 Validation: PGlite security tests (all three migrations), TypeScript, targeted ESLint, production build; local browser timeline/thumbnail capture, selected-range preview and narrow-screen overflow checks. No test media was uploaded, no production clip was approved/deleted, and authenticated production end-to-end testing remains for the real admin session.
+
+## Admin publication without a signed waiver
+
+Run `supabase/migrations/20261212160000_voice_admin_permission.sql` manually before publishing this follow-up. Existing self-consent and linked-waiver flows keep working. In the uploaded clip review card, select **Publish without a signed waiver**, explain the basis (for example non-human footage or permission given directly), confirm responsibility, and save. This records the admin, time and private explanation, without creating a waiver. The normal watch/review/approve step remains required. Changing the basis removes publication pending fresh approval. Replacing it with a signed waiver clears the alternate basis. Withdrawn/deleted clips cannot be revived with this option.
+
+Validated with all four migrations in PGlite: non-admin and anonymous attempts denied, private notes omitted from the public gallery, explicit basis required, no immediate publication, long admin clips supported, fresh review on changes, and withdrawn clips kept private. No production SQL or publication is performed until the user confirms migration success.
