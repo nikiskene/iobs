@@ -21,6 +21,7 @@ await db.exec(await readFile('supabase/migrations/20261211120000_web_voices.sql'
 await db.exec(await readFile('supabase/migrations/20261211180000_admin_voice_uploads.sql','utf8'));
 await db.exec(await readFile('supabase/migrations/20261212120000_voice_editing_and_delete.sql','utf8'));
 await db.exec(await readFile('supabase/migrations/20261212160000_voice_admin_permission.sql','utf8'));
+await db.exec(await readFile('supabase/migrations/20261212170000_voice_frame_visibility.sql','utf8'));
 async function role(name,uid=''){await db.exec(`reset role;set role ${name};select set_config('request.jwt.claim.sub','${uid}',false);`);}
 const count=async()=>Number((await db.query('select count(*) as n from public.list_public_web_voices()')).rows[0].n);
 const create=`select public.create_web_voice('${id}','Speaker','movie.webm',12,'test')`;
@@ -124,11 +125,18 @@ await role('authenticated',admin);await db.exec(`select public.submit_web_voice(
 await role('anon');assert.equal(await count(),0);
 await role('authenticated',admin);await db.exec(`select public.review_web_voice('${robot}',true,'Watched the clip and checked the recorded publication basis')`);
 await role('anon');assert.equal(await count(),1);assert(!('admin_permission_note' in (await db.query('select * from public.list_public_web_voices()')).rows[0]));
+await role('anon');assert.equal((await db.query('select * from public.list_public_web_voices()')).rows[0].show_frame,true);await assert.rejects(db.exec(`select public.set_web_voice_frame('${robot}',false)`),/permission denied/);
+await role('authenticated',a);await assert.rejects(db.exec(`select public.set_web_voice_frame('${robot}',false)`),/Administrator/);
+await role('authenticated',admin);await assert.rejects(db.exec(`select public.set_web_voice_frame('${robot}',null)`),/Choose/);await db.exec(`select public.set_web_voice_frame('${robot}',false)`);
+await role('anon');const unframed=(await db.query('select * from public.list_public_web_voices()')).rows[0];assert.equal(unframed.show_frame,false);assert.equal(await count(),1);
+await role('authenticated',admin);await db.exec(`select public.set_web_voice_frame('${robot}',true)`);
 await role('authenticated',admin);await db.exec(`select public.set_web_voice_admin_permission('${robot}','Permission confirmed directly with the friend featured in the video')`);
 assert.equal((await db.query(`select reviewer_id from public.web_voices where id='${robot}'`)).rows[0].reviewer_id,null);
 await role('anon');assert.equal(await count(),0);
 await role('authenticated',admin);await db.exec(`select public.link_web_voice_waiver('${robot}','${waiver}')`);
 const replaced=(await db.query(`select consent_kind,admin_permission_note from public.web_voices where id='${robot}'`)).rows[0];assert.equal(replaced.consent_kind,'waiver');assert.equal(replaced.admin_permission_note,null);
 await db.exec(`select public.withdraw_web_voice('${robot}')`);await assert.rejects(db.exec(`select public.set_web_voice_admin_permission('${robot}','Non-human subject; permission to use footage confirmed')`),/withdrawn/);
+await assert.rejects(db.exec(`select public.set_web_voice_frame('${robot}',false)`),/withdrawn/);
+console.log('Frame visibility passed: defaults on, admin-only remove/restore, public flag respected, no publication-state change, withdrawn clips stay sealed.');
 console.log('Admin permission passed: admin-only attestation, required private basis and author, long clips, no fabricated waiver, mandatory review, basis changes force re-review, waiver replacement clears alternate basis and withdrawal stays final.');
 await db.close();console.log('Admin imports passed: existing signature required, admin-only lookup/linking, one waiver across multiple clips, long admin clips, canonical signed name, no publication before review, permission changes force re-review, missing signatures and withdrawn clips stay private.');console.log('Web Voices permissions passed: consent, private pending media, mandatory admin approval, immutable uploads, rejection, withdrawal and legacy-policy isolation.');

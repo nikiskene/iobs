@@ -22,6 +22,6 @@ export default function FramedVoice({voice}:{voice:Voice}){
  }catch{setError('This film could not play. Please try again.');}}
  return <article className="voice-card"><div className="voice-film" ref={near.ref}>
   <video ref={video} src={media?.movie} poster={media?.poster} controls={playing} playsInline preload="none" onLoadedMetadata={()=>{if(video.current)video.current.currentTime=start;}} onSeeking={clamp} onTimeUpdate={clamp} onPlaying={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onEnded={()=>setPlaying(false)} onError={()=>setError('This film is currently unavailable.')} />
-  {!playing&&<><img className="voice-frame" src={frame} alt="" loading="lazy" width="1126" height="1397"/><button type="button" className="voice-play" aria-label={`Play ${voice.speaker_name}'s film`} onClick={()=>void play()} disabled={!media&&!error}><Play size={24}/></button></>}
+  {!playing&&<>{voice.show_frame!==false&&<img className="voice-frame" src={frame} alt="" loading="lazy" width="1126" height="1397"/>}<button type="button" className="voice-play" aria-label={`Play ${voice.speaker_name}'s film`} onClick={()=>void play()} disabled={!media&&!error}><Play size={24}/></button></>}
  </div><h3>{voice.speaker_name}</h3>{error&&<p role="status">{error}</p>}</article>;
 }

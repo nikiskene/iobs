@@ -1,8 +1,8 @@
 import { supabase } from './supabase';
 export const VOICE_BUCKET='voice-videos';
 export type VoiceEdit={start:number;end:number;thumbnail:number};
-export type Voice={trim_start_seconds?:number;trim_end_seconds?:number|null;thumbnail_seconds?:number;poster_name?:string;deleted_at?:string|null;id:string;speaker_name:string;movie_path:string;thumbnail_path:string;published_at?:string};
-export type VoiceSubmission={duration_seconds?:number;trim_start_seconds?:number;trim_end_seconds?:number|null;thumbnail_seconds?:number;poster_name?:string;deleted_at?:string|null;id:string;owner_id:string;speaker_name:string;movie_name:string;state:string;review_reason:string|null;created_at:string;admin_permission_note?:string|null;admin_permission_by?:string|null;admin_permission_at?:string|null;consent_kind?:'self'|'waiver'|'admin';waiver_id?:string|null};
+export type Voice={show_frame?:boolean;trim_start_seconds?:number;trim_end_seconds?:number|null;thumbnail_seconds?:number;poster_name?:string;deleted_at?:string|null;id:string;speaker_name:string;movie_path:string;thumbnail_path:string;published_at?:string};
+export type VoiceSubmission={show_frame?:boolean;duration_seconds?:number;trim_start_seconds?:number;trim_end_seconds?:number|null;thumbnail_seconds?:number;poster_name?:string;deleted_at?:string|null;id:string;owner_id:string;speaker_name:string;movie_name:string;state:string;review_reason:string|null;created_at:string;admin_permission_note?:string|null;admin_permission_by?:string|null;admin_permission_at?:string|null;consent_kind?:'self'|'waiver'|'admin';waiver_id?:string|null};
 export function voicePaths(row:VoiceSubmission):Voice {const root=`${row.owner_id}/${row.id}`;return {...row,movie_path:`${root}/${row.movie_name}`,thumbnail_path:`${root}/${row.poster_name||'thumbnail.jpg'}`};}
 export async function voiceMedia(voice:Voice){
  const {data,error}=await supabase.storage.from(VOICE_BUCKET).createSignedUrls([voice.movie_path,voice.thumbnail_path],300);
@@ -24,6 +24,6 @@ export function movieName(type:string,name=''){
 }
 
 export type SignedVoiceWaiver={id:string;full_name:string;email:string;signed_at:string;legal_version:string;legal_text?:string;signature_path?:string};
-export const VOICE_ADMIN_FIELDS='id,owner_id,speaker_name,movie_name,state,review_reason,created_at,consent_kind,waiver_id,duration_seconds,trim_start_seconds,trim_end_seconds,thumbnail_seconds,poster_name,deleted_at,admin_permission_note,admin_permission_by,admin_permission_at';
+export const VOICE_ADMIN_FIELDS='id,owner_id,speaker_name,movie_name,state,review_reason,created_at,consent_kind,waiver_id,duration_seconds,trim_start_seconds,trim_end_seconds,thumbnail_seconds,poster_name,deleted_at,admin_permission_note,admin_permission_by,admin_permission_at,show_frame';
 
 export async function saveVoiceEdit(id:string,edit:VoiceEdit,poster='thumbnail.jpg'){const {error}=await supabase.rpc('edit_web_voice',{p_id:id,p_start:edit.start,p_end:edit.end,p_thumbnail:edit.thumbnail,p_poster:poster});if(error)throw error;}
