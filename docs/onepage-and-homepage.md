@@ -17,3 +17,9 @@ Typecheck and production build; targeted lint (one pre-existing dependency warni
 `node tests/homepage-images-security.mjs` verifies migration idempotence, eight slots, public read/admin insert, and write guards against broad legacy policies. Database checks are local PGlite; browser CMS checks use mocked responses and do not upload production files.
 
 The nominations CMS explicitly uses forest text on its light surface, overriding legacy pale award text for headings, summaries and controls. Filled actions use white on dark green.
+
+## Editing acknowledgement submissions
+
+`/admin/content/acknowledgements` supports company name, website, preview, full description, ray, all five principle answers and photo upload/replacement/removal or a photo URL. Uploads are staged locally until Save submission; Cancel leaves the record unchanged. Camera photos up to 20 MB are resized proportionally to at most 2400 pixels and 3 MB for the existing acknowledgement bucket. Original files on the administrator's device are untouched. Saving preserves publication status, owner, creation time, votes and legacy IDs; visibility remains a separate action. The existing public gallery and homepage read the same image URL. Gallery and full-story photos use contain so handover scenes stay intact.
+
+The manual SQL also adds a narrowly scoped admin upload policy for the existing acknowledgement image bucket, independent of nomination mode. Without it, existing member upload rules allow uploads under the administrator's own prefix while acknowledgement mode is active. No actual submissions or photos were changed during QA.

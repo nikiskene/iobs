@@ -21,6 +21,11 @@ select 'light_home_image_'||slot,'en','homepage_images',label,label,null,null,nu
 from unnest(array['institute_introduction','institute_approach','institute_invitation','principles','rays','chapters','youros','beau'],
  array['Institute · A different measure','Institute · What makes success beautiful','Institute · An invitation','Five principles','Seven rays','Chapters','YourOS','BEAU']) with ordinality as images(slot,label,ordinality)
 on conflict(content_key,locale) do nothing;
+-- Admins can add certificate handover photos even while award mode is active.
+-- The member upload policies remain unchanged.
+drop policy if exists "Admins upload acknowledgement photos" on storage.objects;
+create policy "Admins upload acknowledgement photos" on storage.objects for insert to authenticated
+with check(bucket_id='acknowledgement-images' and public.app_content_admin() and split_part(name,'/',1)=auth.uid()::text);
 commit;
 
 -- Read-only verification: expect one bucket and eight slots.

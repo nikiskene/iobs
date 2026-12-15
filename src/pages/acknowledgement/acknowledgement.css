@@ -46,3 +46,5 @@
 .ack-reading-image{position:relative}
 
 @media(max-width:420px){.ack-vote-label{flex-basis:100%}.ack-votes button{gap:8px}}
+/* Preserve people and certificates across both portrait and landscape photos. */
+.ack-feature .ack-card-image img,.ack-reading-image img{object-fit:contain}

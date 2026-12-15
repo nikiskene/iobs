@@ -42,6 +42,7 @@ export default function AdminRoutes() {
       <Route path="content/homepage" element={<Navigate to="/admin/content/site-copy" replace />} />
       <Route path="content/site-copy" element={<AwardSiteContentAdmin />} />
       <Route path="content/voices" element={<VoicesAdmin />} />
+      <Route path="acknowledgements" element={<Navigate to="/admin/content/acknowledgements" replace />} />
       <Route path="content/acknowledgements" element={<NominationsAdmin />} />
       <Route path="content/nominations" element={<Navigate to="/admin/content/acknowledgements" replace />} />
       <Route path="content/recognitions" element={<Navigate to="/admin/content/acknowledgements" replace />} />
