@@ -144,3 +144,9 @@ Eight unused homepage blocks (collection-card copy, old collection actions and t
 ## Principles introduction only
 
 The homepage Principles section now contains only its introduction, cube image and Learn more link. The five complete principles, long readings, research and CMS edits remain on /principles. Their editor entries are grouped as Principles page, and the actual-page draft iframe and View this area link now target /principles. The Principles page renders each reading heading and body, so these editable fields remain connected. No stored copy was removed.
+
+## Seven Rays and editorial sizing
+
+Seven Rays now uses the same featured introduction with the existing light_home_image_rays upload slot. Its More information action opens /principles#rays, where all seven complete CMS readings remain editable and visible. The former homepage ray strip and its old secondary action are removed. Ray records are grouped under Principles page with working live page previews.
+
+The desktop homepage content maximum changes from 1080px to 972px (10% narrower), with 10% tighter section spacing. Mobile retains readable full width. Featured media uses larger equal square canvases, alternating left/right; the Voices portrait and overlay retain their original 1126:1397 proportions within the square. Reviewed acknowledgement crops retain faces; other replacements preserve their full composition. The image uploader and captions remain connected. No SQL required for these layout changes.

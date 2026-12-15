@@ -60,7 +60,6 @@ export default function ScrollPreviewPage(){
  const profileTo=safeHomeDestination(get(user?'light_home_action_member_profile':'light_home_action_login').subheadline)||'/login';
  const sections=[...homeSections].filter(([,key])=>get(key).is_active).sort((a,b)=>get(a[1]).display_order-get(b[1]).display_order);
  const institute=['introduction','approach','invitation'].filter(id=>get(`light_home_institute_${id}`).is_active);
- const homeRays=Array.from({length:7},(_,i)=>({row:get(`light_home_ray_${i+1}`),index:i})).filter(({row})=>row.is_active);
  const renderSection=(id:string)=>{
   switch(id){
    case 'institute':return <Rail id="Institute" labels={institute.map(id=>get(`light_home_institute_${id}`).label||'')}>
@@ -70,7 +69,7 @@ export default function ScrollPreviewPage(){
    case 'chapters':
    case 'voices':return null;
    case 'principles':return null;
-   case 'rays':return <><HomepageImage slot="rays"/><Rail id="Rays" labels={homeRays.map(({row})=>row.label||'')}>{homeRays.map(({row,index})=><article className="b1-ray" key={row.content_key} data-cms-key={row.content_key}><p className="b1-eyebrow">Ray 0{index+1} / 07</p><h3>{row.label}</h3><div className="b1-ray-line"><span style={{width:`${(index+1)/7*100}%`}}/></div><p className="b1-ray-statement">{row.headline}</p><More label="Explore this perspective"><p className="b1-ray-question">{row.subheadline}</p><div className="b1-ray-note"><HomeMarkdown text={row.body}/></div><HomeAction id="ray_principles"/></More></article>)}</Rail></>;
+   case 'rays':return null;
    case 'youros':return <><HomepageImage slot="youros"/><HomeAction id="youros" className="b1-big-link"/></>;
    case 'beau':return <><HomepageImage slot="beau"/>{beauNear.isNear&&<div className="b1-beau"><Suspense fallback={<p role="status">Opening BEAU…</p>}><QuietBeau homepage preview={!!previewKey}/></Suspense></div>}</>;
    case 'profile':return user?<HomeAction id="member_profile" className="b1-big-link"/>:<HomeAction id="login" className="b1-big-link"/>;
