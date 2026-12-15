@@ -30,6 +30,6 @@ export default function HomepageFeature({kind}:{kind:string}){
  const href=action?.subheadline;const safeHref=href?.startsWith('/')&&!href.startsWith('//')?href:safeWebUrl(href||'');
  return <figure ref={near.ref} className={`b1-feature b1-feature-${kind}`} data-cms-key={kind==='principles'?'light_home_image_principles':featureKey(kind as FeatureKind)}>{shown&&<>
  <div className="b1-feature-picture" data-featured-id={'id'in shown?shown.id:undefined}>{shown.url.startsWith('blob:')?<img src={shown.url} alt={shown.name}/>:<ResponsivePublicImage src={shown.url} alt={shown.name} sizes="(max-width:760px) 65vw, 300px" loading="lazy"/>}{'frame'in shown&&shown.frame&&<img className="b1-feature-voice-frame" src={voiceFrame} alt=""/>}</div>
- {kind==='principles'&&image?.body&&<figcaption>{image.body}</figcaption>}{action?.is_active&&safeHref&&<Link data-cms-key={action.content_key} to={safeHref}>{action.headline}</Link>}
- </>}</figure>;
+ {kind==='principles'&&image?.body&&<figcaption>{image.body}</figcaption>}</>}{action?.is_active&&safeHref&&<Link data-cms-key={action.content_key} to={safeHref}>{action.headline}</Link>}
+ </figure>;
 }

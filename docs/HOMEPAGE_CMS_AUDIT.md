@@ -2,7 +2,7 @@
 
 ## Findings and corrections
 
-The active homepage is src/pages/scroll/ScrollPreviewPage.tsx. Its predecessor /b1 had been promoted while most editorial text still came from code. The old Site Copy screen continued to expose earlier light and V3 homepage entries, including an edited light_question_offer that the homepage never read. The new editor is /admin/content/homepage and shares a schema with the public renderer. It exposes 76 blocks and 196 content fields; all have rendered consumers.
+The active homepage is src/pages/scroll/ScrollPreviewPage.tsx. Its predecessor /b1 had been promoted while most editorial text still came from code. The old Site Copy screen continued to expose earlier light and V3 homepage entries, including an edited light_question_offer that the homepage never read. The new editor is /admin/content/homepage and shares a schema with the public renderer. It exposes 68 blocks and 178 content fields; all have rendered consumers.
 
 - Preserved the complete three Institute readings and five principle readings, including reflection questions, research citations, caveats and source links. These now live in normal CMS records with Markdown bodies, not disconnected code-only prose. The schema provides the same complete copy until the manual seed is applied.
 - The five principle cards and /principles reference page share one source. Old V3 principle records remain in the read-only archive.
@@ -28,15 +28,15 @@ System labels (loading/error/retry, collection counts, playback controls), authe
 
 ## Manual SQL
 
-Run supabase/migrations/20261215160000_current_homepage_cms.sql yourself. It inserts the 76 registered English entries with complete text and uses ON CONFLICT DO NOTHING. It never replaces existing Offer edits, hero copy, image URLs, visibility or historical content. The final SELECTs check the entry count and retained long-copy lengths. No migration was executed by the agent. Editing an individual missing entry also saves it normally through the existing admin permissions.
+Run supabase/migrations/20261215160000_current_homepage_cms.sql yourself. It inserts the 68 registered English entries with complete text and uses ON CONFLICT DO NOTHING. It never replaces existing Offer edits, hero copy, image URLs, visibility or historical content. The final SELECTs check the entry count and retained long-copy lengths. No migration was executed by the agent. Editing an individual missing entry also saves it normally through the existing admin permissions.
 
 The earlier homepage-images bucket migration remains required for uploading optional homepage photography. No new storage or access permissions are introduced by this content seed.
 
 ## Validation
 
 - TypeScript and production build.
-- Local database seed twice: 76 entries, existing author edits preserved, eight complete long readings and source URLs unchanged.
-- Browser tests: all 196 exposed content fields reach rendered signed-in/signed-out text, links, media requests or alt attributes; mini and actual-layout drafts do not publish; failed saves retain drafts; image uploads stage locally; visibility, ordering, cross-tab refresh and access gates work.
+- Local database seed twice: 68 entries, existing author edits preserved, eight complete long readings and source URLs unchanged.
+- Browser tests: all 178 exposed content fields reach rendered signed-in/signed-out text, links, media requests or alt attributes; mini and actual-layout drafts do not publish; failed saves retain drafts; image uploads stage locally; visibility, ordering, cross-tab refresh and access gates work.
 - Regression reproduces the real NOT NULL preview constraint: blank preview plus photo saves while ownership, approval and full narrative remain intact.
 - Desktop and phone screenshots inspected. Physical Safari/iPad/Duo behavior is not claimed from Chromium fixtures. The real Safari acknowledgement failure was reproduced and both requested handover photos were saved through the live editor and verified through the public feed.
 
@@ -134,3 +134,9 @@ The four introduction headings now share the layout in the supplied mockup. Voic
 The Principles image uses the existing Supabase uploader and light_home_image_principles record. A previously null image uses the supplied Principles Cube; saving an empty image URL deliberately removes it. Captions, alt text, visibility and private draft previews remain connected. The four link labels and destinations are registered editable action blocks. No new schema migration is required. The optional rerunnable seed now includes these four new action defaults; normal CMS saves also create them.
 
 The feature-browser regression covers all three editors, selection replacement, persistence after reload, save rejection, public eligibility and responsive featured introductions. Source uploads remain intact; reviewed MEA/DuBois handovers use face-safe crops, while unreviewed photos preserve their full composition.
+
+## Collection introductions only
+
+Voices, chapters and acknowledgements now render only their CMS introduction, featured image and collection link on the homepage. Their former rails, videos, company narratives, chapter details and secondary collection actions are removed from the homepage. The full public pages and their records remain intact. Featured image links stay available even when no image is selected.
+
+Eight unused homepage blocks (collection-card copy, old collection actions and the standalone Chapters image) are retained in the read-only archive rather than offered as disconnected homepage fields. The current editor exposes 68 blocks and 178 fields. Shared acknowledgement admin-card previews retain their existing copy. No database rows were deleted and no SQL was applied.

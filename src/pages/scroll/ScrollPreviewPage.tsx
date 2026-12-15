@@ -1,17 +1,10 @@
-import AcknowledgementCard from '../../components/homepage/AcknowledgementCard';
 import { Children, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
 import InstituteLogo from '../../components/InstituteLogo';
-import ResponsivePublicImage from '../../components/ResponsivePublicImage';
 import { useAuth } from '../../hooks/useAuth';
 import { useNearViewport } from '../../hooks/useNearViewport';
-import { usePublicChapters } from '../../hooks/usePublicChapters';
-import { useCmsRevision } from '../../hooks/useCmsRevision';
-import { listAcknowledgements } from '../../lib/listAcknowledgements';
-import { safeWebUrl, type AcknowledgementNomination } from '../../lib/acknowledgements';
-import { supabase } from '../../lib/supabase';
-import type { Voice } from '../../lib/voices';
+import { safeWebUrl } from '../../lib/acknowledgements';
 import { principles } from '../../components/cinematic/content';
 import { homepagePrinciple } from '../../content/homepagePrinciples';
 import { homeSections } from '../../content/homepageSchema';
@@ -20,7 +13,6 @@ import {homepageEntryMap} from '../../content/homepageSchema';
 import { HomeAction, HomeHeading, HomeMarkdown, HomePrincipleSummary, HomeTitle, safeHomeDestination, useHomepageContent } from '../../components/homepage/HomepageBlocks';
 import './scrollPreview.css';
 import HomepageImage from './HomepageImage';
-const FramedVoice=lazy(()=>import('../../components/voices/FramedVoice'));
 const QuietBeau=lazy(()=>import('../quiet/QuietBeau'));
 function More({label='Read more',children}:{label?:string;children:ReactNode}){return <details className="b1-more"><summary>{label}<span aria-hidden="true">+</span></summary><div className="b1-more-content">{children}</div></details>;}
 function Rail({id,labels,children}:{id:string;labels:string[];children:ReactNode}){
@@ -50,17 +42,13 @@ export default function ScrollPreviewPage(){
    }));return()=>cancelAnimationFrame(frame);
  },[previewKey]);
  useEffect(()=>{if(!previewKey)return;const stop=(event:MouseEvent)=>{if((event.target as Element).closest?.('a')){event.preventDefault();event.stopPropagation();}};document.addEventListener('click',stop,true);const robots=document.createElement('meta');robots.name='robots';robots.content='noindex,nofollow';document.head.append(robots);return()=>{document.removeEventListener('click',stop,true);robots.remove();};},[previewKey]);
- const revision=useCmsRevision();
  const homepagePrinciples=principles.map(p=>homepagePrinciple(p,get(`light_question_${p.name.toLowerCase()}`))).filter(p=>p.active);
  const {user,profile}=useAuth();const name=profile?.full_name?.trim()||profile?.profile_name?.trim()||'Your profile';
- const ackNear=useNearViewport<HTMLElement>('650px'),chapterNear=useNearViewport<HTMLElement>('500px'),voiceNear=useNearViewport<HTMLElement>('600px'),beauNear=useNearViewport<HTMLElement>('100px');
- const {chapters,loading:chapterLoading,error:chapterError}=usePublicChapters(false,chapterNear.isNear);
- const [stories,setStories]=useState<AcknowledgementNomination[]>([]),[storyState,setStoryState]=useState('loading'),[voices,setVoices]=useState<Voice[]>([]),[voiceState,setVoiceState]=useState('loading'),[retry,setRetry]=useState(0),[activeSection,setActiveSection]=useState('');
+ const beauNear=useNearViewport<HTMLElement>('100px');
+ const [activeSection,setActiveSection]=useState('');
  useEffect(()=>{document.title='Institute of Beautiful Success · A different measure of success';},[]);
  const layoutSignature=homeSections.map(([,key])=>`${key}:${get(key).is_active}:${get(key).display_order}`).join('|');
  useEffect(()=>{const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting)setActiveSection(entry.target.id);});},{rootMargin:'-20% 0px -65% 0px'});document.querySelectorAll('.b1-section').forEach(el=>observer.observe(el));return()=>observer.disconnect();},[layoutSignature]);
- useEffect(()=>{if(!ackNear.isNear)return;let live=true;async function load(){setStoryState('loading');const all:AcknowledgementNomination[]=[];try{for(let offset=0;;){const {data,error}=await listAcknowledgements(offset,24);if(!live)return;if(error)throw error;const page=(data||[]) as AcknowledgementNomination[];const seen=new Set(all.map(s=>s.id));const fresh=page.filter(s=>!seen.has(s.id));all.push(...fresh);setStories([...all]);if(page.length<24||!fresh.length)break;offset+=page.length;}setStoryState('ready');}catch{if(live)setStoryState('error');}}void load();return()=>{live=false;};},[ackNear.isNear,retry,revision]);
- useEffect(()=>{if(!voiceNear.isNear)return;let live=true;setVoiceState('loading');void Promise.resolve(supabase.rpc('list_public_web_voices')).then(({data,error})=>{if(!live)return;setVoices(data||[]);setVoiceState(error?'error':'ready');}).catch(()=>{if(live)setVoiceState('error');});return()=>{live=false;};},[voiceNear.isNear,retry,revision]);
  useEffect(()=>{
   let target:string|null=null,until=0,frame=0;
   const align=()=>{if(!target||performance.now()>until)return;const element=document.getElementById(target);if(element)window.scrollTo({top:window.scrollY+element.getBoundingClientRect().top-78,behavior:'instant'});};
@@ -76,26 +64,16 @@ export default function ScrollPreviewPage(){
  const sections=[...homeSections].filter(([,key])=>get(key).is_active).sort((a,b)=>get(a[1]).display_order-get(b[1]).display_order);
  const institute=['introduction','approach','invitation'].filter(id=>get(`light_home_institute_${id}`).is_active);
  const homeRays=Array.from({length:7},(_,i)=>({row:get(`light_home_ray_${i+1}`),index:i})).filter(({row})=>row.is_active);
- const voiceCopy=get('light_home_voice_card');
  const renderSection=(id:string)=>{
   switch(id){
    case 'institute':return <Rail id="Institute" labels={institute.map(id=>get(`light_home_institute_${id}`).label||'')}>
     {institute.map((id,i)=>{const row=get(`light_home_institute_${id}`);return <article className="b1-reading" key={id} data-cms-key={row.content_key}><p className="b1-eyebrow">0{i+1} / {get('light_home_institute').label}</p><HomepageImage slot={`institute_${id}`}/><h3>{row.headline}</h3><p className="b1-panel-lead">{row.subheadline}</p><More><HomeMarkdown text={row.body}/></More><div className="b1-actions">{id==='invitation'?<><HomeAction id="institute_acknowledgements"/><HomeAction id="institute_nominate"/></>:<HomeAction id={id==='approach'?'institute_principles':'institute_practice'}/>}</div></article>;})}
    </Rail>;
-   case 'acknowledgements':return <>
-    {storyState==='loading'&&<p className="b1-status" role="status">Loading the collection…</p>}
-    {storyState==='error'&&<p className="b1-status" role="alert">The collection could not be fully loaded. <button onClick={()=>setRetry(v=>v+1)}>Try again</button> or <Link to="/acknowledgement">open acknowledgements</Link>.</p>}
-    {storyState==='ready'&&!stories.length&&<p className="b1-status">The first acknowledgements will appear here.</p>}
-    {stories.length>0&&<Rail id="Acknowledgements" labels={stories.map(s=>s.company_name)}>{stories.map(story=><AcknowledgementCard key={story.id} story={story}/>)}</Rail>}
-    <div className="b1-section-links"><HomeAction id="ack_collection"/><HomeAction id="ack_nominate"/></div>
-   </>;
+   case 'acknowledgements':
+   case 'chapters':
+   case 'voices':return null;
    case 'principles':return <><Rail id="Principles" labels={homepagePrinciples.map(p=>p.name)}>{homepagePrinciples.map((p,i)=>{const reading=get(`light_home_reading_${p.id}`);return <article className="b1-reading b1-principle" key={p.id} data-cms-key={`light_question_${p.id}`}><HomePrincipleSummary row={get(`light_question_${p.id}`)} index={i}/>{reading.is_active&&<More label={reading.headline||'Explore this principle'}><div data-cms-key={reading.content_key}><HomeMarkdown text={reading.body}/></div></More>}</article>;})}</Rail></>;
    case 'rays':return <><HomepageImage slot="rays"/><Rail id="Rays" labels={homeRays.map(({row})=>row.label||'')}>{homeRays.map(({row,index})=><article className="b1-ray" key={row.content_key} data-cms-key={row.content_key}><p className="b1-eyebrow">Ray 0{index+1} / 07</p><h3>{row.label}</h3><div className="b1-ray-line"><span style={{width:`${(index+1)/7*100}%`}}/></div><p className="b1-ray-statement">{row.headline}</p><More label="Explore this perspective"><p className="b1-ray-question">{row.subheadline}</p><div className="b1-ray-note"><HomeMarkdown text={row.body}/></div><HomeAction id="ray_principles"/></More></article>)}</Rail></>;
-   case 'chapters':return <><HomepageImage slot="chapters"/>{chapterLoading&&<p className="b1-status" role="status">Loading chapters…</p>}{chapterError&&<p className="b1-status" role="alert">Chapters could not be loaded. <Link to="/chapters">Open the chapter directory</Link>.</p>}{chapters.length>0&&<Rail id="Chapters" labels={chapters.map(c=>c.city)}>{chapters.map(c=><article className="b1-story" key={c.id}>{safeWebUrl(c.hero_image_url)&&<div className="b1-chapter-image"><ResponsivePublicImage src={c.hero_image_url} sizes="(max-width:760px) 85vw, 65vw" alt={c.city}/></div>}<div className="b1-story-copy"><p className="b1-eyebrow">{c.name}</p><h3>{c.city}</h3><p>{c.headline}</p><More label="About this chapter"><p>{c.description}</p></More><HomeAction id="chapter" destination={`${get('light_home_action_chapter').subheadline||'/chapters'}#chapter-${c.id}`}/></div></article>)}</Rail>}</>;
-   case 'voices':return <>
-    {voiceState==='loading'&&<p className="b1-status" role="status">Loading films…</p>}{voiceState==='error'&&<p className="b1-status" role="alert">Films could not be loaded. <button onClick={()=>setRetry(v=>v+1)}>Try again</button>.</p>}{voiceState==='ready'&&!voices.length&&<p className="b1-status">The first approved films will appear here.</p>}
-    {voices.length>0&&<Rail id="Voices" labels={voices.map(v=>v.speaker_name)}>{voices.map(v=><div className="b1-voice-panel" key={v.id}><Suspense fallback={<p role="status">Opening film…</p>}><FramedVoice voice={v}/></Suspense><div><p className="b1-eyebrow">{voiceCopy.label}</p><h3>{v.speaker_name}</h3><p>{voiceCopy.body}</p></div></div>)}</Rail>}<div className="b1-section-links"><HomeAction id="voices_all"/><HomeAction id="voices_record"/></div>
-   </>;
    case 'youros':return <><HomepageImage slot="youros"/><HomeAction id="youros" className="b1-big-link"/></>;
    case 'beau':return <><HomepageImage slot="beau"/>{beauNear.isNear&&<div className="b1-beau"><Suspense fallback={<p role="status">Opening BEAU…</p>}><QuietBeau homepage preview={!!previewKey}/></Suspense></div>}</>;
    case 'profile':return user?<HomeAction id="member_profile" className="b1-big-link"/>:<HomeAction id="login" className="b1-big-link"/>;
@@ -105,7 +83,7 @@ export default function ScrollPreviewPage(){
  return <div className="b1-site" data-cms-preview={previewKey?'true':undefined}><a className="b1-skip" href="#institute">Skip to the Institute</a>
   <header className="b1-header"><Link to="/" aria-label="IOBS · Back to the ocean"><InstituteLogo tone="positive"/></Link><span data-cms-key="light_home_header">{get('light_home_header').headline}</span><Link to={profileTo}>{user?name:get('light_home_action_login').headline}<ArrowUpRight size={13}/></Link></header>
   <nav className="b1-navigation" aria-label="Explore the Institute">{sections.map(([id])=><a key={id} href={`#${id}`} aria-current={activeSection===id?'location':undefined}>{id==='profile'&&user?name:get(`light_home_nav_${id}`).headline}</a>)}</nav>
-  <main><Ocean/>{sections.map(([id,slot],index)=><section key={id} id={id} ref={id==='acknowledgements'?ackNear.ref:id==='chapters'?chapterNear.ref:id==='voices'?voiceNear.ref:id==='beau'?beauNear.ref:undefined} className={`b1-section b1-${id}-section`}>
+  <main><Ocean/>{sections.map(([id,slot],index)=><section key={id} id={id} ref={id==='beau'?beauNear.ref:undefined} className={`b1-section b1-${id}-section`}>
    {id==='profile'&&user?<div className="b1-section-heading"><p className="b1-eyebrow">{String(index+1).padStart(2,'0')} / {name}</p><div><h2><HomeTitle text={get('light_home_member_profile').headline?.split('{name}').join(name)||null}/></h2><p>{get('light_home_member_profile').body}</p></div></div>:<HomeHeading slot={slot} number={String(index+1).padStart(2,'0')}/>}{renderSection(id)}
   </section>)}</main>
   <footer id="footer" className="b1-footer"><InstituteLogo tone="positive"/>{get('light_footer').is_active&&<p data-cms-key="light_footer" className="b1-multiline">{get('light_footer').headline}</p>}<div>{['onepage','partners','contact','legal','top'].map(id=><HomeAction key={id} id={id}/>)}</div><small>© {new Date().getFullYear()} {get('light_footer').label}</small></footer>

@@ -22,7 +22,7 @@ try{for(const admin of [false,true]){
   return route.fulfill({status:200,json:data});
  });
  const page=await context.newPage();page.on('pageerror',error=>errors.push(error.message));page.on('request',request=>{evidence+=' '+request.url();});
- await page.goto(base);await page.getByText('CMSPROBE_light_hero_headline',{exact:true}).waitFor();await page.getByText(`CMSPROBE_light_home_beau_${admin?'pending':'signedout'}_body`,{exact:true}).waitFor();await page.getByText('CMSPROBE_light_home_voice_card_body',{exact:true}).waitFor();
+ await page.goto(base);await page.getByText('CMSPROBE_light_hero_headline',{exact:true}).waitFor();await page.getByText(`CMSPROBE_light_home_beau_${admin?'pending':'signedout'}_body`,{exact:true}).waitFor();
  evidence+=' '+await page.locator('body').textContent();evidence+=' '+await page.locator('[href],[src],[alt],[poster]').evaluateAll(elements=>elements.flatMap(el=>['href','src','alt','poster'].map(attr=>el.getAttribute(attr)||'')).join(' '));await context.close();
  }
  const missing=probes.filter(probe=>!evidence.includes(probe.marker));assert.deepEqual(missing,[],'An exposed CMS field has no rendered consumer');assert.deepEqual(errors,[]);

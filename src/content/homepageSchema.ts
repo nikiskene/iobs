@@ -56,8 +56,10 @@ add('light_home_member_profile','Your place here','Signed-in welcome','profile',
 add('light_home_beau_signedout','BEAU','BEAU · signed out','beau','copy',{headline:'Sign in to BEAU',subheadline:'/login?returnTo=%2F%23beau',body:'Think through a question with BEAU, your Beautiful Success companion. Your conversation will appear right here.\n\nSign in with an account approved for BEAU to begin. Your conversations remain private.'},{headline:'Sign-in link',subheadline:'Sign-in destination',body:'Full introduction'});
 add('light_home_beau_pending','BEAU','BEAU · awaiting access','beau','copy',{headline:'Ask about BEAU access',subheadline:'/contact',body:'BEAU access needs to be approved by an administrator. Once your account has access, your conversations will open here.'},{headline:'Contact link',subheadline:'Contact destination',body:'Full introduction'});
 add('light_home_action_member_profile','Links & buttons','Open your profile','profile','action',{headline:'Open your profile',subheadline:'/dashboard/profile'},{headline:'Link text',subheadline:'Destination'});
-export const homepageEntries=entries;
-export const homepageEntryMap=new Map(entries.map(entry=>[entry.key,entry]));
+export const retiredHomepageKeys=new Set(['light_home_ack_card','light_home_voice_card','light_home_action_ack_collection','light_home_action_ack_nominate','light_home_action_chapter','light_home_action_voices_all','light_home_action_voices_record','light_home_image_chapters']);
+export const homepagePreservedEntryMap=new Map(entries.map(entry=>[entry.key,entry]));
+export const homepageEntries=entries.filter(entry=>!retiredHomepageKeys.has(entry.key));
+export const homepageEntryMap=new Map(homepageEntries.map(entry=>[entry.key,entry]));
 export function homepageDefaults(locale:Locale):AwardSiteContent[]{return entries.map(entry=>({...entry.row,locale}));}
 export function isHomepageKey(key:string){return homepageEntryMap.has(key);}
-export function isPreviousHomepageKey(key:string){return cmsSourceAudit.archivedPageTextKeys.includes(key)||/^hero_/.test(key)||/^v3_/.test(key)||['site_claim','principle','judging_intro','voices_intro','founding_edition','light_principle','light_invitation','light_scene_navigation','light_beyond_label','light_hero_claim'].includes(key);}
+export function isPreviousHomepageKey(key:string){return retiredHomepageKeys.has(key)||cmsSourceAudit.archivedPageTextKeys.includes(key)||/^hero_/.test(key)||/^v3_/.test(key)||['site_claim','principle','judging_intro','voices_intro','founding_edition','light_principle','light_invitation','light_scene_navigation','light_beyond_label','light_hero_claim'].includes(key);}

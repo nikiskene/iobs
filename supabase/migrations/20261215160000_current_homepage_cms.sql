@@ -420,32 +420,6 @@ from jsonb_to_recordset($iobs_home$[
     "is_active": true
   },
   {
-    "content_key": "light_home_ack_card",
-    "locale": "en",
-    "section": "homepage_current",
-    "label": "A community acknowledgement",
-    "headline": "Read the story",
-    "subheadline": "Open nomination & vote",
-    "body": null,
-    "media_url": null,
-    "media_path": null,
-    "display_order": 4032,
-    "is_active": true
-  },
-  {
-    "content_key": "light_home_voice_card",
-    "locale": "en",
-    "section": "homepage_current",
-    "label": "A world of perspectives",
-    "headline": null,
-    "subheadline": null,
-    "body": "One voice. A different way of seeing success.",
-    "media_url": null,
-    "media_path": null,
-    "display_order": 4033,
-    "is_active": true
-  },
-  {
     "content_key": "light_home_nav_institute",
     "locale": "en",
     "section": "homepage_current",
@@ -667,32 +641,6 @@ from jsonb_to_recordset($iobs_home$[
     "is_active": true
   },
   {
-    "content_key": "light_home_action_ack_collection",
-    "locale": "en",
-    "section": "homepage_current",
-    "label": null,
-    "headline": "The full collection",
-    "subheadline": "/acknowledgement",
-    "body": null,
-    "media_url": null,
-    "media_path": null,
-    "display_order": 4051,
-    "is_active": true
-  },
-  {
-    "content_key": "light_home_action_ack_nominate",
-    "locale": "en",
-    "section": "homepage_current",
-    "label": null,
-    "headline": "Who would you acknowledge?",
-    "subheadline": "/acknowledgement/nominate",
-    "body": null,
-    "media_url": null,
-    "media_path": null,
-    "display_order": 4052,
-    "is_active": true
-  },
-  {
     "content_key": "light_home_action_ray_principles",
     "locale": "en",
     "section": "homepage_current",
@@ -703,45 +651,6 @@ from jsonb_to_recordset($iobs_home$[
     "media_url": null,
     "media_path": null,
     "display_order": 4053,
-    "is_active": true
-  },
-  {
-    "content_key": "light_home_action_chapter",
-    "locale": "en",
-    "section": "homepage_current",
-    "label": null,
-    "headline": "Meet the chapter",
-    "subheadline": "/chapters",
-    "body": null,
-    "media_url": null,
-    "media_path": null,
-    "display_order": 4054,
-    "is_active": true
-  },
-  {
-    "content_key": "light_home_action_voices_all",
-    "locale": "en",
-    "section": "homepage_current",
-    "label": null,
-    "headline": "View all perspectives",
-    "subheadline": "/voices",
-    "body": null,
-    "media_url": null,
-    "media_path": null,
-    "display_order": 4055,
-    "is_active": true
-  },
-  {
-    "content_key": "light_home_action_voices_record",
-    "locale": "en",
-    "section": "homepage_current",
-    "label": null,
-    "headline": "Add your voice",
-    "subheadline": "/voices#record",
-    "body": null,
-    "media_url": null,
-    "media_path": null,
-    "display_order": 4056,
     "is_active": true
   },
   {
@@ -901,19 +810,6 @@ from jsonb_to_recordset($iobs_home$[
     "is_active": true
   },
   {
-    "content_key": "light_home_image_chapters",
-    "locale": "en",
-    "section": "homepage_images",
-    "label": "Chapters",
-    "headline": "Chapters",
-    "subheadline": null,
-    "body": null,
-    "media_url": null,
-    "media_path": null,
-    "display_order": 955,
-    "is_active": true
-  },
-  {
     "content_key": "light_home_image_youros",
     "locale": "en",
     "section": "homepage_images",
@@ -996,6 +892,6 @@ content_key text,locale text,section text,label text,headline text,subheadline t
 on conflict(content_key,locale) do nothing;
 commit;
 
--- Read-only verification: expect 76 current homepage entries.
-select count(*) as current_homepage_entries from public.award_site_content where locale='en' and content_key in ('light_hero','light_home_institute','light_stories','light_principles','light_scale','light_chapters','light_home_voices','light_home_youros','light_home_beau','light_home_profile','light_home_institute_introduction','light_home_institute_approach','light_home_institute_invitation','light_question_offer','light_home_reading_offer','light_question_create','light_home_reading_create','light_question_echo','light_home_reading_echo','light_question_momentum','light_home_reading_momentum','light_question_legacy','light_home_reading_legacy','light_home_ray_1','light_home_ray_2','light_home_ray_3','light_home_ray_4','light_home_ray_5','light_home_ray_6','light_home_ray_7','light_footer','light_home_header','light_home_ack_card','light_home_voice_card','light_home_nav_institute','light_home_nav_acknowledgements','light_home_nav_principles','light_home_nav_rays','light_home_nav_chapters','light_home_nav_voices','light_home_nav_youros','light_home_nav_beau','light_home_nav_profile','light_home_action_feature_voices','light_home_action_feature_chapters','light_home_action_feature_principles','light_home_action_feature_acknowledgements','light_home_action_institute_practice','light_home_action_institute_principles','light_home_action_institute_acknowledgements','light_home_action_institute_nominate','light_home_action_ack_collection','light_home_action_ack_nominate','light_home_action_ray_principles','light_home_action_chapter','light_home_action_voices_all','light_home_action_voices_record','light_home_action_youros','light_home_action_login','light_home_action_onepage','light_home_action_partners','light_home_action_contact','light_home_action_legal','light_home_action_top','light_home_image_institute_introduction','light_home_image_institute_approach','light_home_image_institute_invitation','light_home_image_principles','light_home_image_rays','light_home_image_chapters','light_home_image_youros','light_home_image_beau','light_home_member_profile','light_home_beau_signedout','light_home_beau_pending','light_home_action_member_profile');
+-- Read-only verification: expect 68 current homepage entries.
+select count(*) as current_homepage_entries from public.award_site_content where locale='en' and content_key in ('light_hero','light_home_institute','light_stories','light_principles','light_scale','light_chapters','light_home_voices','light_home_youros','light_home_beau','light_home_profile','light_home_institute_introduction','light_home_institute_approach','light_home_institute_invitation','light_question_offer','light_home_reading_offer','light_question_create','light_home_reading_create','light_question_echo','light_home_reading_echo','light_question_momentum','light_home_reading_momentum','light_question_legacy','light_home_reading_legacy','light_home_ray_1','light_home_ray_2','light_home_ray_3','light_home_ray_4','light_home_ray_5','light_home_ray_6','light_home_ray_7','light_footer','light_home_header','light_home_nav_institute','light_home_nav_acknowledgements','light_home_nav_principles','light_home_nav_rays','light_home_nav_chapters','light_home_nav_voices','light_home_nav_youros','light_home_nav_beau','light_home_nav_profile','light_home_action_feature_voices','light_home_action_feature_chapters','light_home_action_feature_principles','light_home_action_feature_acknowledgements','light_home_action_institute_practice','light_home_action_institute_principles','light_home_action_institute_acknowledgements','light_home_action_institute_nominate','light_home_action_ray_principles','light_home_action_youros','light_home_action_login','light_home_action_onepage','light_home_action_partners','light_home_action_contact','light_home_action_legal','light_home_action_top','light_home_image_institute_introduction','light_home_image_institute_approach','light_home_image_institute_invitation','light_home_image_principles','light_home_image_rays','light_home_image_youros','light_home_image_beau','light_home_member_profile','light_home_beau_signedout','light_home_beau_pending','light_home_action_member_profile');
 select content_key,length(coalesce(body,'')) as text_characters,is_active from public.award_site_content where locale='en' and content_key in ('light_home_institute_introduction','light_home_institute_approach','light_home_institute_invitation','light_home_reading_offer','light_home_reading_create','light_home_reading_echo','light_home_reading_momentum','light_home_reading_legacy') order by content_key;

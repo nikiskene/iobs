@@ -6,9 +6,9 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import {ArrowUpRight} from 'lucide-react';
 import {useAwardSiteContent,type AwardSiteContent} from '../../providers/AwardSiteContentProvider';
-import {homepageEntryMap,type HomeEntry} from '../../content/homepageSchema';
+import {homepageEntryMap,homepagePreservedEntryMap,type HomeEntry} from '../../content/homepageSchema';
 import {safeWebUrl} from '../../lib/acknowledgements';
-export function useHomepageContent(){const {rows}=useAwardSiteContent();return (key:string)=>rows.find(row=>row.content_key===key)||homepageEntryMap.get(key)!.row;}
+export function useHomepageContent(){const {rows}=useAwardSiteContent();return (key:string)=>rows.find(row=>row.content_key===key)||(homepageEntryMap.get(key)||homepagePreservedEntryMap.get(key))!.row;}
 export function HomeTitle({text}:{text:string|null}){const lines=(text||'').split('\n');return <>{lines.map((line,index)=><span key={index}>{index>0&&<br/>}{index===lines.length-1&&index>0?<em>{line}</em>:line}</span>)}</>;}
 export function HomeMarkdown({text}:{text:string|null}){return <div className="b1-cms-prose"><ReactMarkdown remarkPlugins={[remarkGfm]}>{text||''}</ReactMarkdown></div>;}
 export function HomeHeadingView({row,number}:{row:AwardSiteContent;number?:string}){return <div className={`b1-section-heading${featureSections[row.content_key]?' b1-heading-feature':''}`} data-cms-key={row.content_key}><p className="b1-eyebrow">{number&&`${number} / `}{row.label}</p><div><h2><HomeTitle text={row.headline}/></h2>{row.body&&<p>{row.body}</p>}</div>{featureSections[row.content_key]&&<HomepageFeature kind={featureSections[row.content_key]}/>}</div>;}
