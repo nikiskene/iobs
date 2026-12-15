@@ -37,7 +37,7 @@ export default function OnePage() {
 
     <section className="op-opening" aria-labelledby="op-title">
       <div className="op-opening-copy"><p className="op-label">A new territory for humanity</p><h1 id="op-title">Beautiful <em>Success.</em></h1><p className="op-definition">The more successful it becomes,<br className="op-desktop-break" /> the better it is for humans and non-humans.</p></div>
-      <div className="op-provocation"><div className="op-sun" aria-hidden="true">{Array.from({ length: 7 }, (_, i) => <i key={i} style={{ transform: `rotate(${i * 25.714}deg)` }} />)}</div><p>Every success produces someone<br />who did not succeed.</p><p>What if we could change that?</p></div>
+      <div className="op-provocation"><div className="op-sun" aria-hidden="true">{Array.from({ length: 7 }, (_, i) => <i key={i} style={{ transform: `rotate(${i * 25.714}deg)` }} />)}</div><p>Every success produces someone<br /> who did not succeed.</p><p>What if we could change that?</p></div>
     </section>
 
     <div className="op-body">
