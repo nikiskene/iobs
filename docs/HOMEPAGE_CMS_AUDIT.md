@@ -140,3 +140,7 @@ The feature-browser regression covers all three editors, selection replacement, 
 Voices, chapters and acknowledgements now render only their CMS introduction, featured image and collection link on the homepage. Their former rails, videos, company narratives, chapter details and secondary collection actions are removed from the homepage. The full public pages and their records remain intact. Featured image links stay available even when no image is selected.
 
 Eight unused homepage blocks (collection-card copy, old collection actions and the standalone Chapters image) are retained in the read-only archive rather than offered as disconnected homepage fields. The current editor exposes 68 blocks and 178 fields. Shared acknowledgement admin-card previews retain their existing copy. No database rows were deleted and no SQL was applied.
+
+## Principles introduction only
+
+The homepage Principles section now contains only its introduction, cube image and Learn more link. The five complete principles, long readings, research and CMS edits remain on /principles. Their editor entries are grouped as Principles page, and the actual-page draft iframe and View this area link now target /principles. The Principles page renders each reading heading and body, so these editable fields remain connected. No stored copy was removed.

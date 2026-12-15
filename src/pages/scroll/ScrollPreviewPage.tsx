@@ -5,12 +5,10 @@ import InstituteLogo from '../../components/InstituteLogo';
 import { useAuth } from '../../hooks/useAuth';
 import { useNearViewport } from '../../hooks/useNearViewport';
 import { safeWebUrl } from '../../lib/acknowledgements';
-import { principles } from '../../components/cinematic/content';
-import { homepagePrinciple } from '../../content/homepagePrinciples';
 import { homeSections } from '../../content/homepageSchema';
 import {useAwardSiteContent} from '../../providers/AwardSiteContentProvider';
 import {homepageEntryMap} from '../../content/homepageSchema';
-import { HomeAction, HomeHeading, HomeMarkdown, HomePrincipleSummary, HomeTitle, safeHomeDestination, useHomepageContent } from '../../components/homepage/HomepageBlocks';
+import { HomeAction, HomeHeading, HomeMarkdown, HomeTitle, safeHomeDestination, useHomepageContent } from '../../components/homepage/HomepageBlocks';
 import './scrollPreview.css';
 import HomepageImage from './HomepageImage';
 const QuietBeau=lazy(()=>import('../quiet/QuietBeau'));
@@ -42,7 +40,6 @@ export default function ScrollPreviewPage(){
    }));return()=>cancelAnimationFrame(frame);
  },[previewKey]);
  useEffect(()=>{if(!previewKey)return;const stop=(event:MouseEvent)=>{if((event.target as Element).closest?.('a')){event.preventDefault();event.stopPropagation();}};document.addEventListener('click',stop,true);const robots=document.createElement('meta');robots.name='robots';robots.content='noindex,nofollow';document.head.append(robots);return()=>{document.removeEventListener('click',stop,true);robots.remove();};},[previewKey]);
- const homepagePrinciples=principles.map(p=>homepagePrinciple(p,get(`light_question_${p.name.toLowerCase()}`))).filter(p=>p.active);
  const {user,profile}=useAuth();const name=profile?.full_name?.trim()||profile?.profile_name?.trim()||'Your profile';
  const beauNear=useNearViewport<HTMLElement>('100px');
  const [activeSection,setActiveSection]=useState('');
@@ -72,7 +69,7 @@ export default function ScrollPreviewPage(){
    case 'acknowledgements':
    case 'chapters':
    case 'voices':return null;
-   case 'principles':return <><Rail id="Principles" labels={homepagePrinciples.map(p=>p.name)}>{homepagePrinciples.map((p,i)=>{const reading=get(`light_home_reading_${p.id}`);return <article className="b1-reading b1-principle" key={p.id} data-cms-key={`light_question_${p.id}`}><HomePrincipleSummary row={get(`light_question_${p.id}`)} index={i}/>{reading.is_active&&<More label={reading.headline||'Explore this principle'}><div data-cms-key={reading.content_key}><HomeMarkdown text={reading.body}/></div></More>}</article>;})}</Rail></>;
+   case 'principles':return null;
    case 'rays':return <><HomepageImage slot="rays"/><Rail id="Rays" labels={homeRays.map(({row})=>row.label||'')}>{homeRays.map(({row,index})=><article className="b1-ray" key={row.content_key} data-cms-key={row.content_key}><p className="b1-eyebrow">Ray 0{index+1} / 07</p><h3>{row.label}</h3><div className="b1-ray-line"><span style={{width:`${(index+1)/7*100}%`}}/></div><p className="b1-ray-statement">{row.headline}</p><More label="Explore this perspective"><p className="b1-ray-question">{row.subheadline}</p><div className="b1-ray-note"><HomeMarkdown text={row.body}/></div><HomeAction id="ray_principles"/></More></article>)}</Rail></>;
    case 'youros':return <><HomepageImage slot="youros"/><HomeAction id="youros" className="b1-big-link"/></>;
    case 'beau':return <><HomepageImage slot="beau"/>{beauNear.isNear&&<div className="b1-beau"><Suspense fallback={<p role="status">Opening BEAU…</p>}><QuietBeau homepage preview={!!previewKey}/></Suspense></div>}</>;
