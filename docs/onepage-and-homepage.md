@@ -1,0 +1,19 @@
+# IOBS onepager and homepage photography
+
+`/` now uses the approved `/b1` design. `/b1` stays available as an alias. `/b` is retained as an older preview, with no further work. `/1p` is linked from the homepage footer and contains the Institute definition, five shifts, seven rays and four Chapter roles. Content density changes with both viewport width and height; accessibility zoom can scroll instead of clipping. Print / PDF opens the browser print dialog; Email opens the visitor's mail app with a link, not an attachment.
+
+## Manual database step
+
+Run `supabase/migrations/20261215120000_homepage_image_slots.sql` in the Supabase SQL Editor. It creates a public image bucket with admin-only uploads and eight empty English content slots. It does not overwrite existing images or copy. The final SELECTs verify the bucket and eight slots. No database changes were applied by the agent.
+
+## Uploading images
+
+Go to `/admin/content/site-copy?section=homepage_images` (Website Content → Homepage · Images). Slots are labelled Institute introduction, approach, invitation, Principles, Rays, Chapters, YourOS and BEAU. Open a slot, upload JPG/PNG/WebP/AVIF up to 12 MB, add an image description and optional caption/photo credit, then Save content. Blank or inactive slots stay hidden. Photography preserves the original composition rather than cropping people. Removing an image clears its page reference but retains its storage file. Existing acknowledgement, chapter and voice images keep their own editors.
+
+## Validation
+
+Typecheck and production build; targeted lint (one pre-existing dependency warning in the content editor). Chromium viewport checks: 1440×900, 1366×768, 1920×1080, 390×844, 375×667, 320×568, 768×1024, 1024×768, 540×720, 720×540 and 844×390. All retain five principles, seven rays and four Chapter links without vertical or horizontal overflow at default text size. PDF page count is checked separately. No physical iPad, Surface Duo or Safari verification.
+
+`node tests/homepage-images-security.mjs` verifies migration idempotence, eight slots, public read/admin insert, and write guards against broad legacy policies. Database checks are local PGlite; browser CMS checks use mocked responses and do not upload production files.
+
+The nominations CMS explicitly uses forest text on its light surface, overriding legacy pale award text for headings, summaries and controls. Filled actions use white on dark green.

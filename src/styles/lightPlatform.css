@@ -428,3 +428,9 @@ html[dir='rtl'] .is-enhanced .scroll-scene { padding-inline:180px 70px; }
  .is-static .scroll-hero-sentence { display:block; }
  .iobs-light .award-footer { border-top:0; }
 }
+/* Legacy award styles use pale gold. These controls sit on a light CMS surface. */
+.iobs-light .nominations-admin :is(h3,h4,summary,button){color:#213e35!important}
+.iobs-light .nominations-admin :is(button.bg-sky-500,button.bg-amber-600){background:#345c48!important;color:#fff!important}
+.iobs-light .nominations-admin button.bg-amber-300{background:#345c48!important;color:#fff!important}
+.iobs-light .nominations-admin button:not(:disabled):hover{box-shadow:inset 0 0 0 1px #345c48}
+.iobs-light .nominations-admin button:focus-visible{outline:2px solid #345c48;outline-offset:3px}

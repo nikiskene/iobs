@@ -46,7 +46,7 @@ export default function NominationsAdmin() {
     else { setRows(current => current.map(row => row.id === id ? data as Row : row)); setEditing(null); setNotice('Submission updated.'); }
     setBusy(false);
   }
-  return <div className="max-w-5xl space-y-8">
+  return <div className="nominations-admin max-w-5xl space-y-8">
     <div><h1 className="text-3xl font-semibold">Acknowledgements</h1><p className="mt-3 text-zinc-400">One company record serves the public acknowledgement gallery and the homepage acknowledgement rail. Award nominations remain separate.</p></div>
     <section className="rounded-2xl border border-white/10 p-6"><h2 className="text-lg font-medium">Active nomination path</h2><div className="mt-4 flex flex-wrap gap-3" role="group" aria-label="Award or acknowledgement">
       {(['award','acknowledgement'] as const).map(value => <button key={value} disabled={busy || !mode} aria-pressed={mode === value} onClick={() => void changeMode(value)} className={`rounded-full border px-5 py-3 ${mode === value ? 'border-sky-400 bg-sky-500 text-white' : 'border-white/20 text-zinc-300'} disabled:opacity-50`}>{value === 'award' ? 'Award' : 'Acknowledgement'}</button>)}
