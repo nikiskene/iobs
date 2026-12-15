@@ -57,7 +57,7 @@ export default function NominationsAdmin() {
         if(error)throw new Error(`Photo upload failed: ${error.message}`);
         imageUrl=supabase.storage.from('acknowledgement-images').getPublicUrl(path).data.publicUrl;
       }
-      const changes={company_name:editing.company_name.trim(),website:editing.website?.trim()||null,image_url:imageUrl,preview:editing.preview?.trim()||null,description:editing.description,ray:editing.ray,principles:editing.principles};
+      const changes={company_name:editing.company_name.trim(),website:editing.website?.trim()||null,image_url:imageUrl,preview:editing.preview?.trim()||'',description:editing.description,ray:editing.ray,principles:editing.principles};
       const {data,error}=await supabase.from('acknowledgement_nominations').update(changes).eq('id',editing.id).select('*').single();
       if(error||!data)throw new Error(error?.message||'The submission could not be updated.');
       setRows(current=>current.map(row=>row.id===editing.id?data as Row:row));setEditing(null);setPhoto(null);setNotice('Submission updated, including its photo.');
