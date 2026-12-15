@@ -434,3 +434,8 @@ html[dir='rtl'] .is-enhanced .scroll-scene { padding-inline:180px 70px; }
 .iobs-light .nominations-admin button.bg-amber-300{background:#345c48!important;color:#fff!important}
 .iobs-light .nominations-admin button:not(:disabled):hover{box-shadow:inset 0 0 0 1px #345c48}
 .iobs-light .nominations-admin button:focus-visible{outline:2px solid #345c48;outline-offset:3px}
+/* All administration lives on light surfaces: never inherit pale award gold. */
+.iobs-light .iobs-admin-shell :is(h1,h2,h3,h4,h5,h6,summary){color:#213e35!important}
+.iobs-light .iobs-admin-shell :is([class*='text-amber-'],[class*='text-yellow-']){color:#345c48!important}
+.iobs-light .iobs-admin-shell button{color:#213e35}
+.iobs-light .iobs-admin-shell :is([class~='bg-amber-600'],[class~='bg-amber-500'],[class~='bg-sky-600'],[class~='bg-sky-500']){background:#345c48!important;color:#fff!important}
