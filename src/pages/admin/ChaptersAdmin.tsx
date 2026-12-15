@@ -1,3 +1,4 @@
+import HomepageFeatureCheckbox from '../../components/homepage/HomepageFeatureCheckbox';
 import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "../../hooks/useAuth";
 import ChapterImageUpload from "../../components/chapters/ChapterImageUpload";
@@ -152,6 +153,7 @@ export default function ChaptersAdmin() {
       )}
       {editing ? (
         <div className="space-y-5 rounded-xl border border-white/15 p-4 sm:p-6">
+          {isAdmin&&editing.id&&<HomepageFeatureCheckbox kind="chapters" id={editing.id} eligible={chapters.some(c=>c.id===editing.id&&c.status==='active'&&!!c.hero_image_url)}/> }
           <fieldset disabled={!isAdmin} className="space-y-5">
             <label className="block">
               Chapter name

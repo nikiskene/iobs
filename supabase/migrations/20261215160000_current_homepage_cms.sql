@@ -563,6 +563,58 @@ from jsonb_to_recordset($iobs_home$[
     "is_active": true
   },
   {
+    "content_key": "light_home_action_feature_voices",
+    "locale": "en",
+    "section": "homepage_current",
+    "label": null,
+    "headline": "View more",
+    "subheadline": "/voices",
+    "body": null,
+    "media_url": null,
+    "media_path": null,
+    "display_order": 4043,
+    "is_active": true
+  },
+  {
+    "content_key": "light_home_action_feature_chapters",
+    "locale": "en",
+    "section": "homepage_current",
+    "label": null,
+    "headline": "Visit chapters",
+    "subheadline": "/chapters",
+    "body": null,
+    "media_url": null,
+    "media_path": null,
+    "display_order": 4044,
+    "is_active": true
+  },
+  {
+    "content_key": "light_home_action_feature_principles",
+    "locale": "en",
+    "section": "homepage_current",
+    "label": null,
+    "headline": "Learn more",
+    "subheadline": "/principles",
+    "body": null,
+    "media_url": null,
+    "media_path": null,
+    "display_order": 4045,
+    "is_active": true
+  },
+  {
+    "content_key": "light_home_action_feature_acknowledgements",
+    "locale": "en",
+    "section": "homepage_current",
+    "label": null,
+    "headline": "View acknowledgements",
+    "subheadline": "/acknowledgement",
+    "body": null,
+    "media_url": null,
+    "media_path": null,
+    "display_order": 4046,
+    "is_active": true
+  },
+  {
     "content_key": "light_home_action_institute_practice",
     "locale": "en",
     "section": "homepage_current",
@@ -572,7 +624,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": null,
     "media_url": null,
     "media_path": null,
-    "display_order": 4043,
+    "display_order": 4047,
     "is_active": true
   },
   {
@@ -585,7 +637,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": null,
     "media_url": null,
     "media_path": null,
-    "display_order": 4044,
+    "display_order": 4048,
     "is_active": true
   },
   {
@@ -598,7 +650,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": null,
     "media_url": null,
     "media_path": null,
-    "display_order": 4045,
+    "display_order": 4049,
     "is_active": true
   },
   {
@@ -611,7 +663,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": null,
     "media_url": null,
     "media_path": null,
-    "display_order": 4046,
+    "display_order": 4050,
     "is_active": true
   },
   {
@@ -624,7 +676,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": null,
     "media_url": null,
     "media_path": null,
-    "display_order": 4047,
+    "display_order": 4051,
     "is_active": true
   },
   {
@@ -637,7 +689,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": null,
     "media_url": null,
     "media_path": null,
-    "display_order": 4048,
+    "display_order": 4052,
     "is_active": true
   },
   {
@@ -650,7 +702,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": null,
     "media_url": null,
     "media_path": null,
-    "display_order": 4049,
+    "display_order": 4053,
     "is_active": true
   },
   {
@@ -663,7 +715,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": null,
     "media_url": null,
     "media_path": null,
-    "display_order": 4050,
+    "display_order": 4054,
     "is_active": true
   },
   {
@@ -676,7 +728,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": null,
     "media_url": null,
     "media_path": null,
-    "display_order": 4051,
+    "display_order": 4055,
     "is_active": true
   },
   {
@@ -689,7 +741,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": null,
     "media_url": null,
     "media_path": null,
-    "display_order": 4052,
+    "display_order": 4056,
     "is_active": true
   },
   {
@@ -702,7 +754,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": null,
     "media_url": null,
     "media_path": null,
-    "display_order": 4053,
+    "display_order": 4057,
     "is_active": true
   },
   {
@@ -715,7 +767,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": null,
     "media_url": null,
     "media_path": null,
-    "display_order": 4054,
+    "display_order": 4058,
     "is_active": true
   },
   {
@@ -728,7 +780,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": null,
     "media_url": null,
     "media_path": null,
-    "display_order": 4055,
+    "display_order": 4059,
     "is_active": true
   },
   {
@@ -741,7 +793,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": null,
     "media_url": null,
     "media_path": null,
-    "display_order": 4056,
+    "display_order": 4060,
     "is_active": true
   },
   {
@@ -754,7 +806,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": null,
     "media_url": null,
     "media_path": null,
-    "display_order": 4057,
+    "display_order": 4061,
     "is_active": true
   },
   {
@@ -767,7 +819,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": null,
     "media_url": null,
     "media_path": null,
-    "display_order": 4058,
+    "display_order": 4062,
     "is_active": true
   },
   {
@@ -780,7 +832,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": null,
     "media_url": null,
     "media_path": null,
-    "display_order": 4059,
+    "display_order": 4063,
     "is_active": true
   },
   {
@@ -830,7 +882,7 @@ from jsonb_to_recordset($iobs_home$[
     "headline": "Five principles",
     "subheadline": null,
     "body": null,
-    "media_url": null,
+    "media_url": "https://bunfdlazirfheomhvjdz.supabase.co/storage/v1/object/public/homepage-images/Principles%20Cube.png",
     "media_path": null,
     "display_order": 953,
     "is_active": true
@@ -897,7 +949,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": "Your profile, conversations and contributions.",
     "media_url": null,
     "media_path": null,
-    "display_order": 4068,
+    "display_order": 4072,
     "is_active": true
   },
   {
@@ -910,7 +962,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": "Think through a question with BEAU, your Beautiful Success companion. Your conversation will appear right here.\n\nSign in with an account approved for BEAU to begin. Your conversations remain private.",
     "media_url": null,
     "media_path": null,
-    "display_order": 4069,
+    "display_order": 4073,
     "is_active": true
   },
   {
@@ -923,7 +975,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": "BEAU access needs to be approved by an administrator. Once your account has access, your conversations will open here.",
     "media_url": null,
     "media_path": null,
-    "display_order": 4070,
+    "display_order": 4074,
     "is_active": true
   },
   {
@@ -936,7 +988,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": null,
     "media_url": null,
     "media_path": null,
-    "display_order": 4071,
+    "display_order": 4075,
     "is_active": true
   }
 ]$iobs_home$::jsonb) as content(
@@ -944,6 +996,6 @@ content_key text,locale text,section text,label text,headline text,subheadline t
 on conflict(content_key,locale) do nothing;
 commit;
 
--- Read-only verification: expect 72 current homepage entries.
-select count(*) as current_homepage_entries from public.award_site_content where locale='en' and content_key in ('light_hero','light_home_institute','light_stories','light_principles','light_scale','light_chapters','light_home_voices','light_home_youros','light_home_beau','light_home_profile','light_home_institute_introduction','light_home_institute_approach','light_home_institute_invitation','light_question_offer','light_home_reading_offer','light_question_create','light_home_reading_create','light_question_echo','light_home_reading_echo','light_question_momentum','light_home_reading_momentum','light_question_legacy','light_home_reading_legacy','light_home_ray_1','light_home_ray_2','light_home_ray_3','light_home_ray_4','light_home_ray_5','light_home_ray_6','light_home_ray_7','light_footer','light_home_header','light_home_ack_card','light_home_voice_card','light_home_nav_institute','light_home_nav_acknowledgements','light_home_nav_principles','light_home_nav_rays','light_home_nav_chapters','light_home_nav_voices','light_home_nav_youros','light_home_nav_beau','light_home_nav_profile','light_home_action_institute_practice','light_home_action_institute_principles','light_home_action_institute_acknowledgements','light_home_action_institute_nominate','light_home_action_ack_collection','light_home_action_ack_nominate','light_home_action_ray_principles','light_home_action_chapter','light_home_action_voices_all','light_home_action_voices_record','light_home_action_youros','light_home_action_login','light_home_action_onepage','light_home_action_partners','light_home_action_contact','light_home_action_legal','light_home_action_top','light_home_image_institute_introduction','light_home_image_institute_approach','light_home_image_institute_invitation','light_home_image_principles','light_home_image_rays','light_home_image_chapters','light_home_image_youros','light_home_image_beau','light_home_member_profile','light_home_beau_signedout','light_home_beau_pending','light_home_action_member_profile');
+-- Read-only verification: expect 76 current homepage entries.
+select count(*) as current_homepage_entries from public.award_site_content where locale='en' and content_key in ('light_hero','light_home_institute','light_stories','light_principles','light_scale','light_chapters','light_home_voices','light_home_youros','light_home_beau','light_home_profile','light_home_institute_introduction','light_home_institute_approach','light_home_institute_invitation','light_question_offer','light_home_reading_offer','light_question_create','light_home_reading_create','light_question_echo','light_home_reading_echo','light_question_momentum','light_home_reading_momentum','light_question_legacy','light_home_reading_legacy','light_home_ray_1','light_home_ray_2','light_home_ray_3','light_home_ray_4','light_home_ray_5','light_home_ray_6','light_home_ray_7','light_footer','light_home_header','light_home_ack_card','light_home_voice_card','light_home_nav_institute','light_home_nav_acknowledgements','light_home_nav_principles','light_home_nav_rays','light_home_nav_chapters','light_home_nav_voices','light_home_nav_youros','light_home_nav_beau','light_home_nav_profile','light_home_action_feature_voices','light_home_action_feature_chapters','light_home_action_feature_principles','light_home_action_feature_acknowledgements','light_home_action_institute_practice','light_home_action_institute_principles','light_home_action_institute_acknowledgements','light_home_action_institute_nominate','light_home_action_ack_collection','light_home_action_ack_nominate','light_home_action_ray_principles','light_home_action_chapter','light_home_action_voices_all','light_home_action_voices_record','light_home_action_youros','light_home_action_login','light_home_action_onepage','light_home_action_partners','light_home_action_contact','light_home_action_legal','light_home_action_top','light_home_image_institute_introduction','light_home_image_institute_approach','light_home_image_institute_invitation','light_home_image_principles','light_home_image_rays','light_home_image_chapters','light_home_image_youros','light_home_image_beau','light_home_member_profile','light_home_beau_signedout','light_home_beau_pending','light_home_action_member_profile');
 select content_key,length(coalesce(body,'')) as text_characters,is_active from public.award_site_content where locale='en' and content_key in ('light_home_institute_introduction','light_home_institute_approach','light_home_institute_invitation','light_home_reading_offer','light_home_reading_create','light_home_reading_echo','light_home_reading_momentum','light_home_reading_legacy') order by content_key;

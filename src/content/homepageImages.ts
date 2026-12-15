@@ -8,6 +8,6 @@ export const homepageImageSlots = [
 ] as const;
 export const homepageImageDefaults: AwardSiteContent[] = homepageImageSlots.map(([id, label], index) => ({
  content_key: `light_home_image_${id}`, locale:'en', section:'homepage_images', label,
- headline:label, subheadline:null, body:null, media_url:null, media_path:null,
+ headline:label, subheadline:null, body:null, media_url:id==='principles'?'https://bunfdlazirfheomhvjdz.supabase.co/storage/v1/object/public/homepage-images/Principles%20Cube.png':null, media_path:null,
  display_order:950+index, is_active:true,
 }));
