@@ -1,5 +1,5 @@
 // src/hooks/useAuth.tsx
-import { createContext, useContext, useEffect, useState, useCallback, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useState, useCallback, useRef, type ReactNode } from 'react';
 import type { User, Session } from '@supabase/supabase-js';
 import { supabase } from '../lib/supabase';
 import type { Profile } from '../lib/types';
@@ -29,6 +29,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [loading, setLoading] = useState(true);
+  const activeUserId=useRef<string|null>(null);
 
   const fetchProfile = useCallback(async (userId: string) => {
     const { data } = await supabase
@@ -51,6 +52,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     async function restoreSession() {
       const { data: { session: restored } } = await supabase.auth.getSession();
       if (!active) return;
+      activeUserId.current=restored?.user.id??null;
       setSession(restored);
       setUser(restored?.user ?? null);
       if (restored?.user) await fetchProfile(restored.user.id);
@@ -61,9 +63,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, s) => {
       if (!active) return;
+      const nextId=s?.user.id??null;
+      const sameUser=nextId===activeUserId.current;
+      activeUserId.current=nextId;
       setSession(s);
       setUser(s?.user ?? null);
-      setLoading(true);
+      // A token refresh must not unmount an editor and discard its unsaved file.
+      if(!sameUser)setLoading(true);
       if (s?.user) {
         void fetchProfile(s.user.id).finally(() => {
           if (active) setLoading(false);

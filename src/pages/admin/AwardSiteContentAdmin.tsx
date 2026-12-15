@@ -1,7 +1,10 @@
+import {useUnsavedCmsChanges} from '../../hooks/useUnsavedCmsChanges';
+import './homepageAdmin.css';
+import {isHomepageKey,isPreviousHomepageKey,homepageEntryMap} from '../../content/homepageSchema';
 // src/pages/admin/AwardSiteContentAdmin.tsx
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { useSearchParams, Link } from 'react-router-dom';
-import { homepageImageDefaults } from '../../content/homepageImages';
+import { cloneElement, isValidElement, useId, useCallback, useEffect, useMemo, useState, type ReactElement, type ReactNode } from 'react';
+import { useSearchParams, Link, Navigate } from 'react-router-dom';
+import {notifyCmsUpdate} from '../../lib/cmsUpdates';
 import pageCopyCatalog from '../../content/pageCopyCatalog.json';
 import { Pencil, Save, X } from 'lucide-react';
 import { publicationMarker } from '../../lib/cmsPublication';
@@ -12,21 +15,23 @@ import { arabicCmsCatalog, translateArabicCms } from '../../content/localizedCms
 import { localizedContentKey, type AwardSiteContent } from '../../providers/AwardSiteContentProvider';
 
 const inputClass = 'w-full rounded-md border border-white/10 bg-white/5 px-4 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-amber-500';
-const sectionLabels: Record<string,string> = { homepage_images:'Homepage · Images', light_home:'New Homepage', light_principles:'Homepage question designs', light_global:'New Footer', light_navigation:'New Navigation', page_text:'Page text', global:'Global', hero:'Homepage Hero', homepage:'Homepage Sections', homepage_v3:'Homepage V3', partners:'Partners', general:'General', translations:'CMS translations' };
+const sectionLabels: Record<string,string> = { homepage_images:'Homepage · Images', light_home:'Previous homepage', light_principles:'Homepage · Five principles', light_global:'Shared design', light_navigation:'Shared inner-page navigation', page_text:'Page text', global:'Global', hero:'Previous homepage hero', homepage:'Award & shared page copy', homepage_v3:'Previous homepage V3', partners:'Partners', general:'General', translations:'CMS translations' };
 
 export default function AwardSiteContentAdmin() {
   const [params] = useSearchParams();
+  const archive=params.get('view')==='archive';
   const [search, setSearch] = useState(params.get('search') || '');
   const [sectionFilter, setSectionFilter] = useState(params.get('section') || '');
+  useEffect(()=>{setSearch(params.get('search')||'');setSectionFilter(params.get('section')||'');},[params]);
   const [locale, setLocale] = useState<Locale>('en');
   const [rows, setRows] = useState<AwardSiteContent[]>([]);
   const [editing, setEditing] = useState<AwardSiteContent | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  const load = async (signal?: AbortSignal) => {
+  const load = useCallback(async (signal?: AbortSignal) => {
     setLoading(true); setError('');
-    const defaults: AwardSiteContent[] = [...awardSiteDefaults(locale), ...homepageImageDefaults.map(row=>({...row,locale})), ...pageCopyCatalog.map((entry,index) => ({ content_key:entry.key,locale,section:'page_text',label:entry.source,headline:entry.context,subheadline:null,body:locale === 'ar' ? translateArabicCms(entry.source) : entry.source,media_url:null,media_path:null,display_order:2000+index,is_active:true })), ...(locale === 'ar' ? arabicCmsCatalog.map((row,index) => ({ content_key:row.key,locale,section:'translations',label:row.source,headline:row.context,subheadline:null,body:row.translation,media_url:null,media_path:null,display_order:1000+index,is_active:true })) : [])];
+    const defaults: AwardSiteContent[] = [...awardSiteDefaults(locale),  ...pageCopyCatalog.map((entry,index) => ({ content_key:entry.key,locale,section:'page_text',label:entry.source,headline:entry.context,subheadline:null,body:locale === 'ar' ? translateArabicCms(entry.source) : entry.source,media_url:null,media_path:null,display_order:2000+index,is_active:true })), ...(locale === 'ar' ? arabicCmsCatalog.map((row,index) => ({ content_key:row.key,locale,section:'translations',label:row.source,headline:row.context,subheadline:null,body:row.translation,media_url:null,media_path:null,display_order:1000+index,is_active:true })) : [])];
     const query = supabase.from('award_site_content').select('*').order('display_order');
     const { data, error: loadError } = await (signal ? query.abortSignal(signal) : query);
     if (signal?.aborted) return;
@@ -40,15 +45,18 @@ export default function AwardSiteContentAdmin() {
       return match ? { ...match, content_key:fallback.content_key, locale } : fallback;
     }), ...additional]);
     setLoading(false);
-  };
+  },[locale]);
 
-  useEffect(() => { const controller = new AbortController(); void load(controller.signal); return () => controller.abort(); }, [locale]);
-  const groups = useMemo(() => rows.filter(row => (!sectionFilter || row.section === sectionFilter)).filter(row => !search || [row.label,row.headline,row.body,row.content_key].some(value => value?.toLowerCase().includes(search.toLowerCase()))).reduce<Record<string,AwardSiteContent[]>>((acc,row) => { (acc[row.section] ||= []).push(row); return acc; }, {}), [rows,search,sectionFilter]);
+  useEffect(() => { const controller = new AbortController(); void load(controller.signal); return () => controller.abort(); }, [load]);
+  const groups = useMemo(() => rows.filter(row=>!isHomepageKey(row.content_key)&&isPreviousHomepageKey(row.content_key)===archive).filter(row => (!sectionFilter || row.section === sectionFilter)).filter(row => !search || [row.label,row.headline,row.body,row.content_key].some(value => value?.toLowerCase().includes(search.toLowerCase()))).reduce<Record<string,AwardSiteContent[]>>((acc,row) => { (acc[row.section] ||= []).push(row); return acc; }, {}), [rows,search,sectionFilter,archive]);
+  const oldSection=params.get('section');
+  if(['light_home','light_principles','homepage_images','homepage_current'].includes(oldSection||''))return <Navigate to={`/admin/content/homepage${oldSection==='light_principles'?'?entry=light_question_offer':oldSection==='homepage_images'?'?entry=light_home_image_institute_introduction':''}`} replace/>;
+  if(homepageEntryMap.has(params.get('search')||''))return <Navigate to={`/admin/content/homepage?entry=${params.get('search')}`} replace/>;
   if (editing) return <ContentEditor row={editing} locale={locale} onClose={() => { setEditing(null); load(); }} />;
 
-  return <div>
+  return <div><div className="mb-6 flex flex-wrap gap-5 text-sm"><Link to="/admin/content/homepage" className="underline">Current homepage · live preview</Link><Link to="/admin/content/site-copy" className="underline">Other pages</Link><Link to="/admin/content/site-copy?view=archive" className="underline">Previous versions archive</Link></div>{archive&&<p className="mb-6 rounded border border-white/10 p-4 text-sm">Read-only reference content from retired designs. It is preserved here and does not control the current homepage.</p>}
     <div className="flex flex-wrap items-end justify-between gap-4">
-      <div><h1 className="text-2xl font-bold">Website content</h1><p className="mt-1 max-w-2xl text-sm leading-6 text-zinc-400">Manage homepage sections, navigation, footer, page text and Arabic translations. Dedicated editors manage chapters, people, acknowledgements and experiences.</p></div>
+      <div><h1 className="text-2xl font-bold">{archive?'Previous versions archive':'Other website content'}</h1><p className="mt-1 max-w-2xl text-sm leading-6 text-zinc-400">The current homepage has its own live editor. This area manages other pages, shared copy and translations.</p></div>
       <label className="text-sm text-zinc-300"><span className="mb-1.5 block text-xs uppercase tracking-[0.18em] text-zinc-500">Language</span><select aria-label="Content language" className={inputClass} value={locale} onChange={(e) => setLocale(e.target.value as Locale)}>{LANGUAGE_OPTIONS.map((option) => <option key={option.code} value={option.code} className="bg-zinc-900">{option.label}</option>)}</select></label>
     </div>
     <div className="mt-6 flex flex-wrap gap-3"><select aria-label="Content section" className={inputClass + " max-w-xs"} value={sectionFilter} onChange={event => setSectionFilter(event.target.value)}><option value="">All sections</option>{[...new Set(rows.map(row => row.section))].map(section => <option value={section} key={section}>{sectionLabels[section] || section}</option>)}</select><Link to="/admin/content/pages" className="px-4 py-2">Page directory</Link></div>
@@ -59,42 +67,28 @@ export default function AwardSiteContentAdmin() {
   </div>;
 }
 
-function ContentEditor({ row, locale, onClose }: { row:AwardSiteContent; locale:Locale; onClose:()=>void }) {
-  const [draft,setDraft] = useState(row); const [uploading,setUploading] = useState(false);
-  const imageSlot = row.section === 'homepage_images';
-  async function upload(file?:File) {
-    if (!file) return;
-    if (!['image/jpeg','image/png','image/webp','image/avif'].includes(file.type) || file.size > 12*1024*1024) { setError('Choose a JPG, PNG, WebP or AVIF image up to 12 MB.'); return; }
-    setUploading(true); setError('');
-    try {
-      const extension = {'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/avif':'avif'}[file.type];
-      const path = `${row.content_key}/${crypto.randomUUID()}.${extension}`;
-      const {error} = await supabase.storage.from('homepage-images').upload(path,file,{contentType:file.type,cacheControl:'31536000'});
-      if(error) throw error;
-      const {data} = supabase.storage.from('homepage-images').getPublicUrl(path);
-      setDraft(current=>({...current,media_url:data.publicUrl,media_path:path}));
-    } catch (error) { setError(error instanceof Error ? error.message : 'Upload failed. Run the homepage images SQL first, then try again.'); }
-    finally { setUploading(false); }
-  }; const [saving,setSaving] = useState(false); const [error,setError] = useState('');
-  const set = (key:keyof AwardSiteContent,value:string|boolean|number|null) => setDraft((current) => ({...current,[key]:value}));
-  const save = async () => {
-    setSaving(true); setError('');
-    if (draft.media_url && !/^https:\/\//i.test(draft.media_url)) { setError('Use an HTTPS media URL.'); setSaving(false); return; }
-    const payload = { locale, content_key:localizedContentKey(row.content_key,locale), section:draft.section, label:draft.label || null, headline:draft.headline || null, subheadline:draft.subheadline || null, body:draft.body || null, media_url:draft.media_url || null, media_path:draft.media_path || null, display_order:draft.display_order, is_active:draft.is_active, updated_at:new Date().toISOString() };
-    const { error:updateError } = await supabase.from('award_site_content').upsert([payload, publicationMarker(draft,locale)],{ onConflict:'content_key,locale' });
-    if (updateError) { setError(updateError.message); setSaving(false); return; } window.dispatchEvent(new Event('iobs:content-updated')); onClose();
-  };
-  return <div><button onClick={onClose} className="mb-6 inline-flex items-center gap-2 text-sm text-zinc-400 hover:text-white"><X className="h-4 w-4" /> Back</button><p className="font-mono text-xs text-zinc-500">{row.content_key} · {locale.toUpperCase()}</p><h1 className="mt-2 text-2xl font-bold">{imageSlot ? 'Edit Homepage Image' : 'Edit Site Copy'}</h1><div className="mt-6 max-w-3xl space-y-5">
-    {['translations','page_text'].includes(row.section) ? <Field label="English source (read only)"><textarea readOnly dir="ltr" rows={5} className={inputClass} value={draft.label || ''} /></Field> : <Field label="Label / eyebrow"><input dir={locale === 'ar' ? 'rtl' : 'ltr'} className={inputClass} value={draft.label || ''} onChange={(e) => set('label',e.target.value)} /></Field>}
-    <Field label={['translations','page_text'].includes(row.section) ? 'Source location' : 'Headline'}><textarea readOnly={['translations','page_text'].includes(row.section)} dir={['translations','page_text'].includes(row.section) ? 'ltr' : locale === 'ar' ? 'rtl' : 'ltr'} rows={3} className={`${inputClass} resize-none`} value={draft.headline || ''} onChange={(e) => set('headline',e.target.value)} /></Field>
-    <Field label={imageSlot ? "Image description (alt text)" : "Subheadline"}><textarea dir={locale === 'ar' ? 'rtl' : 'ltr'} rows={2} className={`${inputClass} resize-none`} value={draft.subheadline || ''} onChange={(e) => set('subheadline',e.target.value)} /></Field>
-    <Field label={['translations','page_text'].includes(row.section) ? (row.section === 'page_text' ? 'Published text' : 'Arabic translation') : imageSlot ? 'Caption / photo credit' : 'Body'}><textarea aria-label={['translations','page_text'].includes(row.section) ? (row.section === 'page_text' ? 'Published text' : 'Arabic translation') : 'Body'} dir={locale === 'ar' ? 'rtl' : 'ltr'} rows={['translations','page_text'].includes(row.section) ? 12 : 5} className={`${inputClass} resize-none`} value={draft.body || ''} onChange={(e) => set('body',e.target.value)} /></Field>
-    {imageSlot && <div className="space-y-3"><Field label="Upload image"><input type="file" accept="image/jpeg,image/png,image/webp,image/avif" disabled={uploading || saving} onChange={event=>void upload(event.target.files?.[0])}/></Field><p className="text-sm text-zinc-400">{uploading ? 'Uploading…' : 'Add alt text and an optional caption, then Save content to publish. Empty slots stay hidden.'}</p>{draft.media_url && <><img src={draft.media_url} alt={draft.subheadline || 'Homepage image preview'} className="max-h-72 w-full object-contain"/><button type="button" onClick={()=>setDraft(current=>({...current,media_url:null,media_path:null}))} className="underline">Remove image from this slot</button></>}</div>}
-    {!imageSlot && !['translations','page_text'].includes(row.section) && <><Field label="Media URL (HTTPS video or image)"><input type="url" className={inputClass} value={draft.media_url || ''} onChange={event => set('media_url',event.target.value)} /></Field><Field label="Poster image URL (homepage film)"><input className={inputClass} value={draft.media_path || ''} onChange={event => set('media_path',event.target.value)} /></Field><p className="text-sm text-zinc-400">For the homepage hero, use Media URL for a video and Poster image URL for its still image. Leave blank to use the included ocean film.</p></>}
-    <div className="grid gap-4 sm:grid-cols-2"><Field label="Section"><input readOnly={['translations','page_text'].includes(row.section)} className={inputClass} value={draft.section} onChange={(e) => set('section',e.target.value)} /></Field><Field label="Display order"><input type="number" className={inputClass} value={draft.display_order} onChange={(e) => set('display_order',Number(e.target.value))} /></Field></div>
-    <label className="flex items-center gap-3 text-sm text-zinc-300"><input type="checkbox" checked={draft.is_active} onChange={(e) => set('is_active',e.target.checked)} /> Active</label>
-    {error && <p className="rounded-md border border-red-400/20 bg-red-400/10 px-4 py-2 text-sm text-red-400">{error}</p>}
-    <button onClick={save} disabled={saving || uploading} className="inline-flex items-center gap-2 rounded-md bg-amber-600 px-5 py-2.5 font-medium text-white hover:bg-amber-500 disabled:opacity-50"><Save className="h-4 w-4" /> {saving ? 'Saving...' : 'Save content'}</button>
-  </div></div>;
+function ContentEditor({row,locale,onClose}:{row:AwardSiteContent;locale:Locale;onClose:()=>void}){
+ const [draft,setDraft]=useState(row),[saving,setSaving]=useState(false),[error,setError]=useState('');
+ const archive=isPreviousHomepageKey(row.content_key),textEntry=['translations','page_text'].includes(row.section);
+ const dirty=JSON.stringify(draft)!==JSON.stringify(row);useUnsavedCmsChanges(dirty);
+ if(row.content_key==='light_design')return <Navigate to="/admin/settings/design" replace/>;
+ const sourceName=row.headline?.split('/').pop()?.replace(/\.tsx?$/,'');
+ const fields:('label'|'headline'|'subheadline'|'body')[]=textEntry?['body']:row.content_key==='recognition_intro'||row.content_key==='light_navigation_more'?['label']:row.content_key==='partners_intro'||/^your_os_question_/.test(row.content_key)?['headline']:row.content_key==='your_os_intro'?['label','headline','body']:/^your_os_(identity|choices|speed)$/.test(row.content_key)?['headline','body']:['label','headline','subheadline','body'];
+ const set=(field:keyof AwardSiteContent,value:string|boolean)=>setDraft(current=>({...current,[field]:value}));
+ const back=()=>{if(!dirty||window.confirm('Discard these unsaved changes?'))onClose();};
+ async function save(){setSaving(true);setError('');try{
+  const payload={locale,content_key:localizedContentKey(row.content_key,locale),section:row.section,label:draft.label||null,headline:draft.headline||null,subheadline:draft.subheadline||null,body:draft.body||null,media_url:row.media_url,media_path:row.media_path,display_order:row.display_order,is_active:draft.is_active,updated_at:new Date().toISOString()};
+  const {error}=await supabase.from('award_site_content').upsert([payload,publicationMarker(draft,locale)],{onConflict:'content_key,locale'});if(error)throw new Error(error.message);notifyCmsUpdate();onClose();
+ }catch(error){setError(error instanceof Error?error.message:'Save failed.');}finally{setSaving(false);}}
+ const labels={label:'Label / eyebrow',headline:'Headline',subheadline:'Subheadline',body:textEntry?(row.section==='translations'?'Arabic translation':'Published text'):'Body'};
+ const preview=textEntry?{label:null,headline:null,subheadline:null,body:draft.is_active&&draft.body?draft.body:locale==='ar'?translateArabicCms(row.label||''):row.label}:Object.fromEntries(fields.map(field=>[field,draft[field]]));
+ return <div><button onClick={back} className="mb-6 inline-flex min-h-11 items-center gap-2 text-sm text-zinc-400"><X size={15}/>Back</button><p className="text-xs text-zinc-500">{archive?'Previous version · read only':textEntry?`Source: ${sourceName}`:row.section} · {locale.toUpperCase()}</p><h1 className="mt-2 text-2xl font-bold">{archive?'Archived copy':'Edit page copy'}</h1>
+ <div className="mt-6 max-w-3xl space-y-5">{archive?<><p className="rounded border border-white/10 p-4 text-sm">This record belongs to an earlier design. Use the current homepage editor to change the live page.</p>{(['label','headline','subheadline','body','media_url','media_path'] as const).filter(field=>row[field]).map(field=><Field key={field} label={field}><textarea readOnly rows={field==='body'?10:2} className={inputClass} value={row[field]||''}/></Field>)}</>:<>
+ {textEntry&&<><Field label="Original source (read only)"><textarea readOnly rows={4} className={inputClass} value={row.label||''}/></Field><p className="text-xs text-zinc-400">Source location: {row.headline}. Clearing the published text restores the original wording.</p></>}
+ {fields.map(field=><Field key={field} label={labels[field]}><textarea aria-label={labels[field]} dir={locale==='ar'?'rtl':'ltr'} rows={field==='body'?10:2} disabled={saving} className={inputClass} value={draft[field]||''} onChange={event=>set(field,event.target.value)}/></Field>)}
+ <section className="home-cms-mini"><div className="home-cms-preview-caption"><h2>{dirty?'Live draft text preview':'Published text preview'}</h2></div><div className="home-cms-plain-preview">{preview.label&&<p className="text-xs uppercase">{preview.label}</p>}{preview.headline&&<h2>{preview.headline}</h2>}{preview.subheadline&&<p>{preview.subheadline}</p>}{preview.body&&<p>{preview.body}</p>}</div></section>
+ {textEntry&&<label className="flex min-h-11 items-center gap-3 text-sm"><input type="checkbox" checked={draft.is_active} disabled={saving} onChange={event=>set('is_active',event.target.checked)}/>Use this text override</label>}
+ {error&&<p role="alert" className="home-cms-error">{error}</p>}<button disabled={saving} onClick={()=>void save()} className="inline-flex min-h-11 items-center gap-2 rounded bg-amber-600 px-5 py-3 text-white"><Save size={16}/>{saving?'Saving…':'Save content'}</button>
+ </>}</div></div>;
 }
-function Field({label,children}:{label:string;children:ReactNode}){return <label className="block text-sm font-medium text-zinc-300"><span className="mb-1.5 block">{label}</span>{children}</label>;}
+function Field({label,children}:{label:string;children:ReactNode}){const id=useId();return <div className="block text-sm font-medium text-zinc-300"><label htmlFor={id} className="mb-1.5 block">{label}</label>{isValidElement(children)?cloneElement(children as ReactElement<{id?:string;'aria-label'?:string}>,{id,'aria-label':label}):children}</div>;}

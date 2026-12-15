@@ -1,3 +1,4 @@
+import { homepageDefaults } from './homepageSchema';
 // src/content/awardSiteTranslations.ts
 import arabicSiteCopy from './arabicSiteCopy.json';
 import { lightSiteDefaults } from './lightSiteContent';
@@ -87,7 +88,7 @@ export function awardSiteDefaults(locale: Locale): AwardSiteContent[] {
     subheadline: COPY[locale][key]?.subheadline ?? COPY.en[key]?.subheadline ?? null,
     body: key.startsWith('hero_') ? heroBody[locale] : COPY[locale][key]?.body ?? COPY.en[key]?.body ?? null,
   }));
-  return [...rows, ...lightSiteDefaults(locale)].map(row => {
+  return Array.from(new Map([...rows, ...lightSiteDefaults(locale), ...homepageDefaults(locale)].map(row=>[row.content_key,row])).values()).map(row => {
     if (locale !== 'ar') return row;
     // Exact approved translations also cover the current V3 homepage defaults.
     const saved = arabicSiteCopy.find(item => item.content_key === row.content_key);

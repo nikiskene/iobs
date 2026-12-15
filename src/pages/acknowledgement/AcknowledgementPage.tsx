@@ -1,3 +1,4 @@
+import {useCmsRevision} from '../../hooks/useCmsRevision';
 import { listAcknowledgements } from '../../lib/listAcknowledgements';
 import { useAwardSiteContent } from '../../providers/AwardSiteContentProvider';
 import { useCallback, useEffect, useState } from 'react';
@@ -13,6 +14,7 @@ import ReadingDialog from '../../components/acknowledgement/ReadingDialog';
 import './acknowledgement.css';
 
 export default function AcknowledgementPage() {
+  const revision=useCmsRevision();
   const { translate: tr } = useAwardSiteContent();
   const { mode } = useNominationMode();
   const { user } = useAuth();
@@ -37,7 +39,7 @@ export default function AcknowledgementPage() {
     else { setItems(previous => offset ? [...previous, ...data] : data); setMore(data.length === 24); }
     setLoading(false);
   }, []);
-  useEffect(() => { void load(); }, [load, user?.id]);
+  useEffect(() => { void load(); }, [load, user?.id, revision]);
   async function vote(item: AcknowledgementNomination, direction: number) {
     if (!user) { navigate('/login?returnTo=/acknowledgement'); return; }
     if (busy) return;

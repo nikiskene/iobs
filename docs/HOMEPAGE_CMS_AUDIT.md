@@ -1,0 +1,128 @@
+# Current homepage CMS audit — 15 December 2026
+
+## Findings and corrections
+
+The active homepage is src/pages/scroll/ScrollPreviewPage.tsx. Its predecessor /b1 had been promoted while most editorial text still came from code. The old Site Copy screen continued to expose earlier light and V3 homepage entries, including an edited light_question_offer that the homepage never read. The new editor is /admin/content/homepage and shares a schema with the public renderer. It exposes 72 blocks and 188 content fields; all have rendered consumers.
+
+- Preserved the complete three Institute readings and five principle readings, including reflection questions, research citations, caveats and source links. These now live in normal CMS records with Markdown bodies, not disconnected code-only prose. The schema provides the same complete copy until the manual seed is applied.
+- The five principle cards and /principles reference page share one source. Old V3 principle records remain in the read-only archive.
+- Connected ocean copy, film and poster; every section introduction; five principles; seven rays; full readings; navigation, links and footer; eight optional image slots; and the signed-out/awaiting-access BEAU introductions. Section visibility and order control the actual public layout.
+- Added live snippets from the page's rendering components, plus a private iframe of the actual homepage layout. Drafts are held in browser memory until Save changes. Preview messages require the same origin and the actual parent window, and accept only registered content keys and typed fields. Navigation and interactive BEAU actions are disabled inside the preview; preview visits do not send analytics page events.
+- The imported-source audit separates 58 page-text entries from 7 unreachable old source files. Older hero/V3/motto records are also archived. Nothing is deleted. The archive is read-only. Obsolete /b and /b1 URLs redirect to /; old homepage CMS and About editor links redirect to their current owners.
+- Current acknowledgement records were already shared by the homepage and gallery. The photo-save failure was a null preview value sent to a NOT NULL column. Empty previews are now saved as empty strings. The editor verifies the returned photo URL, shows errors beside the form, has an obvious top save action, preserves uploaded assets for retry, and renders the same public card as a live preview.
+- A same-account authentication refresh no longer unmounts the editor. Navigation/reload warnings protect unsaved changes. Saved edits broadcast across tabs; public copy, acknowledgements, chapter data and voices refresh when returning to the page.
+
+## Collection and service owners
+
+| Homepage content | Authoritative source | Editor |
+| --- | --- | --- |
+| Editorial copy, full readings and links | award_site_content, registered current keys below | /admin/content/homepage |
+| Acknowledgement photos, previews, full stories and principle answers | acknowledgement_nominations; approved projection via list_acknowledgements_preview | /admin/content/acknowledgements |
+| Chapter names, cities, photos and stories | chapters, status active | /admin/members/chapters |
+| Approved films and speaker metadata | list_public_web_voices; existing consent/approval pipeline | /admin/content/voices |
+| Logo, fonts and global design | light_design | /admin/settings/design |
+| Other page strings and translations | reachable page_text/translation records | /admin/content/site-copy |
+| Historical layouts and unreachable strings | original records retained, read-only | /admin/content/site-copy?view=archive |
+
+System labels (loading/error/retry, collection counts, playback controls), authenticated names, access checks, votes and timestamps remain application behavior. The approved /1p screen and portrait print edition are separate templates and were not rewritten in this cleanup. Partner logos remain owned by their editor and appear on the existing inner-page footer, not as a fabricated new homepage collection.
+
+## Manual SQL
+
+Run supabase/migrations/20261215160000_current_homepage_cms.sql yourself. It inserts the 72 registered English entries with complete text and uses ON CONFLICT DO NOTHING. It never replaces existing Offer edits, hero copy, image URLs, visibility or historical content. The final SELECTs check the entry count and retained long-copy lengths. No migration was executed by the agent. Editing an individual missing entry also saves it normally through the existing admin permissions.
+
+The earlier homepage-images bucket migration remains required for uploading optional homepage photography. No new storage or access permissions are introduced by this content seed.
+
+## Validation
+
+- TypeScript and production build.
+- Local database seed twice: 72 entries, existing author edits preserved, eight complete long readings and source URLs unchanged.
+- Browser tests: all 188 exposed content fields reach rendered signed-in/signed-out text, links, media requests or alt attributes; mini and actual-layout drafts do not publish; failed saves retain drafts; image uploads stage locally; visibility, ordering, cross-tab refresh and access gates work.
+- Regression reproduces the real NOT NULL preview constraint: blank preview plus photo saves while ownership, approval and full narrative remain intact.
+- Desktop and phone screenshots inspected. Physical Safari/iPad/Duo behavior is not claimed from Chromium fixtures. The real Safari acknowledgement failure was reproduced and both requested handover photos were saved through the live editor and verified through the public feed.
+
+## Field inventory
+
+| Area | Editor block | Content key | Editable fields | Public location |
+| --- | --- | --- | --- | --- |
+| Opening | Ocean opening | `light_hero` | Eyebrow; Main heading; Statement; Scroll invitation; Ocean video URL (HTTPS); Poster image URL (HTTPS) | /#b1-title |
+| The Institute | The Institute introduction | `light_home_institute` | Section label; Heading; Introduction | /#institute |
+| Acknowledgements | Acknowledgements introduction | `light_stories` | Section label; Heading; Introduction | /#acknowledgements |
+| Five principles | Five principles introduction | `light_principles` | Section label; Heading; Introduction | /#principles |
+| Seven rays | Seven rays introduction | `light_scale` | Section label; Heading; Introduction | /#rays |
+| Chapters | Chapters introduction | `light_chapters` | Section label; Heading; Introduction | /#chapters |
+| Voices | Voices introduction | `light_home_voices` | Section label; Heading; Introduction | /#voices |
+| YourOS | YourOS introduction | `light_home_youros` | Section label; Heading; Introduction | /#youros |
+| BEAU | BEAU introduction | `light_home_beau` | Section label; Heading; Introduction | /#beau |
+| Your place here | Your place here introduction | `light_home_profile` | Section label; Heading; Introduction | /#profile |
+| The Institute | A different measure | `light_home_institute_introduction` | Collection tab label; Card heading; Lead sentence; Full reading (Markdown) | /#institute |
+| The Institute | What makes success beautiful? | `light_home_institute_approach` | Collection tab label; Card heading; Lead sentence; Full reading (Markdown) | /#institute |
+| The Institute | An invitation | `light_home_institute_invitation` | Collection tab label; Card heading; Lead sentence; Full reading (Markdown) | /#institute |
+| Five principles | 01 · Offer | `light_question_offer` | Descriptor; Main question; Shift / contrast line; Explanation | /#principles |
+| Five principles | Offer · full reading | `light_home_reading_offer` | Expand button label; Full reading and research (Markdown) | /#principles |
+| Five principles | 02 · Create | `light_question_create` | Descriptor; Main question; Shift / contrast line; Explanation | /#principles |
+| Five principles | Create · full reading | `light_home_reading_create` | Expand button label; Full reading and research (Markdown) | /#principles |
+| Five principles | 03 · Echo | `light_question_echo` | Descriptor; Main question; Shift / contrast line; Explanation | /#principles |
+| Five principles | Echo · full reading | `light_home_reading_echo` | Expand button label; Full reading and research (Markdown) | /#principles |
+| Five principles | 04 · Momentum | `light_question_momentum` | Descriptor; Main question; Shift / contrast line; Explanation | /#principles |
+| Five principles | Momentum · full reading | `light_home_reading_momentum` | Expand button label; Full reading and research (Markdown) | /#principles |
+| Five principles | 05 · Legacy | `light_question_legacy` | Descriptor; Main question; Shift / contrast line; Explanation | /#principles |
+| Five principles | Legacy · full reading | `light_home_reading_legacy` | Expand button label; Full reading and research (Markdown) | /#principles |
+| Seven rays | 1 · Me | `light_home_ray_1` | Ray name; Statement; Reflection question; Explanation | /#rays |
+| Seven rays | 2 · My community | `light_home_ray_2` | Ray name; Statement; Reflection question; Explanation | /#rays |
+| Seven rays | 3 · My team | `light_home_ray_3` | Ray name; Statement; Reflection question; Explanation | /#rays |
+| Seven rays | 4 · My company | `light_home_ray_4` | Ray name; Statement; Reflection question; Explanation | /#rays |
+| Seven rays | 5 · My country | `light_home_ray_5` | Ray name; Statement; Reflection question; Explanation | /#rays |
+| Seven rays | 6 · The whole world | `light_home_ray_6` | Ray name; Statement; Reflection question; Explanation | /#rays |
+| Seven rays | 7 · Beyond our world | `light_home_ray_7` | Ray name; Statement; Reflection question; Explanation | /#rays |
+| Navigation & footer | Footer statement | `light_footer` | Statement; Copyright name | /#footer |
+| Navigation & footer | Header statement | `light_home_header` | Header statement | /#b1-title |
+| Acknowledgements | Acknowledgement card labels | `light_home_ack_card` | Eyebrow; Expand button; Nomination link | /#acknowledgements |
+| Voices | Voice card labels | `light_home_voice_card` | Eyebrow; Caption | /#voices |
+| Navigation & footer | The Institute · menu label | `light_home_nav_institute` | Menu label | /#institute |
+| Navigation & footer | Acknowledgements · menu label | `light_home_nav_acknowledgements` | Menu label | /#acknowledgements |
+| Navigation & footer | Five principles · menu label | `light_home_nav_principles` | Menu label | /#principles |
+| Navigation & footer | Seven rays · menu label | `light_home_nav_rays` | Menu label | /#rays |
+| Navigation & footer | Chapters · menu label | `light_home_nav_chapters` | Menu label | /#chapters |
+| Navigation & footer | Voices · menu label | `light_home_nav_voices` | Menu label | /#voices |
+| Navigation & footer | YourOS · menu label | `light_home_nav_youros` | Menu label | /#youros |
+| Navigation & footer | BEAU · menu label | `light_home_nav_beau` | Menu label | /#beau |
+| Navigation & footer | Your place here · menu label | `light_home_nav_profile` | Menu label | /#profile |
+| Links & buttons | See it in practice | `light_home_action_institute_practice` | Link text; Destination | /#institute |
+| Links & buttons | Explore the five principles | `light_home_action_institute_principles` | Link text; Destination | /#institute |
+| Links & buttons | Explore the acknowledgements | `light_home_action_institute_acknowledgements` | Link text; Destination | /#institute |
+| Links & buttons | Make an acknowledgement | `light_home_action_institute_nominate` | Link text; Destination | /#institute |
+| Links & buttons | The full collection | `light_home_action_ack_collection` | Link text; Destination | /#acknowledgements |
+| Links & buttons | Who would you acknowledge? | `light_home_action_ack_nominate` | Link text; Destination | /#acknowledgements |
+| Links & buttons | Consider it through the principles | `light_home_action_ray_principles` | Link text; Destination | /#rays |
+| Links & buttons | Meet the chapter | `light_home_action_chapter` | Link text; Destination | /#chapters |
+| Links & buttons | View all perspectives | `light_home_action_voices_all` | Link text; Destination | /#voices |
+| Links & buttons | Add your voice | `light_home_action_voices_record` | Link text; Destination | /#voices |
+| Links & buttons | Explore YourOS | `light_home_action_youros` | Link text; Destination | /#youros |
+| Links & buttons | Sign in | `light_home_action_login` | Link text; Destination | /#profile |
+| Links & buttons | IOBS in one page | `light_home_action_onepage` | Link text; Destination | /#footer |
+| Links & buttons | Partners | `light_home_action_partners` | Link text; Destination | /#footer |
+| Links & buttons | A conversation? | `light_home_action_contact` | Link text; Destination | /#footer |
+| Links & buttons | Legal | `light_home_action_legal` | Link text; Destination | /#footer |
+| Links & buttons | Back to the ocean ↑ | `light_home_action_top` | Link text; Destination | /#footer |
+| Photography | Institute · A different measure | `light_home_image_institute_introduction` | Image description (alt text); Caption / photo credit; Image | /#institute |
+| Photography | Institute · What makes success beautiful | `light_home_image_institute_approach` | Image description (alt text); Caption / photo credit; Image | /#institute |
+| Photography | Institute · An invitation | `light_home_image_institute_invitation` | Image description (alt text); Caption / photo credit; Image | /#institute |
+| Photography | Five principles | `light_home_image_principles` | Image description (alt text); Caption / photo credit; Image | /#principles |
+| Photography | Seven rays | `light_home_image_rays` | Image description (alt text); Caption / photo credit; Image | /#rays |
+| Photography | Chapters | `light_home_image_chapters` | Image description (alt text); Caption / photo credit; Image | /#chapters |
+| Photography | YourOS | `light_home_image_youros` | Image description (alt text); Caption / photo credit; Image | /#youros |
+| Photography | BEAU | `light_home_image_beau` | Image description (alt text); Caption / photo credit; Image | /#beau |
+| Your place here | Signed-in welcome | `light_home_member_profile` | Welcome heading (use {name}); Introduction | /#profile |
+| BEAU | BEAU · signed out | `light_home_beau_signedout` | Sign-in link; Sign-in destination; Full introduction | /#beau |
+| BEAU | BEAU · awaiting access | `light_home_beau_pending` | Contact link; Contact destination; Full introduction | /#beau |
+| Links & buttons | Open your profile | `light_home_action_member_profile` | Link text; Destination | /#profile |
+
+## Retired source files
+
+- src/components/awards/AwardMethodSections.tsx
+- src/components/institute/BeautifulSuccessFilmOverlay.tsx
+- src/components/institute/BeautifulSuccessIntro.tsx
+- src/components/institute/ChaptersSection.tsx
+- src/components/ScrollHero.tsx
+- src/pages/HomePreviewPage.tsx
+- src/pages/LightHomePage.tsx

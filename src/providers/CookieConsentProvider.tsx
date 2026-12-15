@@ -54,7 +54,7 @@ export function CookieConsentProvider({ children, prerendered = false }: { child
 function ConsentNavigation() {
   const {pathname} = useLocation();
   const {preference} = useCookieConsent();
-  useEffect(() => { if (preference?.analytics) trackPage(pathname); }, [pathname,preference?.analytics]);
+  useEffect(() => { if (preference?.analytics && new URLSearchParams(location.search).get('__cms_preview')!=='1') trackPage(pathname); }, [pathname,preference?.analytics]);
   return null;
 }
 export const useCookieConsent = () => useContext(ConsentContext);

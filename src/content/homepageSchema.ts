@@ -1,0 +1,62 @@
+import cmsSourceAudit from './cmsSourceAudit.json';
+import type { AwardSiteContent } from '../providers/AwardSiteContentProvider';
+import type { Locale } from '../providers/LocaleProvider';
+import { principles, rays } from '../components/cinematic/content';
+import { instituteEditorial, principleEditorial } from './quietEditorial';
+import { homepageImageDefaults } from './homepageImages';
+
+export type HomeField = 'label'|'headline'|'subheadline'|'body'|'media_url'|'media_path';
+export type HomeEntry = {key:string;group:string;title:string;anchor:string;kind:'hero'|'heading'|'reading'|'principle'|'ray'|'action'|'image'|'footer'|'copy';fields:Partial<Record<HomeField,string>>;row:AwardSiteContent};
+const entries:HomeEntry[]=[];
+function add(key:string,group:string,title:string,anchor:string,kind:HomeEntry['kind'],copy:Partial<Record<HomeField,string|null>>,fields:HomeEntry['fields']){
+ const row:AwardSiteContent={content_key:key,locale:'en',section:'homepage_current',label:null,headline:null,subheadline:null,body:null,media_url:null,media_path:null,display_order:4000+entries.length,is_active:true,...copy};
+ entries.push({key,group,title,anchor,kind,fields,row});
+}
+const headingFields={label:'Section label',headline:'Heading',body:'Introduction'};
+add('light_hero','Opening','Ocean opening','b1-title','hero',{label:'The Institute of Beautiful Success',headline:'A different\nmeasure of success.',body:'The more successful it becomes,\nthe better the world becomes.',subheadline:'A different perspective'}, {label:'Eyebrow',headline:'Main heading',body:'Statement',subheadline:'Scroll invitation',media_url:'Ocean video URL (HTTPS)',media_path:'Poster image URL (HTTPS)'});
+export const homeSections=[
+ ['institute','light_home_institute','The Institute','Success is not the problem.\nOur definition of it is.','Not what you do counts. What your doing does.'],
+ ['acknowledgements','light_stories','Acknowledgements','Beautiful Success\nalready exists.','People and organizations worth a closer look. Community nominations, in their own words.'],
+ ['principles','light_principles','Five principles','A better\nquestion.','Five ways to consider what success makes possible. Choose one. Give it your attention.'],
+ ['rays','light_scale','Seven rays','How far\ndoes it reach?','Scale is not score. A different perspective can begin close to home.'],
+ ['chapters','light_chapters','Chapters','A shared spirit.\nA local soul.','Different places. Shared questions. Explore the Institute around the world.'],
+ ['voices','light_home_voices','Voices','A world\nof perspectives.','What is your definition of Beautiful Success? Different lives. In their own words.'],
+ ['youros','light_home_youros','YourOS','What do you want\nto be known for?','Four questions. Three possible identities. A place to begin with yourself.'],
+ ['beau','light_home_beau','BEAU','A space to\nthink things through.','Bring your questions into a conversation with your Beautiful Success companion.'],
+ ['profile','light_home_profile','Your place here','Your place\nat the table.','Explore freely. Sign in when you want to take part.'],
+] as const;
+for(const [id,key,label,headline,body]of homeSections)add(key,label,`${label} introduction`,id,'heading',{label,headline,body},headingFields);
+const markdown=(parts:{heading:string;paragraphs:string[]}[])=>parts.map(p=>`## ${p.heading}\n\n${p.paragraphs.join('\n\n')}`).join('\n\n');
+for(const [index,id] of ['introduction','approach','invitation'].entries())add(`light_home_institute_${id}`,'The Institute',['A different measure','What makes success beautiful?','An invitation'][index],'institute','reading',{
+ label:['A different measure','What makes success beautiful?','An invitation'][index],headline:['A different measure.','What makes success beautiful?','An invitation.'][index],subheadline:['The more successful it becomes, the better the world becomes.','Five principles. Seven rays. A different way to look at what success makes possible.','Notice a contribution. Bring its story into view.'][index],body:markdown(instituteEditorial[id])}, {label:'Collection tab label',headline:'Card heading',subheadline:'Lead sentence',body:'Full reading (Markdown)'});
+const contrasts=['Instead of “What’s in it for me?”','Instead of “What do I need to protect?”','Instead of “Who knows me?”','Instead of “What do I have?”','Beyond my life-achievement.'];
+for(const [index,p]of principles.entries()){
+ const id=p.name.toLowerCase(),name=p.name[0]+p.name.slice(1).toLowerCase();
+ add(`light_question_${id}`,'Five principles',`${String(index+1).padStart(2,'0')} · ${name}`,'principles','principle',{label:name,headline:p.question,subheadline:contrasts[index],body:p.body.replace(/\bthey\b/g,'you').replace(/\btheir\b/g,'your')},{label:'Descriptor',headline:'Main question',subheadline:'Shift / contrast line',body:'Explanation'});
+ const r=principleEditorial[id];
+ add(`light_home_reading_${id}`,'Five principles',`${name} · full reading`,'principles','reading',{headline:`Explore ${name}`,body:`${markdown(r.parts)}\n\n## A few questions to sit with\n\n${r.questions.map(q=>`- ${q}`).join('\n')}\n\n## ${r.research.title}\n\n${r.research.citation}\n\n${r.research.finding}\n\n${r.research.limit}\n\n[Read the study](${r.research.url})\n\nRelated evidence, not a validation of the five principles. Beautiful Success is the Institute’s framework for reflection and discussion.`},{headline:'Expand button label',body:'Full reading and research (Markdown)'});
+}
+const rayNotes=['Your own life is part of the picture. Consider what your ambitions make possible for your health, relationships and sense of purpose.','Think about the people who share your everyday world. A contribution can change what is possible in one place without needing to reach everywhere.','Look at the people working alongside you. Whose capabilities grow through what you achieve together?','Consider the organization as part of a larger world: its customers, suppliers, workers and the places it depends on.','Look beyond an organization to the society around it. Who shares in the opportunities being created, and who is left out?','Consider consequences across borders, for people and non-human life. Distance does not remove a consequence from the picture.','Ambition can reach beyond Earth. Ask what responsibilities travel with it, and what future generations might inherit.'];
+for(const [index,[label,headline,subheadline]]of rays.entries())add(`light_home_ray_${index+1}`,'Seven rays',`${index+1} · ${label}`,'rays','ray',{label,headline,subheadline,body:rayNotes[index]},{label:'Ray name',headline:'Statement',subheadline:'Reflection question',body:'Explanation'});
+add('light_footer','Navigation & footer','Footer statement','footer','footer',{headline:'Not what you do counts.\nWhat your doing does.',label:'Institute of Beautiful Success'},{headline:'Statement',label:'Copyright name'});
+add('light_home_header','Navigation & footer','Header statement','b1-title','copy',{headline:'A different measure of success.'},{headline:'Header statement'});
+add('light_home_ack_card','Acknowledgements','Acknowledgement card labels','acknowledgements','copy',{label:'A community acknowledgement',headline:'Read the story',subheadline:'Open nomination & vote'},{label:'Eyebrow',headline:'Expand button',subheadline:'Nomination link'});
+add('light_home_voice_card','Voices','Voice card labels','voices','copy',{label:'A world of perspectives',body:'One voice. A different way of seeing success.'},{label:'Eyebrow',body:'Caption'});
+for(const [id,,label]of homeSections)add(`light_home_nav_${id}`,'Navigation & footer',`${label} · menu label`,id,'copy',{headline:id==='principles'?'Principles':id==='rays'?'Rays':label},{headline:'Menu label'});
+export const homeActions=[
+ ['institute_practice','See it in practice','#acknowledgements','institute'],['institute_principles','Explore the five principles','#principles','institute'],['institute_acknowledgements','Explore the acknowledgements','/acknowledgement','institute'],['institute_nominate','Make an acknowledgement','/acknowledgement/nominate','institute'],
+ ['ack_collection','The full collection','/acknowledgement','acknowledgements'],['ack_nominate','Who would you acknowledge?','/acknowledgement/nominate','acknowledgements'],['ray_principles','Consider it through the principles','#principles','rays'],['chapter','Meet the chapter','/chapters','chapters'],
+ ['voices_all','View all perspectives','/voices','voices'],['voices_record','Add your voice','/voices#record','voices'],['youros','Explore YourOS','/youros','youros'],['login','Sign in','/login?returnTo=%2F%23profile','profile'],
+ ['onepage','IOBS in one page','/1p','footer'],['partners','Partners','/partners','footer'],['contact','A conversation?','/contact','footer'],['legal','Legal','/legal','footer'],['top','Back to the ocean ↑','#b1-title','footer'],
+] as const;
+for(const [id,headline,subheadline,anchor]of homeActions)add(`light_home_action_${id}`,'Links & buttons',headline,anchor,'action',{headline,subheadline},{headline:'Link text',subheadline:'Destination'});
+for(const row of homepageImageDefaults)entries.push({key:row.content_key,group:'Photography',title:row.headline!,anchor:row.content_key.includes('institute')?'institute':row.content_key.replace('light_home_image_',''),kind:'image',fields:{subheadline:'Image description (alt text)',body:'Caption / photo credit',media_url:'Image'},row});
+add('light_home_member_profile','Your place here','Signed-in welcome','profile','copy',{label:'Your place here',headline:'Welcome back,\n{name}.',body:'Your profile, conversations and contributions.'},{headline:'Welcome heading (use {name})',body:'Introduction'});
+add('light_home_beau_signedout','BEAU','BEAU · signed out','beau','copy',{headline:'Sign in to BEAU',subheadline:'/login?returnTo=%2F%23beau',body:'Think through a question with BEAU, your Beautiful Success companion. Your conversation will appear right here.\n\nSign in with an account approved for BEAU to begin. Your conversations remain private.'},{headline:'Sign-in link',subheadline:'Sign-in destination',body:'Full introduction'});
+add('light_home_beau_pending','BEAU','BEAU · awaiting access','beau','copy',{headline:'Ask about BEAU access',subheadline:'/contact',body:'BEAU access needs to be approved by an administrator. Once your account has access, your conversations will open here.'},{headline:'Contact link',subheadline:'Contact destination',body:'Full introduction'});
+add('light_home_action_member_profile','Links & buttons','Open your profile','profile','action',{headline:'Open your profile',subheadline:'/dashboard/profile'},{headline:'Link text',subheadline:'Destination'});
+export const homepageEntries=entries;
+export const homepageEntryMap=new Map(entries.map(entry=>[entry.key,entry]));
+export function homepageDefaults(locale:Locale):AwardSiteContent[]{return entries.map(entry=>({...entry.row,locale}));}
+export function isHomepageKey(key:string){return homepageEntryMap.has(key);}
+export function isPreviousHomepageKey(key:string){return cmsSourceAudit.archivedPageTextKeys.includes(key)||/^hero_/.test(key)||/^v3_/.test(key)||['site_claim','principle','judging_intro','voices_intro','founding_edition','light_principle','light_invitation','light_scene_navigation','light_beyond_label','light_hero_claim'].includes(key);}

@@ -8,11 +8,11 @@ import AdminRoute from './AdminRoute';
 const VoicesAdmin = lazy(() => import('../pages/admin/VoicesAdmin'));
 const NominationsAdmin = lazy(() => import('../pages/admin/NominationsAdmin'));
 const BeauAdmin = lazy(() => import('../pages/beau/BeauAdmin'));
+const HomepageAdmin=lazy(()=>import('../pages/admin/HomepageAdmin'));
 const CmsPagesAdmin = lazy(() => import('../pages/admin/CmsPagesAdmin'));
 const AdminHome = lazy(() => import('../pages/admin/AdminHome'));
 const AdminCategoryPage = lazy(() => import('../pages/admin/AdminCategoryPage'));
 const AwardSiteContentAdmin = lazy(() => import('../pages/admin/AwardSiteContentAdmin'));
-const AboutCMS = lazy(() => import('../pages/admin/AboutCMS'));
 const CategoriesAdmin = lazy(() => import('../pages/admin/CategoriesAdmin'));
 const ThesesAdmin = lazy(() => import('../pages/admin/ThesesAdmin'));
 const ChaptersAdmin = lazy(() => import('../pages/admin/ChaptersAdmin'));
@@ -39,7 +39,7 @@ export default function AdminRoutes() {
       <Route path="experiences" element={<AdminCategoryPage title="Experiences" />} />
       <Route path="messaging" element={<AdminCategoryPage title="Messaging" />} />
       <Route path="settings" element={<AdminCategoryPage title="Settings" />} />
-      <Route path="content/homepage" element={<Navigate to="/admin/content/site-copy" replace />} />
+      <Route path="content/homepage" element={<HomepageAdmin/>} />
       <Route path="content/site-copy" element={<AwardSiteContentAdmin />} />
       <Route path="content/voices" element={<VoicesAdmin />} />
       <Route path="acknowledgements" element={<Navigate to="/admin/content/acknowledgements" replace />} />
@@ -47,7 +47,7 @@ export default function AdminRoutes() {
       <Route path="content/nominations" element={<Navigate to="/admin/content/acknowledgements" replace />} />
       <Route path="content/recognitions" element={<Navigate to="/admin/content/acknowledgements" replace />} />
       <Route path="content/scale-worlds" element={<ScaleWorldsAdmin />} />
-      <Route path="content/about" element={<AboutCMS />} />
+      <Route path="content/about" element={<Navigate to="/admin/content/site-copy?search=AboutPage" replace />} />
       <Route path="content/theses" element={<ThesesAdmin />} />
       <Route path="content/categories" element={<CategoriesAdmin />} />
       <Route path="content/partners" element={<PartnerLogosAdmin />} />

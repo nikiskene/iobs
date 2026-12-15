@@ -8,7 +8,8 @@ export const adminNavGroups: AdminNavGroup[] = [
   { title:'Home', to:'/admin', description:'Admin overview and quick actions.', links:[{ to:'/admin', label:'Admin Home', icon:Shield, description:'Overview, status and shortcuts.' }] },
   { title:'Content', to:'/admin/content', description:'Beautiful Success pages, categories and cases.', links:[
     { to:'/admin/content/pages', label:'Website Pages', icon:FileText, description:'Manage pages, CMS content and operational tools.' },
-    { to:'/admin/content/site-copy', label:'Site Copy', icon:Type, description:'Edit current Beautiful Success headlines and page copy.' },
+    { to:'/admin/content/homepage', label:'Homepage · live preview', icon:Type, description:'Edit the current homepage with live previews, full readings and image controls.' },
+    { to:'/admin/content/site-copy', label:'Other pages & archive', icon:Type, description:'Edit current Beautiful Success headlines and page copy.' },
     { to:'/admin/content/voices', label:'Voices · uploads & review', icon:MessageCircle, description:'Upload recorded clips, link signed waivers and review films before publication.' },
     { to:'/admin/content/acknowledgements', label:'Acknowledgements', icon:Award, description:'Review company submissions, publish acknowledgements and manage the active nomination path.' },
     { to:'/admin/content/scale-worlds', label:'Award Categories & Dial', icon:Globe2, description:'Edit the seven dial positions, labels and knob images.' },

@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom';
 import { FileText, Settings, Users, Globe2, Award, Briefcase, Mail } from 'lucide-react';
 const pages = [
- ['Homepage','/','/admin/content/site-copy?section=light_home','Copy, section order, visibility, ocean video and poster'],
- ['Navigation and footer','/','/admin/content/site-copy?search=light_','Shared labels and footer statement'],
+ ['Homepage','/','/admin/content/homepage','Current text, full readings, section order, photography and live previews'],
+ ['Homepage navigation and footer','/','/admin/content/homepage?entry=light_footer','Live homepage labels, links and footer statement'],
  ['The Institute','/about','/admin/content/site-copy?search=AboutPage','Current Institute page text'],
- ['Principles','/principles','/admin/content/site-copy?search=v3_principle','Five principles, questions and explanations'],
+ ['Homepage principles','/#principles','/admin/content/homepage?entry=light_question_offer','Offer, Create, Echo, Momentum and Legacy: homepage questions and explanations'],
+ ['Principles reference page','/principles','/admin/content/homepage?entry=light_question_offer','Shares its principles and full readings with the homepage'],
  ['Acknowledgements','/acknowledgement','/admin/content/acknowledgements','Submissions, approval, visibility and nomination mode'],
  ['Chapters','/chapters','/admin/members/chapters','Locations, imagery, descriptions and chapter heads'],
  ['People','/team','/admin/members/team','Members, public profiles, accounts and access'],

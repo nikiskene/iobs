@@ -1,3 +1,6 @@
+import {homepageEntryMap,isHomepageKey} from '../content/homepageSchema';
+import {publicationMarker} from '../lib/cmsPublication';
+import {listenForCmsUpdates} from '../lib/cmsUpdates';
 import { translateLightText } from '../content/lightSiteContent';
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { applyPublication } from '../lib/cmsPublication';
@@ -14,12 +17,25 @@ export type AwardSiteContent = {
 export const localizedContentKey = (key: string, locale: Locale) => locale === 'en' ? key : `${key}__${locale}`;
 export const baseContentKey = (key: string) => key.replace(/__(de|fr|ar|zh|es)$/, '');
 
-type ContentContextValue = { rows: AwardSiteContent[]; get: (key: string) => AwardSiteContent | undefined; translate: TranslateCms };
+type ContentContextValue = { rows: AwardSiteContent[]; get: (key: string) => AwardSiteContent | undefined; translate: TranslateCms; previewKey?:string };
 const DEFAULT_ROWS = awardSiteDefaults('en');
 const AwardSiteContentContext = createContext<ContentContextValue>({ rows: DEFAULT_ROWS, get: key => DEFAULT_ROWS.find(item => item.content_key === key), translate: value => value });
 
 export function AwardSiteContentProvider({ children, initialRows = [] }: { children: ReactNode; initialRows?: AwardSiteContent[] }) {
   const { locale } = useLocale();
+  const [preview,setPreview]=useState<AwardSiteContent|null>(null);
+  useEffect(()=>{
+    if(window.parent===window||new URLSearchParams(location.search).get('__cms_preview')!=='1')return;
+    const receive=(event:MessageEvent)=>{
+      if(event.origin!==location.origin||event.source!==window.parent||event.data?.type!=='iobs:homepage-preview')return;
+      const input=event.data.row;const entry=homepageEntryMap.get(input?.content_key);if(!entry)return;
+      const row={...entry.row};for(const field of ['label','headline','subheadline','body','media_url','media_path'] as const)if(typeof input[field]==='string'||input[field]===null)row[field]=input[field];
+      if(typeof input.is_active==='boolean')row.is_active=input.is_active;
+      if(typeof input.display_order==='number'&&Number.isFinite(input.display_order))row.display_order=input.display_order;
+      setPreview(row);
+    };
+    window.addEventListener('message',receive);window.parent.postMessage({type:'iobs:homepage-preview-ready'},location.origin);return()=>window.removeEventListener('message',receive);
+  },[]);
   const [stored, setStored] = useState<AwardSiteContent[]>(initialRows);
   useEffect(() => {
     let active = true;
@@ -30,8 +46,8 @@ export function AwardSiteContentProvider({ children, initialRows = [] }: { child
         .then(({ data, error }) => { if (active && !error && data) setStored(data as AwardSiteContent[]); });
     };
     refresh();
-    window.addEventListener('iobs:content-updated', refresh);
-    return () => { active = false; window.removeEventListener('iobs:content-updated', refresh); };
+    const stop=listenForCmsUpdates(refresh);
+    return () => { active = false; stop(); };
   }, []);
   const value = useMemo<ContentContextValue>(() => {
     const overrides = new Map(stored.filter(row => ['translations','page_text'].includes(row.section) && row.is_active && row.locale === locale && row.label && row.body)
@@ -42,7 +58,7 @@ export function AwardSiteContentProvider({ children, initialRows = [] }: { child
     stored.filter(row => row.locale === 'en' && !/__(de|fr|ar|zh|es)$/.test(row.content_key)).forEach(row => {
       const localized = { ...row, locale };
       for (const field of ['label','headline','subheadline','body'] as const) {
-        if (localized[field]) localized[field] = translate(localized[field]!);
+        if (localized[field] && (locale!=='en'||!isHomepageKey(row.content_key))) localized[field] = translate(localized[field]!);
       }
       byKey.set(row.content_key, localized);
     });
@@ -53,9 +69,10 @@ export function AwardSiteContentProvider({ children, initialRows = [] }: { child
         media_url: row.media_url || source?.media_url || null,
         media_path: row.media_path || source?.media_path || null });
     });
-    const rows = applyPublication(Array.from(byKey.values()), stored, locale).sort((a,b) => a.display_order - b.display_order);
-    return { rows, get: key => byKey.get(key), translate };
-  }, [stored, locale]);
+    if(preview)byKey.set(preview.content_key,preview);
+    const rows = applyPublication(Array.from(byKey.values()), preview?[...stored,publicationMarker(preview,locale)]:stored, locale).sort((a,b) => a.display_order - b.display_order);
+    return { rows, get: key => rows.find(row=>row.content_key===key), translate, previewKey:preview?.content_key };
+  }, [stored, locale, preview]);
   return <AwardSiteContentContext.Provider value={value}>{children}</AwardSiteContentContext.Provider>;
 }
 export const useAwardSiteContent = () => useContext(AwardSiteContentContext);

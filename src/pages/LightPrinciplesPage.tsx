@@ -1,12 +1,13 @@
-import { Link } from 'react-router-dom';
 import InstitutePublicFrame from '../components/institute/InstitutePublicFrame';
-import { useAwardSiteContent } from '../providers/AwardSiteContentProvider';
-import { PRINCIPLE_KEYS, HOME_V3_SCALES } from '../content/homeV3Content';
-export default function LightPrinciplesPage() {
- const {get,translate:tr}=useAwardSiteContent();
- const intro=get('light_principles');
- return <InstitutePublicFrame><main><section className="ibs-page-hero"><p className="ibs-eyebrow">{intro?.label}</p><div><h1>{intro?.headline}</h1><p>{intro?.body}</p></div></section>
- <div className="light-principles-detail">{PRINCIPLE_KEYS.map(key=>{const row=get(key);return row?.is_active ? <section id={key} className="ibs-section" key={key}><p className="light-eyebrow">{row.label}</p><h2>{row.headline}</h2><p>{row.body || row.subheadline}</p></section>:null;})}</div>
- <section className="ibs-section"><p className="light-eyebrow">{tr('Scales of impact')}</p><h2>{get('v3_scale')?.headline}</h2><p className="my-6 max-w-2xl whitespace-pre-line">{get('v3_scale')?.body}</p><div className="light-scale-options">{HOME_V3_SCALES.map(scale=><span key={scale.id}>{tr(scale.label)}</span>)}</div></section>
- <section className="ibs-section"><Link className="light-button" to="/acknowledgement">{tr('Explore acknowledgements')}</Link></section></main></InstitutePublicFrame>;
+import {HomeHeadingView,HomeMarkdown,HomePrincipleSummary,useHomepageContent} from '../components/homepage/HomepageBlocks';
+import {principles} from '../components/cinematic/content';
+import {HomeAction} from '../components/homepage/HomepageBlocks';
+export default function LightPrinciplesPage(){
+ const get=useHomepageContent();
+ return <InstitutePublicFrame><main className="b1-site principles-reference">
+  <HomeHeadingView row={get('light_principles')}/>
+  {principles.map((principle,index)=>{const id=principle.name.toLowerCase(),row=get(`light_question_${id}`),reading=get(`light_home_reading_${id}`);return row.is_active?<section id={id} key={id} className="b1-reading" data-cms-key={row.content_key}><HomePrincipleSummary row={row} index={index}/>{reading.is_active&&<HomeMarkdown text={reading.body}/>}</section>:null;})}
+  <section><HomeHeadingView row={get('light_scale')}/><div className="principles-reference-rays">{Array.from({length:7},(_,i)=>get(`light_home_ray_${i+1}`)).filter(row=>row.is_active).map(row=><article key={row.content_key}><h2>{row.label}</h2><p>{row.headline}</p><p>{row.subheadline}</p><HomeMarkdown text={row.body}/></article>)}</div></section>
+  <HomeAction id="ack_collection" className="b1-big-link"/>
+ </main></InstitutePublicFrame>;
 }

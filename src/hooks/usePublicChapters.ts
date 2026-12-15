@@ -1,3 +1,4 @@
+import {useCmsRevision} from './useCmsRevision';
 import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
 
@@ -18,6 +19,7 @@ export type ChapterHead = { chapter_id: string; full_name: string; photo_url: st
 export type ChapterEvent = { id: string; chapter_id: string; title: string; start_date: string; slug: string };
 
 export function usePublicChapters(includeEvents = false, enabled = true) {
+  const revision=useCmsRevision();
   const { translate } = useAwardSiteContent();
   const [chapters, setChapters] = useState<PublicChapter[]>([]);
   const [heads, setHeads] = useState<ChapterHead[]>([]);
@@ -52,6 +54,6 @@ export function usePublicChapters(includeEvents = false, enabled = true) {
       if (active) setLoading(false);
     });
     return () => { active = false; };
-  }, [includeEvents, enabled]);
+  }, [includeEvents, enabled, revision]);
   return { chapters: localizeCmsRecord(chapters, translate), heads, events: localizeCmsRecord(events, translate), loading, error };
 }
