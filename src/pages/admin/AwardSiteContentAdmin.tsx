@@ -48,7 +48,7 @@ export default function AwardSiteContentAdmin() {
   },[locale]);
 
   useEffect(() => { const controller = new AbortController(); void load(controller.signal); return () => controller.abort(); }, [load]);
-  const groups = useMemo(() => rows.filter(row=>row.section!=='homepage_features'&&!isHomepageKey(row.content_key)&&isPreviousHomepageKey(row.content_key)===archive).filter(row => (!sectionFilter || row.section === sectionFilter)).filter(row => !search || [row.label,row.headline,row.body,row.content_key].some(value => value?.toLowerCase().includes(search.toLowerCase()))).reduce<Record<string,AwardSiteContent[]>>((acc,row) => { (acc[row.section] ||= []).push(row); return acc; }, {}), [rows,search,sectionFilter,archive]);
+  const groups = useMemo(() => rows.filter(row=>!['homepage_features','homepage_order'].includes(row.section)&&!isHomepageKey(row.content_key)&&isPreviousHomepageKey(row.content_key)===archive).filter(row => (!sectionFilter || row.section === sectionFilter)).filter(row => !search || [row.label,row.headline,row.body,row.content_key].some(value => value?.toLowerCase().includes(search.toLowerCase()))).reduce<Record<string,AwardSiteContent[]>>((acc,row) => { (acc[row.section] ||= []).push(row); return acc; }, {}), [rows,search,sectionFilter,archive]);
   const oldSection=params.get('section');
   if(['light_home','light_principles','homepage_images','homepage_current'].includes(oldSection||''))return <Navigate to={`/admin/content/homepage${oldSection==='light_principles'?'?entry=light_question_offer':oldSection==='homepage_images'?'?entry=light_home_image_institute_introduction':''}`} replace/>;
   if(homepageEntryMap.has(params.get('search')||''))return <Navigate to={`/admin/content/homepage?entry=${params.get('search')}`} replace/>;

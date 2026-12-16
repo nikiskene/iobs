@@ -24,6 +24,7 @@ export function HomepageEntryPreview({entry,row}:{entry:HomeEntry;row:AwardSiteC
  :entry.kind==='heading'?<HomeHeadingView row={row} alternate/>
  :entry.kind==='principle'?<article className="b1-reading"><HomePrincipleSummary row={row} index={principles.findIndex(p=>row.content_key===`light_question_${p.name.toLowerCase()}`)}/></article>
  :entry.kind==='reading'?<article className="b1-reading"><p className="b1-eyebrow">{row.label}</p><h3>{row.headline}</h3>{row.subheadline&&<p className="b1-panel-lead">{row.subheadline}</p>}<HomeMarkdown text={row.body}/></article>
+ :entry.kind==='milestone'?<article className="b1-reading"><p className="b1-eyebrow">{row.label} · {row.subheadline}</p><h3>{row.headline}</h3><p>{row.body}</p></article>
  :entry.kind==='ray'?<article className="b1-reading"><p className="b1-eyebrow">{row.label}</p><h3>{row.label}</h3><p className="b1-panel-lead">{row.headline}</p><p>{row.subheadline}</p><HomeMarkdown text={row.body}/></article>
  :entry.kind==='image'?<figure>{(row.media_url?.startsWith('blob:')||safeWebUrl(row.media_url||''))?<img src={row.media_url!} alt={row.subheadline||''}/>:<p className="home-cms-empty-image">No image uploaded. This space is hidden on the homepage.</p>}{row.body&&<figcaption>{row.body}</figcaption>}</figure>
  :entry.kind==='action'?<div className="home-cms-action-preview"><span>{row.headline} ↗</span><small>{row.subheadline}</small></div>

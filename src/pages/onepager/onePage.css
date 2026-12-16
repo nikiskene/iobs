@@ -120,3 +120,4 @@
 @media screen and (max-height:600px){.op-proof-stage{height:38px}.op-proof-caption{display:none}.onepage{padding-top:3px}.op-body{gap:6px}.op-proofs{padding:5px 0}}
 @media screen and (min-width:600px) and (max-height:600px){.onepage h2,.op-chapters h2{font-size:22px;margin:3px 0 6px}.op-rays li{font-size:10px;line-height:1.25}.op-rays{gap:3px}.op-chapter-actions>a{min-height:22px;padding:3px 0}.op-chapter-actions strong{font-size:10px}.op-chapter-actions{margin-top:5px}.op-principles li{padding:2px 0}.op-principle-name{font-size:10px}.op-body{padding:4px 0}.op-timeline{padding:0}}
 @media screen and (min-width:600px) and (max-height:450px){.op-opening h1{margin:0}}
+@media screen and (min-width:761px) and (min-height:851px) and (max-height:950px){.op-body{padding-block:7px}}

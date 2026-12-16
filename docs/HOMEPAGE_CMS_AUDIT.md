@@ -151,3 +151,14 @@ Section labels and main headings now share the hero gutter. Institute cards are 
 BEAU and profile sections are removed from the homepage; their routes and data remain intact. Navigation is an explicit seven-item list, with acknowledgement and BEAU linking to standalone pages. The logo strip owns the sole profile trigger, reusing the existing permission-aware account subnavigation. Founding partner logos use the existing homepage_sections records and founding role, excluding other partner roles. Removed homepage fields are archived, not deleted. All new content and image slots save using the existing CMS and Storage permissions; SQL remains manual and is not required for normal CMS saves.
 
 The existing live About title still requires the manual content update in 20261216153000_compact_homepage_titles.sql. The authenticated Safari CMS session remained at Loading administration, so no UI title save was claimed. The SQL changes only the previous default short labels; the stored long body and custom wording remain untouched. No SQL was executed. New Team, image and invitation blocks are available immediately through registry defaults and persist normally on Save.
+
+
+## Homepage experience update · 16 December 2026
+
+The canonical homepage now presents the approved narrative, four visible Institute readings, recognition, a Festival poster and programme, planned milestones, alternating collection introductions, YourOS, a closing invitation and the existing partner groups. Long readings and collection pages remain intact.
+
+- The Festival is explicitly planned for September 2027 at Dubai World Trade Centre. Three CMS programme records cover the exhibition, show and exclusive awards gala. Both original logo artworks have independent image upload, alt text and credit fields.
+- Six milestone records expose year, title, status, full details, visibility and numeric position. The homepage and `/1p` read the same records; the introduction is shared too. CMS mini previews and private actual-page previews remain available.
+- Section ordering uses `experience_order_*` records in the existing content table. The new narrative order is the default until an editor saves an order. Existing saved heading copy is not overwritten. Internal ordering records are excluded from the generic text editor. No schema change or production SQL execution is required.
+- Optional manual seed: `supabase/migrations/20261215160000_current_homepage_cms.sql`. It only inserts missing keys and preserves existing text and visibility. Normal CMS saves create new records as needed.
+- All 228 editable fields across 85 registered blocks have rendered consumers. Browser checks cover draft previews, failed saves, upload staging, publication, section order, shared milestone edits, featured media and responsive layouts. The onepager retains a one-screen layout at ten tested sizes and a single white A4 portrait print page.

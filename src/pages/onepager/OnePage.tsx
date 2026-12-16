@@ -5,6 +5,8 @@ import './onePage.css';
 import {useFeaturedHomepageMedia,type FeaturedHomepageKind} from '../../hooks/useFeaturedHomepageMedia';
 import ResponsivePublicImage from '../../components/ResponsivePublicImage';
 import voiceFrame from '../../assets/voices-frame.png';
+import {useHomepageContent} from '../../components/homepage/HomepageBlocks';
+import {useBeautifulSuccessMilestones} from '../../hooks/useBeautifulSuccessMilestones';
 import InstituteLogo from '../../components/InstituteLogo';
 
 const principles = [
@@ -24,14 +26,15 @@ const chapters = [
   ['Transform', 'Help successes become Beautiful Successes through consulting.', '/contact'],
   ['Amplify', 'Be loud about Beautiful Success as the new territory of humanity.', '/chapters'],
 ];
-const introduction='What we celebrate shapes the world we build. The Institute of Beautiful Success exists to expand what we call success: achievement that creates prosperity while helping people, communities and the living world thrive. Our ambition is simple: the more successful something becomes, the better it should be for humans and non-humans alike. We want to make that ambition visible, actionable and measurable—by acknowledging examples, celebrating them through an award and festival, opening chapters around the world, and developing a shared measure of their contribution. Explore the principles behind Beautiful Success, the people who can achieve it, and how you can help shape this new territory for humanity.';
-const timeline=[{year:'2027',title:'Introduce Beautiful Success',items:['Acknowledge the first 10 Beautiful Successes.','Open the call for entries for the September award.','Bring people together at the Beautiful Success Festival in Dubai: three days of exposition, show and award gala.','Open chapters worldwide to discover contributions and grow the movement locally.']},{year:'2028',title:'Make progress measurable',text:'Introduce the Beautiful Success Score, developed in partnership with the Global Footprint Network. The proposed measure tracks an organization’s ecological overshoot, expressed in minutes, and its change from one year to the next—making progress toward Beautiful Success visible.'}];
 function FeaturedProof({kind,label,href}:{kind:FeaturedHomepageKind;label:string;href:string}){
  const media=useFeaturedHomepageMedia(kind);if(!media)return null;
  return <Link className={`op-proof op-proof-${kind}`} to={href} data-featured-id={media.id}><div className="op-proof-stage"><div className="op-proof-image"><ResponsivePublicImage src={media.url} alt={media.name} sizes="(max-width:760px) 30vw, 350px"/>{media.frame&&<img className="op-proof-frame" src={voiceFrame} alt=""/>}</div></div><span className="op-proof-caption"><span>{label}</span><strong>{media.name}</strong><ArrowUpRight size={12}/></span></Link>;
 }
-function TimelineContent({index}:{index:number}){const item=timeline[index];return <>{item.items?<ul>{item.items.map(text=><li key={text}>{text}</li>)}</ul>:<p>{item.text}</p>}</>;}
+function TimelineContent({year}:{year:string}){const rows=useBeautifulSuccessMilestones().filter(row=>row.label===year);return <ul>{rows.map(row=><li key={row.content_key}>{row.body}</li>)}</ul>;}
 export default function OnePage() {
+  const introduction=useHomepageContent()('light_home_manifesto').body||'';
+  const milestones=useBeautifulSuccessMilestones();
+  const timeline=[...new Set(milestones.map(row=>row.label||'Planned'))].map(year=>({year,title:year==='2027'?'Introduce Beautiful Success':year==='2028'?'Make progress measurable':milestones.find(row=>row.label===year)?.headline||'Our next steps'}));
   const [reading,setReading]=useState<number|null>(null);const dialog=useRef<HTMLDialogElement>(null);
   useEffect(()=>{if(reading!==null)dialog.current?.showModal();else dialog.current?.close();},[reading]);
   useEffect(() => {
@@ -63,8 +66,8 @@ export default function OnePage() {
 
       <section className="op-chapters" aria-labelledby="op-chapters-title"><p className="op-label">03 / The Chapters</p><h2 id="op-chapters-title"><span className="op-seed">Don’t grow a seed.<br /></span><em>Plant an acre.</em></h2><p className="op-chapter-intro">Beautiful Success can grow and take shape from every corner of the world.<span className="op-detail"> This is not a Eurocentric vision of a new world. This is humanity redefining its territory.</span></p><div className="op-chapter-actions">{chapters.map(([name, copy, href]) => <Link key={name} to={href}><span><strong>{name}</strong><span className="op-action-copy">{copy}</span></span><ArrowUpRight size={15} /></Link>)}</div><p className="op-snowflake op-detail">“No snowflake in an avalanche ever feels responsible.”</p></section>
     </div>
-    <section className="op-timeline" aria-label="What we want to achieve">{timeline.map((item,index)=><article key={item.year}><div className="op-timeline-heading"><span>{item.year}</span><h2>{item.title}</h2><button className="op-read" aria-label={`Read the ${item.year} plan`} onClick={()=>setReading(index)}>Read more <ArrowUpRight size={12}/></button></div><div className="op-timeline-copy"><TimelineContent index={index}/></div></article>)}</section>
-    <dialog ref={dialog} className="op-dialog" aria-labelledby="op-reading-title" onCancel={()=>setReading(null)} onClose={()=>setReading(null)} onClick={event=>{if(event.target===event.currentTarget)setReading(null);}}><button className="op-dialog-close" onClick={()=>setReading(null)} aria-label="Close reading">Close ×</button><h2 id="op-reading-title">{reading===-1?'A new territory for humanity.':reading!==null?`${timeline[reading].year} · ${timeline[reading].title}`:''}</h2>{reading===-1?<p>{introduction}</p>:reading!==null&&<TimelineContent index={reading}/>}</dialog>
+    <section className="op-timeline" aria-label="What we want to achieve">{timeline.map((item,index)=><article key={item.year}><div className="op-timeline-heading"><span>{item.year}</span><h2>{item.title}</h2><button className="op-read" aria-label={`Read the ${item.year} plan`} onClick={()=>setReading(index)}>Read more <ArrowUpRight size={12}/></button></div><div className="op-timeline-copy"><TimelineContent year={item.year}/></div></article>)}</section>
+    <dialog ref={dialog} className="op-dialog" aria-labelledby="op-reading-title" onCancel={()=>setReading(null)} onClose={()=>setReading(null)} onClick={event=>{if(event.target===event.currentTarget)setReading(null);}}><button className="op-dialog-close" onClick={()=>setReading(null)} aria-label="Close reading">Close ×</button><h2 id="op-reading-title">{reading===-1?'A new territory for humanity.':reading!==null?`${timeline[reading]?.year||''} · ${timeline[reading]?.title||''}`:''}</h2>{reading===-1?<p>{introduction}</p>:reading!==null&&<TimelineContent year={timeline[reading]?.year||''}/>}</dialog>
     <footer className="op-footer"><span className="op-footer-note">One idea. Every scale. Everywhere.</span><Link to="/chapters" className="op-invitation">Explore the Chapters <ArrowUpRight size={15} /></Link><a className="op-address" href="https://iobs.cc/1p">iobs.cc/1p</a></footer>
   </main>;
 }

@@ -1,27 +1,20 @@
-import { Children, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowDown, ArrowLeft, ArrowRight, Pause, Play } from 'lucide-react';
+import { ArrowDown, Pause, Play } from 'lucide-react';
 import InstituteLogo from '../../components/InstituteLogo';
 import { safeWebUrl } from '../../lib/acknowledgements';
-import { homeSections } from '../../content/homepageSchema';
+import { homeSections, homeSectionOrder } from '../../content/homepageSchema';
 import {useAwardSiteContent} from '../../providers/AwardSiteContentProvider';
 import {homepageEntryMap} from '../../content/homepageSchema';
 import { HomeAction, HomeHeading, HomeMarkdown, HomeTitle, useHomepageContent } from '../../components/homepage/HomepageBlocks';
 import './scrollPreview.css';
+import './experienceHome.css';
+import {ExperienceFestival,ExperienceMilestones} from '../../components/homepage/ExperienceFestival';
 import HomepageImage from './HomepageImage';
 import HomepageAccount from '../../components/homepage/HomepageAccount';
 import HomepagePartners from '../../components/homepage/HomepagePartners';
 import {useNominationMode} from '../../providers/NominationModeProvider';
 function More({label='Read more',children}:{label?:string;children:ReactNode}){return <details className="b1-more"><summary>{label}<span aria-hidden="true">+</span></summary><div className="b1-more-content">{children}</div></details>;}
-function Rail({id,labels,children}:{id:string;labels:string[];children:ReactNode}){
- const track=useRef<HTMLDivElement>(null),[active,setActive]=useState(0),[overview,setOverview]=useState(false);const panels=Children.toArray(children);
- useEffect(()=>{Array.from(track.current?.children||[]).forEach((panel,i)=>{if(i!==active)panel.querySelectorAll<HTMLDetailsElement>('details[open]').forEach(detail=>{detail.open=false;});});},[active]);
- function go(index:number){const el=track.current;const child=el?.children[index] as HTMLElement|undefined;if(el&&child)el.scrollTo({left:child.offsetLeft-el.offsetLeft,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
- function update(){const el=track.current;if(!el)return;let nearest=0,distance=Infinity;Array.from(el.children).forEach((child,i)=>{const d=Math.abs((child as HTMLElement).offsetLeft-el.offsetLeft-el.scrollLeft);if(d<distance){nearest=i;distance=d;}});setActive(nearest);}
- return <div className="b1-rail"><div className="b1-rail-tools"><p aria-live="polite" aria-atomic="true"><strong>{labels[active]||'Collection'}</strong><span>{panels.length?`${String(active+1).padStart(2,'0')} / ${String(panels.length).padStart(2,'0')}`:'0 items'}</span></p><div>{labels.length>7&&<button type="button" aria-expanded={overview} aria-controls={`${id}-index`} onClick={()=>setOverview(v=>!v)}>{overview?'Close index':'View all'}</button>}<button type="button" aria-label={`Previous ${id} panel`} disabled={active===0} onClick={()=>go(active-1)}><ArrowLeft size={18}/></button><button type="button" aria-label={`Next ${id} panel`} disabled={active>=panels.length-1} onClick={()=>go(active+1)}><ArrowRight size={18}/></button></div></div>
- {(labels.length<=7||overview)&&<nav id={`${id}-index`} className={`b1-panel-index ${overview?'b1-index-expanded':''}`} aria-label={`Choose ${id} panel`}>{labels.map((label,i)=><button type="button" key={`${label}-${i}`} aria-current={active===i?'true':undefined} onClick={()=>{go(i);setOverview(false);}}>{label}</button>)}</nav>}
- <div ref={track} id={`${id}-panels`} className="b1-track" role="region" aria-label={`${id} · browse sideways`} tabIndex={0} onScroll={update} onKeyDown={e=>{if(e.target!==e.currentTarget)return;if(e.key==='ArrowRight'){e.preventDefault();go(Math.min(active+1,panels.length-1));}if(e.key==='ArrowLeft'){e.preventDefault();go(Math.max(0,active-1));}}}>{panels.map((panel,i)=><div className="b1-panel" key={labels[i]||i} role="group" aria-roledescription="slide" aria-label={`${i+1} of ${panels.length}: ${labels[i]}`}>{panel}</div>)}</div></div>;
-}
 function Ocean(){const row=useHomepageContent()('light_hero');const poster=safeWebUrl(row.media_path||'')||'/quiet/ocean-poster.jpg';const source=safeWebUrl(row.media_url||'')||'/quiet/ocean.mp4';const film=useRef<HTMLVideoElement>(null),[paused,setPaused]=useState(false),[reduced,setReduced]=useState(false),[failed,setFailed]=useState(false);
  useEffect(()=>{const q=window.matchMedia('(prefers-reduced-motion: reduce)');const change=()=>setReduced(q.matches);change();q.addEventListener('change',change);return()=>q.removeEventListener('change',change);},[]);
  useEffect(()=>{const update=()=>{if(document.hidden||paused||reduced)film.current?.pause();else void film.current?.play().catch(()=>setPaused(true));};update();document.addEventListener('visibilitychange',update);return()=>document.removeEventListener('visibilitychange',update);},[paused,reduced]);
@@ -30,7 +23,7 @@ function Ocean(){const row=useHomepageContent()('light_hero');const poster=safeW
 }
 export default function ScrollPreviewPage(){
  const get=useHomepageContent();
- const {previewKey}=useAwardSiteContent();
+ const {previewKey,get:storedContent}=useAwardSiteContent();
  useEffect(()=>{
    if(!previewKey)return;const frame=requestAnimationFrame(()=>requestAnimationFrame(()=>{
     const entry=homepageEntryMap.get(previewKey);const target=document.querySelector<HTMLElement>(`[data-cms-key="${previewKey}"]`)||document.getElementById(entry?.anchor||'');if(!target)return;
@@ -56,13 +49,16 @@ export default function ScrollPreviewPage(){
   if(window.location.hash)start(decodeURIComponent(window.location.hash.slice(1)));
   return()=>{observer.disconnect();cancelAnimationFrame(frame);document.removeEventListener('click',click);window.removeEventListener('wheel',cancel);window.removeEventListener('touchstart',cancel);window.removeEventListener('keydown',cancel);};
  },[]);
- const sections=[...homeSections].filter(([,key])=>get(key).is_active).sort((a,b)=>get(a[1]).display_order-get(b[1]).display_order);
+ const sections=[...homeSections].filter(([,key])=>get(key).is_active).sort((a,b)=>homeSectionOrder(a[1],storedContent)-homeSectionOrder(b[1],storedContent));
  const institute=['introduction','approach','team','invitation'].filter(id=>get(`light_home_institute_${id}`).is_active);
  const renderSection=(id:string)=>{
   switch(id){
-   case 'institute':return <Rail id="Institute" labels={institute.map(id=>get(`light_home_institute_${id}`).label||'')}>
-    {institute.map((id,i)=>{const row=get(`light_home_institute_${id}`);return <article className="b1-reading b1-institute-card" key={id} data-cms-key={row.content_key}><div className="b1-institute-card-copy"><p className="b1-eyebrow">0{i+1} / {get('light_home_institute').label}</p><h3>{row.headline}</h3><p className="b1-panel-lead">{row.subheadline}</p><More><HomeMarkdown text={row.body}/>{id==='invitation'&&<HomeMarkdown text={get('light_home_institute_chapters').body}/>}<div className="b1-actions">{id==='invitation'?<>{mode==='award'?<HomeAction id="institute_submission"/>:<HomeAction id="institute_acknowledgements"/>}<HomeAction id="institute_chapters"/></>:<HomeAction id={id==='approach'?'institute_principles':id==='team'?'institute_team':'institute_practice'}/>}</div></More></div><HomepageImage slot={`institute_${id}`}/></article>;})}
-   </Rail>;
+   case 'institute':return <><div className="e-manifesto" data-cms-key="light_home_manifesto"><HomeMarkdown text={get('light_home_manifesto').body}/><HomeAction id="festival_discover"/></div><div className="e-institute-index">
+    {institute.map((id,i)=>{const row=get(`light_home_institute_${id}`);return <article className="e-institute-item" key={id} data-cms-key={row.content_key}><span className="e-index-number">0{i+1}<span>{row.label}</span></span><div><HomepageImage slot={`institute_${id}`}/><h3>{row.headline}</h3><p className="b1-panel-lead">{row.subheadline}</p><More><HomeMarkdown text={row.body}/>{id==='invitation'&&<div data-cms-key="light_home_institute_chapters"><HomeMarkdown text={get('light_home_institute_chapters').body}/></div>}<div className="b1-actions">{id==='invitation'?<>{mode==='award'?<HomeAction id="institute_submission"/>:<HomeAction id="institute_acknowledgements"/>}<HomeAction id="institute_chapters"/></>:<HomeAction id={id==='approach'?'institute_principles':id==='team'?'institute_team':'institute_practice'}/>}</div></More></div></article>;})}
+   </div></>;
+   case 'festival':return <ExperienceFestival/>;
+   case 'milestones':return <ExperienceMilestones/>;
+   case 'invitation':return <HomeAction id="closing" className="e-closing-link"/>;
    case 'acknowledgements':
    case 'chapters':
    case 'voices':return null;
@@ -73,11 +69,11 @@ export default function ScrollPreviewPage(){
    default:return null;
   }
  };
- return <div className="b1-site" data-cms-preview={previewKey?'true':undefined}><a className="b1-skip" href="#institute">Skip to the Institute</a>
+ return <div className="b1-site experience-home" data-cms-preview={previewKey?'true':undefined}><a className="b1-skip" href="#institute">Skip to the Institute</a>
   <header className="b1-header"><Link to="/" aria-label="IOBS · Back to the ocean"><InstituteLogo tone="positive"/></Link><span data-cms-key="light_home_header">{get('light_home_header').headline}</span><HomepageAccount/></header>
   <nav className="b1-navigation" aria-label="Explore the Institute">{['institute','principles','chapters','voices','youros'].map(id=><a key={id} data-cms-key={`light_home_nav_${id}`} href={`#${id}`} aria-current={activeSection===id?'location':undefined}>{get(`light_home_nav_${id}`).headline}</a>)}<Link data-cms-key="light_home_nav_acknowledgement" to="/acknowledgement">{get('light_home_nav_acknowledgement').headline}</Link><Link data-cms-key="light_home_nav_beau" to="/beau">{get('light_home_nav_beau').headline}</Link></nav>
   <main><Ocean/>{sections.map(([id,slot],index)=><section key={id} id={id} className={`b1-section b1-${id}-section`}>
-   {id!=='partners'&&<HomeHeading slot={slot} number={String(index+1).padStart(2,'0')}/>}{renderSection(id)}
+   {!['partners','festival','milestones'].includes(id)&&<HomeHeading slot={slot} number={String(index+1).padStart(2,'0')}/>}{renderSection(id)}
   </section>)}</main>
   <footer id="footer" className="b1-footer"><InstituteLogo tone="positive"/>{get('light_footer').is_active&&<p data-cms-key="light_footer" className="b1-multiline">{get('light_footer').headline}</p>}<div>{['onepage','partners','contact','legal','top'].map(id=><HomeAction key={id} id={id}/>)}</div><small>© {new Date().getFullYear()} {get('light_footer').label}</small></footer>
  </div>;

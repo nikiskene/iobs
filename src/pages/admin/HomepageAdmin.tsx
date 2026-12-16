@@ -3,7 +3,7 @@ import {useUnsavedCmsChanges} from '../../hooks/useUnsavedCmsChanges';
 import {useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {Link,useSearchParams} from 'react-router-dom';
 import {ArrowDown,ArrowUp,ExternalLink,Save} from 'lucide-react';
-import {homepageEntries,homepageEntryMap,homeSections,type HomeEntry,type HomeField} from '../../content/homepageSchema';
+import {homepageEntries,homepageEntryMap,homeSections,homeOrderKey,homeSectionOrder,type HomeEntry,type HomeField} from '../../content/homepageSchema';
 import {HomepageEntryPreview,safeHomeDestination} from '../../components/homepage/HomepageBlocks';
 import {type AwardSiteContent} from '../../providers/AwardSiteContentProvider';
 import {supabase} from '../../lib/supabase';
@@ -40,6 +40,7 @@ export default function HomepageAdmin(){
   setBusy(true);setError('');setNotice('');
   try{
    let payload:AwardSiteContent={content_key:entry.key,locale:'en',section:entry.row.section,label:draft.label,headline:draft.headline,subheadline:draft.subheadline,body:draft.body,media_url:draft.media_url,media_path:draft.media_path,display_order:draft.display_order,is_active:draft.is_active};
+   if(entry.kind==='milestone'&&(!/^\d{4}$/.test(payload.label||'')||!Number.isInteger(payload.display_order)))throw new Error('Use a four-digit year and a whole-number display position.');
    if(entry.kind==='action'&&!safeHomeDestination(payload.subheadline))throw new Error('Use a relative page path, an anchor, or an http/https destination.');
    if(entry.kind==='hero'&&[payload.media_url,payload.media_path].some(url=>url&&!/^https:\/\//i.test(url)))throw new Error('Use HTTPS URLs for the film and poster.');
    if(file){
@@ -54,10 +55,11 @@ export default function HomepageAdmin(){
   }catch(error){setError(error instanceof Error?error.message:'The change could not be saved.');setNotice('');}finally{setBusy(false);}
  }
  async function move(direction:number){
-  const ordered=[...homeSections].sort((a,b)=>(stored.get(a[1])||homepageEntryMap.get(a[1])!.row).display_order-(stored.get(b[1])||homepageEntryMap.get(b[1])!.row).display_order);
+  const ordered=[...homeSections].sort((a,b)=>homeSectionOrder(a[1],key=>stored.get(key))-homeSectionOrder(b[1],key=>stored.get(key)));
   const position=ordered.findIndex(([,key])=>key===entry.key),next=ordered[position+direction];if(!next||dirty||busy)return;
-  const other=stored.get(next[1])||homepageEntryMap.get(next[1])!.row;const first={...published,display_order:other.display_order},second={...other,display_order:published.display_order};delete first.id;delete second.id;
-  setBusy(true);const {error}=await supabase.from('award_site_content').upsert([first,second],{onConflict:'content_key,locale'});setBusy(false);if(error){setError(error.message);return;}setStored(current=>new Map(current).set(first.content_key,first).set(second.content_key,second));notifyCmsUpdate();setNotice('Section order saved.');
+  const keys=ordered.map(([,key])=>key);[keys[position],keys[position+direction]]=[keys[position+direction],keys[position]];
+  const rows=keys.map((key,index)=>({...homepageEntryMap.get(key)!.row,content_key:homeOrderKey(key),section:'homepage_order',label:null,headline:null,subheadline:null,body:null,media_url:null,media_path:null,display_order:index*10}));
+  setBusy(true);setError('');const {error}=await supabase.from('award_site_content').upsert(rows,{onConflict:'content_key,locale'});setBusy(false);if(error){setError(error.message);return;}setStored(current=>{const updated=new Map(current);rows.forEach(row=>updated.set(row.content_key,row));return updated;});notifyCmsUpdate();setNotice('Section order saved.');
  }
  const visible=homepageEntries.filter(item=>(!filter||item.group===filter)&&(!search||[item.title,snippet(stored.get(item.key)||item.row)].join(' ').toLowerCase().includes(search.toLowerCase())));
  return <div className="home-cms">
@@ -68,6 +70,7 @@ export default function HomepageAdmin(){
    <div className="home-cms-editor"><div className="home-cms-savebar"><div><h2>{entry.title}</h2><span>{dirty?'Unsaved changes':'Published content'} · English</span></div><button disabled={busy||!dirty} onClick={()=>void save()}><Save size={16}/>{busy?'Saving…':'Save changes'}</button></div>
     {error&&<p className="home-cms-error" role="alert">{error}</p>}{notice&&<p className="home-cms-notice" role="status">{notice}</p>}
     <div className="home-cms-fields">{Object.entries(entry.fields).map(([field,label])=>entry.kind==='image'&&field==='media_url'?<div key={field} className="home-cms-photo-fields"><label>Upload a photo<input aria-label="Upload homepage photo" type="file" accept="image/jpeg,image/png,image/webp,image/avif" disabled={busy} onChange={event=>{const photo=event.target.files?.[0];if(photo){setFile(photo);setDirty(true);setNotice('Photo selected. Save changes to publish it.');}}}/></label><p>JPG, PNG, WebP or AVIF, up to 12 MB. The full composition is preserved.</p><label>Or use an image URL<input aria-label="Homepage image URL" value={draft.media_url===null&&entry.key==='light_home_image_principles'?principlesCube:draft.media_url||''} onChange={event=>{setFile(null);set('media_url',event.target.value);}}/></label>{(draft.media_url||file)&&<button type="button" className="home-cms-text-button" onClick={()=>{setFile(null);set('media_url','');setDraft(current=>({...current,media_path:null}));}}>Remove photo from this block</button>}</div>:<label key={field}>{label}{field==='body'&&entry.kind==='reading'&&<small>Full text retained. Use ## for section headings and blank lines for paragraphs.</small>}{['body','headline','subheadline'].includes(field)&&entry.kind!=='action'?<textarea aria-label={label} disabled={busy} rows={field==='body'?(entry.kind==='reading'?18:5):2} value={draft[field as HomeField]||''} onChange={event=>set(field as HomeField,event.target.value)}/>:<input aria-label={label} disabled={busy} value={draft[field as HomeField]||''} onChange={event=>set(field as HomeField,event.target.value)}/>}</label>)}
+     {entry.kind==='milestone'&&<label>Display position<input aria-label="Display position" type="number" disabled={busy} value={draft.display_order} onChange={event=>{setDraft(current=>({...current,display_order:Number(event.target.value)}));setDirty(true);}}/><small>Lower numbers appear first. Shared with the onepager.</small></label>}
      {entry.kind!=='copy'&&<label className="home-cms-visible"><input type="checkbox" checked={draft.is_active} disabled={busy} onChange={event=>{setDraft(current=>({...current,is_active:event.target.checked}));setDirty(true);}}/> {entry.kind==='footer'?'Show footer statement':principlesPage?'Visible on the Principles page':'Visible on the homepage'}</label>}
      {homeSections.some(([,key])=>key===entry.key)&&<div className="home-cms-order"><span>Section order</span><button disabled={busy||dirty} onClick={()=>void move(-1)}><ArrowUp size={15}/>Move up</button><button disabled={busy||dirty} onClick={()=>void move(1)}><ArrowDown size={15}/>Move down</button></div>}
     </div>

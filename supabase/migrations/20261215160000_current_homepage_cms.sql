@@ -43,6 +43,32 @@ from jsonb_to_recordset($iobs_home$[
     "is_active": true
   },
   {
+    "content_key": "light_home_festival",
+    "locale": "en",
+    "section": "homepage_current",
+    "label": "The Festival",
+    "headline": "Three days.\nA new way to celebrate.",
+    "subheadline": null,
+    "body": "Dubai World Trade Centre · September 2027",
+    "media_url": null,
+    "media_path": null,
+    "display_order": 4003,
+    "is_active": true
+  },
+  {
+    "content_key": "light_home_milestones",
+    "locale": "en",
+    "section": "homepage_current",
+    "label": "What comes next",
+    "headline": "A beginning.\nA growing movement.",
+    "subheadline": null,
+    "body": "Our planned milestones. A shared ambition, taking shape.",
+    "media_url": null,
+    "media_path": null,
+    "display_order": 4004,
+    "is_active": true
+  },
+  {
     "content_key": "light_principles",
     "locale": "en",
     "section": "homepage_current",
@@ -52,7 +78,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": "Five ways to consider what success makes possible. Choose one. Give it your attention.",
     "media_url": null,
     "media_path": null,
-    "display_order": 4003,
+    "display_order": 4005,
     "is_active": true
   },
   {
@@ -65,7 +91,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": "Scale is not score. A different perspective can begin close to home.",
     "media_url": null,
     "media_path": null,
-    "display_order": 4004,
+    "display_order": 4006,
     "is_active": true
   },
   {
@@ -78,7 +104,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": "Different places. Shared questions. Explore the Institute around the world.",
     "media_url": null,
     "media_path": null,
-    "display_order": 4005,
+    "display_order": 4007,
     "is_active": true
   },
   {
@@ -91,7 +117,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": "What is your definition of Beautiful Success? Different lives. In their own words.",
     "media_url": null,
     "media_path": null,
-    "display_order": 4006,
+    "display_order": 4008,
     "is_active": true
   },
   {
@@ -104,7 +130,20 @@ from jsonb_to_recordset($iobs_home$[
     "body": "Four questions. Three possible identities. A place to begin with yourself.",
     "media_url": null,
     "media_path": null,
-    "display_order": 4007,
+    "display_order": 4009,
+    "is_active": true
+  },
+  {
+    "content_key": "light_home_invitation",
+    "locale": "en",
+    "section": "homepage_current",
+    "label": "An invitation",
+    "headline": "Help shape\nBeautiful Success.",
+    "subheadline": null,
+    "body": "A contribution to recognise. A chapter to open. A conversation that starts something.",
+    "media_url": null,
+    "media_path": null,
+    "display_order": 4010,
     "is_active": true
   },
   {
@@ -117,7 +156,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": "",
     "media_url": null,
     "media_path": null,
-    "display_order": 4008,
+    "display_order": 4011,
     "is_active": true
   },
   {
@@ -130,7 +169,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": "## What are we calling success?\n\nWe know how to recognize growth. More revenue. More influence. More attention. These are familiar signs of achievement. Yet they tell us surprisingly little about what an achievement does to the world around it.\n\nA company can grow while making life harder for the people it depends on. A person can become more visible without making anything more possible for anyone else. If we celebrate only the size of the result, we leave its consequences out of the picture.\n\n## A different measure\n\nThe Institute of Beautiful Success begins with a simple proposition: the more successful something becomes, the better the world should become. Success can be ambitious, commercially strong and personally rewarding. Its beauty lies in the value that grows beyond the person or organization achieving it.\n\nFor humans. For non-humans. For society. For the planet. For what comes after us. Looking through those different perspectives changes the questions we ask about an achievement, and sometimes changes what we choose to pursue.\n\n## What we celebrate shapes what comes next\n\nRecognition directs attention. The stories we put on a stage help define what people admire, what organizations aspire to and what the next generation considers worth doing. We want contributions that make life better to be easier to notice, understand and learn from.\n\nIOBS brings a shared language to that conversation: five principles for looking at a contribution, and seven rays for exploring its reach. A local act can matter profoundly. A global achievement deserves equally serious questions. Begin with something you have seen. Then ask what it made possible.",
     "media_url": null,
     "media_path": null,
-    "display_order": 4009,
+    "display_order": 4012,
     "is_active": true
   },
   {
@@ -143,7 +182,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": "## Look at the consequences\n\nBeautiful Success starts with what an achievement enables. Who benefits? What changes? What becomes possible that was not possible before? The answers may be found in a product, a decision, a relationship or an example that others choose to follow.\n\nIntent matters, but it does not tell the whole story. We also need to ask whose experience is missing, what costs have been passed to others and whether the contribution can continue. A beautiful story should be able to withstand a closer look.\n\n## Five principles. Five ways to look closer.\n\nOffer asks what you make possible for others. Create looks at the possibilities you bring into existence. Echo follows the choices your example influences. Momentum considers what your achievements set in motion. Legacy asks what remains valuable beyond your own involvement.\n\nThese principles are invitations to explore a contribution from different angles. A story may speak strongly to one principle and raise difficult questions under another. That tension is useful: it gives us something more honest to discuss than a single flattering label.\n\n## Seven rays. A wider field of view.\n\nThe rays move from Me to My community, My team, My company, My country, The whole world and Beyond our world. They help us notice both the people closest to a decision and the consequences furthest from view.\n\nScale is not score. A contribution does not become more beautiful simply because it reaches further. The principles ask about the quality of what changes; the rays ask where its consequences travel. Together they help us see an achievement with more care.",
     "media_url": null,
     "media_path": null,
-    "display_order": 4010,
+    "display_order": 4013,
     "is_active": true
   },
   {
@@ -156,7 +195,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": "## Begin with someone you have noticed\n\nPerhaps a company has changed what its industry considers possible. Perhaps an organization has quietly created opportunities that others now take for granted. There may be a contribution you keep returning to because of the people it helped, the example it set or the possibilities it opened.\n\nBring that story into view. An acknowledgement begins with attention: taking the time to describe what someone has made possible and why it matters. You do not need a polished campaign to start a thoughtful conversation.\n\n## Tell us what changed\n\nBe specific. What did the organization do? Who experienced the difference? Which of the five principles helps explain its contribution? First-hand experience, a concrete example or a source that others can examine makes a story more useful.\n\nYou can explore the existing acknowledgements before adding your own. They are community nominations: perspectives to consider and discuss, rather than a claim that every consequence has already been independently verified.\n\n## Help change what the world celebrates\n\nAn acknowledgement gives a contribution a place in a larger conversation. Someone else may recognize a possibility they had overlooked, find a question worth asking in their own work or see a standard they want to live up to.\n\nThat is the invitation at the heart of IOBS. Notice carefully. Share generously. Ask better questions. Help make the kinds of success we want to see more visible.",
     "media_url": null,
     "media_path": null,
-    "display_order": 4011,
+    "display_order": 4014,
     "is_active": true
   },
   {
@@ -169,7 +208,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": "Meet the founders, team, chapter heads and advisers shaping the Institute of Beautiful Success.",
     "media_url": null,
     "media_path": null,
-    "display_order": 4012,
+    "display_order": 4015,
     "is_active": true
   },
   {
@@ -182,7 +221,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": "Join a chapter near you, or help open a chapter where you live. Bring Beautiful Success into your community.",
     "media_url": null,
     "media_path": null,
-    "display_order": 4013,
+    "display_order": 4016,
     "is_active": true
   },
   {
@@ -195,7 +234,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": "What contribution begins with “What can I offer to the world?” rather than “What’s in it for me?” What do you give, share, or make possible for others?",
     "media_url": null,
     "media_path": null,
-    "display_order": 4014,
+    "display_order": 4017,
     "is_active": true
   },
   {
@@ -208,7 +247,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": "## What becomes possible for someone else?\n\nOffer begins with a shift in attention: from what an achievement brings you to what it enables for others. Your knowledge, time, access, resources or care can become a starting point for someone who could not have moved forward alone.\n\nThe contribution may be part of everyday work. A useful product, a fair opportunity or a generous introduction can open a door. The question is whether someone gains something meaningful through your success.\n\n## Look beyond the gesture\n\nA generous intention deserves a practical question: was it useful to the people receiving it? Listen to what they needed, what they could choose and what changed afterwards. Help that creates dependence or shifts a hidden cost onto someone else deserves another look.\n\nOffering well also means knowing what you can sustain. A contribution that respects the people making it has a better chance of continuing.\n\n## A few questions to sit with\n\n- Who gained a possibility they did not have before?\n- How do you know the contribution was useful to them?\n- What are you able to offer consistently?\n\n## Helping and well-being\n\nHui and colleagues · Psychological Bulletin · 2020\n\nA meta-analysis of 201 studies, involving 198,213 participants, found a modest positive association between prosociality and well-being (r = .13). Results varied considerably across studies.\n\nAn average association does not establish that helping causes happiness in every setting. This research concerns well-being; it does not measure Beautiful Success.\n\n[Read the study](https://pubmed.ncbi.nlm.nih.gov/32881540/)\n\nRelated evidence, not a validation of the five principles. Beautiful Success is the Institute’s framework for reflection and discussion.",
     "media_url": null,
     "media_path": null,
-    "display_order": 4015,
+    "display_order": 4018,
     "is_active": true
   },
   {
@@ -221,7 +260,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": "Protection is a basic human need. Where have you been able to direct resources towards creation instead of protecting ownership, exclusivity, or advantage?",
     "media_url": null,
     "media_path": null,
-    "display_order": 4016,
+    "display_order": 4019,
     "is_active": true
   },
   {
@@ -234,7 +273,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": "## An opening into a different future\n\nCreate asks what you bring into existence. It might be a new service, a way of learning, a relationship between unlikely collaborators or a possibility that people had stopped imagining. Originality matters most here when it changes what someone can do.\n\nAn achievement can protect what already exists and still leave room for something better. The useful question is where your attention goes: maintaining your position, or opening a future that others can take part in.\n\n## Make the possibility real\n\nAn idea becomes a contribution when people can use it, build on it or live differently because of it. Ask whose problem it addresses, who can access it and what it asks of the world in return.\n\nResources and rules shape what is possible. Sometimes a boundary focuses the work; sometimes it excludes the people or ideas that would make it valuable. Creating well involves noticing the difference.\n\n## A few questions to sit with\n\n- What can someone do now that they could not do before?\n- Who has access to the possibility you created?\n- What would you change if protecting your position were less important?\n\n## Creativity under constraints\n\nAcar, Tarakci & van Knippenberg · Journal of Management · 2019\n\nThis cross-disciplinary review finds a complex relationship between constraints and creativity. The kind of constraint, its intensity and its context can affect how people respond.\n\nIt does not support a blanket claim that removing every boundary improves creativity. It helps sharpen the question of which conditions enable creation.\n\n[Read the study](https://doi.org/10.1177/0149206318805832)\n\nRelated evidence, not a validation of the five principles. Beautiful Success is the Institute’s framework for reflection and discussion.",
     "media_url": null,
     "media_path": null,
-    "display_order": 4017,
+    "display_order": 4020,
     "is_active": true
   },
   {
@@ -247,7 +286,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": "Beyond your associations and network, how do you influence what other people or organizations say, believe, or do?",
     "media_url": null,
     "media_path": null,
-    "display_order": 4018,
+    "display_order": 4021,
     "is_active": true
   },
   {
@@ -260,7 +299,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": "## Your example enters someone else’s choices\n\nEcho follows a contribution beyond its first encounter. Someone sees a different standard, tries it in their own work and makes it visible to another person. A choice can travel further than the person who first made it.\n\nInfluence is easy to confuse with attention. Being widely seen tells us little about what anyone did afterwards. Echo asks about the decisions, habits and ambitions that changed because an example existed.\n\n## Notice what people carry forward\n\nLook for a practice someone adopted, a conversation that became possible or a decision that now seems worth making. The people influenced by a contribution may adapt it rather than repeat it exactly.\n\nThe responsibility travels too. What would happen if many others followed the same example? A contribution deserves attention when the pattern it encourages is one we would welcome more widely.\n\n## A few questions to sit with\n\n- Whose choices changed because this example existed?\n- What is being carried forward: an image, or a useful practice?\n- Would the world benefit if this became normal?\n\n## How cooperation can travel\n\nFowler & Christakis · PNAS · 2010\n\nIn a laboratory public-goods experiment, cooperative contributions influenced later contributions by other participants, including people indirectly connected through successive interactions.\n\nA controlled experiment shows a possible mechanism. It does not establish how far every real-world example will spread, or justify a universal impact multiplier.\n\n[Read the study](https://pubmed.ncbi.nlm.nih.gov/20212120/)\n\nRelated evidence, not a validation of the five principles. Beautiful Success is the Institute’s framework for reflection and discussion.",
     "media_url": null,
     "media_path": null,
-    "display_order": 4019,
+    "display_order": 4022,
     "is_active": true
   },
   {
@@ -273,7 +312,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": "How do you use your space, tools, knowledge, or other assets to make something possible that was not available before?",
     "media_url": null,
     "media_path": null,
-    "display_order": 4020,
+    "display_order": 4023,
     "is_active": true
   },
   {
@@ -286,7 +325,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": "## Turn achievement into a beginning\n\nSuccess gathers resources: knowledge, confidence, capital, access and trust. Momentum asks what happens when those resources become a starting point for the next possibility. What does an achievement set in motion beyond itself?\n\nA good introduction can lead to a collaboration. An opportunity can help someone develop the ability to create another. A successful organization can use its position to make a difficult change possible. The value is in the movement that follows.\n\n## Follow the next step\n\nActivity alone does not tell us whether anything is moving forward. Ask what changed after the first contribution, who could take the next step and which barriers remain. Look for actual opportunities people could use.\n\nMomentum becomes especially interesting when others gain the ability to act themselves. The contribution then becomes part of a continuing story, with more people able to shape what happens next.\n\n## A few questions to sit with\n\n- What did this achievement set in motion?\n- Who gained the ability to take the next step?\n- Which opportunity could you open with the resources you already have?\n\n## Exposure opens possibilities\n\nBell and colleagues · Quarterly Journal of Economics · 2019\n\nUsing linked patent and tax records for 1.2 million US inventors, the researchers examine how childhood exposure to innovation relates to becoming an inventor. Their findings highlight the importance of opportunity and environment.\n\nPatent-based invention is a specific outcome. The study does not demonstrate that every introduction or mentoring programme will produce innovation.\n\n[Read the study](https://opportunityinsights.org/wp-content/uploads/2018/10/inventors_paper_NBER_long.pdf)\n\nRelated evidence, not a validation of the five principles. Beautiful Success is the Institute’s framework for reflection and discussion.",
     "media_url": null,
     "media_path": null,
-    "display_order": 4021,
+    "display_order": 4024,
     "is_active": true
   },
   {
@@ -299,7 +338,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": "When you leave the room, what stays? What lasting difference have you made, and what could not simply be replaced by another similar offer?",
     "media_url": null,
     "media_path": null,
-    "display_order": 4022,
+    "display_order": 4025,
     "is_active": true
   },
   {
@@ -312,7 +351,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": "## What can continue without you?\n\nLegacy asks what remains useful when the original person, project or moment is no longer at the centre. It may be a capability someone now possesses, a healthier place, an institution people can rely on or a way of working that others can carry forward.\n\nThe question reaches beyond remembrance. Being remembered is different from leaving something that continues to serve. A contribution can endure quietly in the everyday possibilities of other people’s lives.\n\n## Give the contribution a future\n\nConsider who will look after it, who has the knowledge to continue it and whether the people affected can help shape it. A worthwhile beginning can become fragile when everything depends on one person remaining in charge.\n\nLegacy also asks us to consider what later generations inherit: the opportunities, obligations and environmental consequences. What looks successful in the present deserves to be considered over a longer horizon.\n\n## A few questions to sit with\n\n- What remains valuable when you step away?\n- Who has the ability and authority to carry it forward?\n- What will people after us inherit from this achievement?\n\n## Institutions that endure\n\nCox, Arnold & Villamayor Tomás · Ecology and Society · 2010\n\nA review of 91 studies examines design principles associated with robust community management of shared natural resources. It offers a concrete way to think about the institutions that support lasting stewardship.\n\nThe findings concern common-pool resource governance. They are not a universal formula for the longevity of a company, a personal legacy or the IOBS framework.\n\n[Read the study](https://ecologyandsociety.org/vol15/iss4/art38/)\n\nRelated evidence, not a validation of the five principles. Beautiful Success is the Institute’s framework for reflection and discussion.",
     "media_url": null,
     "media_path": null,
-    "display_order": 4023,
+    "display_order": 4026,
     "is_active": true
   },
   {
@@ -325,7 +364,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": "Your own life is part of the picture. Consider what your ambitions make possible for your health, relationships and sense of purpose.",
     "media_url": null,
     "media_path": null,
-    "display_order": 4024,
+    "display_order": 4027,
     "is_active": true
   },
   {
@@ -338,7 +377,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": "Think about the people who share your everyday world. A contribution can change what is possible in one place without needing to reach everywhere.",
     "media_url": null,
     "media_path": null,
-    "display_order": 4025,
+    "display_order": 4028,
     "is_active": true
   },
   {
@@ -351,7 +390,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": "Look at the people working alongside you. Whose capabilities grow through what you achieve together?",
     "media_url": null,
     "media_path": null,
-    "display_order": 4026,
+    "display_order": 4029,
     "is_active": true
   },
   {
@@ -364,7 +403,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": "Consider the organization as part of a larger world: its customers, suppliers, workers and the places it depends on.",
     "media_url": null,
     "media_path": null,
-    "display_order": 4027,
+    "display_order": 4030,
     "is_active": true
   },
   {
@@ -377,7 +416,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": "Look beyond an organization to the society around it. Who shares in the opportunities being created, and who is left out?",
     "media_url": null,
     "media_path": null,
-    "display_order": 4028,
+    "display_order": 4031,
     "is_active": true
   },
   {
@@ -390,7 +429,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": "Consider consequences across borders, for people and non-human life. Distance does not remove a consequence from the picture.",
     "media_url": null,
     "media_path": null,
-    "display_order": 4029,
+    "display_order": 4032,
     "is_active": true
   },
   {
@@ -403,7 +442,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": "Ambition can reach beyond Earth. Ask what responsibilities travel with it, and what future generations might inherit.",
     "media_url": null,
     "media_path": null,
-    "display_order": 4030,
+    "display_order": 4033,
     "is_active": true
   },
   {
@@ -416,7 +455,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": null,
     "media_url": null,
     "media_path": null,
-    "display_order": 4031,
+    "display_order": 4034,
     "is_active": true
   },
   {
@@ -429,7 +468,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": null,
     "media_url": null,
     "media_path": null,
-    "display_order": 4032,
+    "display_order": 4035,
     "is_active": true
   },
   {
@@ -442,7 +481,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": null,
     "media_url": null,
     "media_path": null,
-    "display_order": 4035,
+    "display_order": 4038,
     "is_active": true
   },
   {
@@ -455,7 +494,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": null,
     "media_url": null,
     "media_path": null,
-    "display_order": 4037,
+    "display_order": 4042,
     "is_active": true
   },
   {
@@ -468,7 +507,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": null,
     "media_url": null,
     "media_path": null,
-    "display_order": 4039,
+    "display_order": 4044,
     "is_active": true
   },
   {
@@ -481,7 +520,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": null,
     "media_url": null,
     "media_path": null,
-    "display_order": 4040,
+    "display_order": 4045,
     "is_active": true
   },
   {
@@ -494,7 +533,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": null,
     "media_url": null,
     "media_path": null,
-    "display_order": 4041,
+    "display_order": 4046,
     "is_active": true
   },
   {
@@ -507,7 +546,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": null,
     "media_url": null,
     "media_path": null,
-    "display_order": 4043,
+    "display_order": 4049,
     "is_active": true
   },
   {
@@ -520,7 +559,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": null,
     "media_url": null,
     "media_path": null,
-    "display_order": 4044,
+    "display_order": 4050,
     "is_active": true
   },
   {
@@ -533,7 +572,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": null,
     "media_url": null,
     "media_path": null,
-    "display_order": 4045,
+    "display_order": 4051,
     "is_active": true
   },
   {
@@ -546,7 +585,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": null,
     "media_url": null,
     "media_path": null,
-    "display_order": 4046,
+    "display_order": 4052,
     "is_active": true
   },
   {
@@ -559,7 +598,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": null,
     "media_url": null,
     "media_path": null,
-    "display_order": 4047,
+    "display_order": 4053,
     "is_active": true
   },
   {
@@ -572,7 +611,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": null,
     "media_url": null,
     "media_path": null,
-    "display_order": 4048,
+    "display_order": 4054,
     "is_active": true
   },
   {
@@ -585,7 +624,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": null,
     "media_url": null,
     "media_path": null,
-    "display_order": 4049,
+    "display_order": 4055,
     "is_active": true
   },
   {
@@ -598,7 +637,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": null,
     "media_url": null,
     "media_path": null,
-    "display_order": 4050,
+    "display_order": 4056,
     "is_active": true
   },
   {
@@ -611,7 +650,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": null,
     "media_url": null,
     "media_path": null,
-    "display_order": 4051,
+    "display_order": 4057,
     "is_active": true
   },
   {
@@ -624,7 +663,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": null,
     "media_url": null,
     "media_path": null,
-    "display_order": 4052,
+    "display_order": 4058,
     "is_active": true
   },
   {
@@ -637,7 +676,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": null,
     "media_url": null,
     "media_path": null,
-    "display_order": 4053,
+    "display_order": 4059,
     "is_active": true
   },
   {
@@ -650,7 +689,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": null,
     "media_url": null,
     "media_path": null,
-    "display_order": 4061,
+    "display_order": 4067,
     "is_active": true
   },
   {
@@ -663,7 +702,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": null,
     "media_url": null,
     "media_path": null,
-    "display_order": 4062,
+    "display_order": 4068,
     "is_active": true
   },
   {
@@ -676,7 +715,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": null,
     "media_url": null,
     "media_path": null,
-    "display_order": 4063,
+    "display_order": 4069,
     "is_active": true
   },
   {
@@ -689,7 +728,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": null,
     "media_url": null,
     "media_path": null,
-    "display_order": 4064,
+    "display_order": 4070,
     "is_active": true
   },
   {
@@ -702,7 +741,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": null,
     "media_url": null,
     "media_path": null,
-    "display_order": 4065,
+    "display_order": 4071,
     "is_active": true
   },
   {
@@ -715,7 +754,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": null,
     "media_url": null,
     "media_path": null,
-    "display_order": 4066,
+    "display_order": 4072,
     "is_active": true
   },
   {
@@ -728,7 +767,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": null,
     "media_url": null,
     "media_path": null,
-    "display_order": 4067,
+    "display_order": 4073,
     "is_active": true
   },
   {
@@ -832,7 +871,7 @@ from jsonb_to_recordset($iobs_home$[
     "body": null,
     "media_url": null,
     "media_path": null,
-    "display_order": 4081,
+    "display_order": 4087,
     "is_active": true
   },
   {
@@ -845,7 +884,228 @@ from jsonb_to_recordset($iobs_home$[
     "body": null,
     "media_url": null,
     "media_path": null,
-    "display_order": 4082,
+    "display_order": 4088,
+    "is_active": true
+  },
+  {
+    "content_key": "light_home_strategic_partners",
+    "locale": "en",
+    "section": "homepage_current",
+    "label": null,
+    "headline": "Our Strategic Partners",
+    "subheadline": null,
+    "body": null,
+    "media_url": null,
+    "media_path": null,
+    "display_order": 4089,
+    "is_active": true
+  },
+  {
+    "content_key": "light_home_manifesto",
+    "locale": "en",
+    "section": "homepage_current",
+    "label": null,
+    "headline": null,
+    "subheadline": null,
+    "body": "What we celebrate shapes the world we build. The Institute of Beautiful Success exists to expand what we call success: achievement that creates prosperity while helping people, communities and the living world thrive. Our ambition is simple: the more successful something becomes, the better it should be for humans and non-humans alike. We want to make that ambition visible, actionable and measurable—by acknowledging examples, celebrating them through an award and festival, opening chapters around the world, and developing a shared measure of their contribution. Explore the principles behind Beautiful Success, the people who can achieve it, and how you can help shape this new territory for humanity.",
+    "media_url": null,
+    "media_path": null,
+    "display_order": 4090,
+    "is_active": true
+  },
+  {
+    "content_key": "light_home_festival_copy",
+    "locale": "en",
+    "section": "homepage_current",
+    "label": "Planned · September 2027",
+    "headline": null,
+    "subheadline": null,
+    "body": "A gathering for people who are changing what success makes possible. Three days to discover, experience and celebrate Beautiful Success.",
+    "media_url": null,
+    "media_path": null,
+    "display_order": 4091,
+    "is_active": true
+  },
+  {
+    "content_key": "light_home_festival_day_1",
+    "locale": "en",
+    "section": "homepage_current",
+    "label": "Day 01",
+    "headline": "The exhibition.",
+    "subheadline": null,
+    "body": "Exhibit Beautiful Success. Discover the ideas, organisations and contributions helping people and the living world thrive.",
+    "media_url": null,
+    "media_path": null,
+    "display_order": 4092,
+    "is_active": true
+  },
+  {
+    "content_key": "light_home_festival_day_2",
+    "locale": "en",
+    "section": "homepage_current",
+    "label": "Day 02",
+    "headline": "The show.",
+    "subheadline": null,
+    "body": "Talks. A fashion show. A digital magician. Future insights. A DJ. A day of imagination, ideas and celebration.",
+    "media_url": null,
+    "media_path": null,
+    "display_order": 4093,
+    "is_active": true
+  },
+  {
+    "content_key": "light_home_festival_day_3",
+    "locale": "en",
+    "section": "homepage_current",
+    "label": "Day 03",
+    "headline": "The exclusive gala.",
+    "subheadline": null,
+    "body": "An exclusive gala where the Beautiful Success Awards are presented. A celebration of achievements that make a difference.",
+    "media_url": null,
+    "media_path": null,
+    "display_order": 4094,
+    "is_active": true
+  },
+  {
+    "content_key": "light_home_festival_logo_beautiful",
+    "locale": "en",
+    "section": "homepage_current",
+    "label": null,
+    "headline": null,
+    "subheadline": "Beautiful Success",
+    "body": null,
+    "media_url": "https://bunfdlazirfheomhvjdz.supabase.co/storage/v1/object/public/homepage-media/logo/Beautiful%20Success%20neg.png",
+    "media_path": null,
+    "display_order": 4095,
+    "is_active": true
+  },
+  {
+    "content_key": "light_home_festival_logo_festival",
+    "locale": "en",
+    "section": "homepage_current",
+    "label": null,
+    "headline": null,
+    "subheadline": "Festival",
+    "body": null,
+    "media_url": "https://bunfdlazirfheomhvjdz.supabase.co/storage/v1/object/public/homepage-media/logo/Festival.png",
+    "media_path": null,
+    "display_order": 4096,
+    "is_active": true
+  },
+  {
+    "content_key": "light_home_milestone_introduction",
+    "locale": "en",
+    "section": "homepage_current",
+    "label": "2027",
+    "headline": "Introduce Beautiful Success",
+    "subheadline": "Planned",
+    "body": "Bring a different understanding of success into public view.",
+    "media_url": null,
+    "media_path": null,
+    "display_order": 10,
+    "is_active": true
+  },
+  {
+    "content_key": "light_home_milestone_acknowledgements",
+    "locale": "en",
+    "section": "homepage_current",
+    "label": "2027",
+    "headline": "The first ten",
+    "subheadline": "Planned",
+    "body": "Acknowledge the first 10 Beautiful Successes.",
+    "media_url": null,
+    "media_path": null,
+    "display_order": 20,
+    "is_active": true
+  },
+  {
+    "content_key": "light_home_milestone_award",
+    "locale": "en",
+    "section": "homepage_current",
+    "label": "2027",
+    "headline": "The Beautiful Success Awards",
+    "subheadline": "Planned",
+    "body": "Open the call for entries for the September award.",
+    "media_url": null,
+    "media_path": null,
+    "display_order": 30,
+    "is_active": true
+  },
+  {
+    "content_key": "light_home_milestone_festival",
+    "locale": "en",
+    "section": "homepage_current",
+    "label": "2027",
+    "headline": "Beautiful Success Festival",
+    "subheadline": "Planned",
+    "body": "September 2027 · Dubai World Trade Centre. Three days: exhibition, show and an exclusive awards gala.",
+    "media_url": null,
+    "media_path": null,
+    "display_order": 40,
+    "is_active": true
+  },
+  {
+    "content_key": "light_home_milestone_chapters",
+    "locale": "en",
+    "section": "homepage_current",
+    "label": "2027",
+    "headline": "Chapters worldwide",
+    "subheadline": "Planned",
+    "body": "Open chapters worldwide to discover contributions and grow the movement locally.",
+    "media_url": null,
+    "media_path": null,
+    "display_order": 50,
+    "is_active": true
+  },
+  {
+    "content_key": "light_home_milestone_score",
+    "locale": "en",
+    "section": "homepage_current",
+    "label": "2028",
+    "headline": "The Beautiful Success Score",
+    "subheadline": "Planned",
+    "body": "Introduce the Beautiful Success Score, developed in partnership with the Global Footprint Network. The proposed measure tracks an organization’s ecological overshoot, expressed in minutes, and its change from one year to the next—making progress toward Beautiful Success visible.",
+    "media_url": null,
+    "media_path": null,
+    "display_order": 60,
+    "is_active": true
+  },
+  {
+    "content_key": "light_home_action_festival",
+    "locale": "en",
+    "section": "homepage_current",
+    "label": null,
+    "headline": "Talk to us about the festival",
+    "subheadline": "/contact",
+    "body": null,
+    "media_url": null,
+    "media_path": null,
+    "display_order": 4103,
+    "is_active": true
+  },
+  {
+    "content_key": "light_home_action_festival_discover",
+    "locale": "en",
+    "section": "homepage_current",
+    "label": null,
+    "headline": "Discover the gathering",
+    "subheadline": "#festival",
+    "body": null,
+    "media_url": null,
+    "media_path": null,
+    "display_order": 4104,
+    "is_active": true
+  },
+  {
+    "content_key": "light_home_action_closing",
+    "locale": "en",
+    "section": "homepage_current",
+    "label": null,
+    "headline": "Help shape Beautiful Success",
+    "subheadline": "/contact",
+    "body": null,
+    "media_url": null,
+    "media_path": null,
+    "display_order": 4105,
     "is_active": true
   }
 ]$iobs_home$::jsonb) as content(
@@ -853,6 +1113,6 @@ content_key text,locale text,section text,label text,headline text,subheadline t
 on conflict(content_key,locale) do nothing;
 commit;
 
--- Read-only verification: expect 65 current homepage entries.
-select count(*) as current_homepage_entries from public.award_site_content where locale='en' and content_key in ('light_hero','light_home_institute','light_stories','light_principles','light_scale','light_chapters','light_home_voices','light_home_youros','light_home_partners','light_home_institute_introduction','light_home_institute_approach','light_home_institute_invitation','light_home_institute_team','light_home_institute_chapters','light_question_offer','light_home_reading_offer','light_question_create','light_home_reading_create','light_question_echo','light_home_reading_echo','light_question_momentum','light_home_reading_momentum','light_question_legacy','light_home_reading_legacy','light_home_ray_1','light_home_ray_2','light_home_ray_3','light_home_ray_4','light_home_ray_5','light_home_ray_6','light_home_ray_7','light_footer','light_home_header','light_home_nav_institute','light_home_nav_principles','light_home_nav_chapters','light_home_nav_voices','light_home_nav_youros','light_home_action_institute_team','light_home_action_institute_chapters','light_home_action_institute_submission','light_home_action_feature_rays','light_home_action_feature_voices','light_home_action_feature_chapters','light_home_action_feature_principles','light_home_action_feature_acknowledgements','light_home_action_institute_practice','light_home_action_institute_principles','light_home_action_institute_acknowledgements','light_home_action_youros','light_home_action_login','light_home_action_onepage','light_home_action_partners','light_home_action_contact','light_home_action_legal','light_home_action_top','light_home_image_institute_introduction','light_home_image_institute_approach','light_home_image_institute_team','light_home_image_institute_invitation','light_home_image_principles','light_home_image_rays','light_home_image_youros','light_home_nav_beau','light_home_nav_acknowledgement');
+-- Read-only verification: expect 85 current homepage entries.
+select count(*) as current_homepage_entries from public.award_site_content where locale='en' and content_key in ('light_hero','light_home_institute','light_stories','light_home_festival','light_home_milestones','light_principles','light_scale','light_chapters','light_home_voices','light_home_youros','light_home_invitation','light_home_partners','light_home_institute_introduction','light_home_institute_approach','light_home_institute_invitation','light_home_institute_team','light_home_institute_chapters','light_question_offer','light_home_reading_offer','light_question_create','light_home_reading_create','light_question_echo','light_home_reading_echo','light_question_momentum','light_home_reading_momentum','light_question_legacy','light_home_reading_legacy','light_home_ray_1','light_home_ray_2','light_home_ray_3','light_home_ray_4','light_home_ray_5','light_home_ray_6','light_home_ray_7','light_footer','light_home_header','light_home_nav_institute','light_home_nav_principles','light_home_nav_chapters','light_home_nav_voices','light_home_nav_youros','light_home_action_institute_team','light_home_action_institute_chapters','light_home_action_institute_submission','light_home_action_feature_rays','light_home_action_feature_voices','light_home_action_feature_chapters','light_home_action_feature_principles','light_home_action_feature_acknowledgements','light_home_action_institute_practice','light_home_action_institute_principles','light_home_action_institute_acknowledgements','light_home_action_youros','light_home_action_login','light_home_action_onepage','light_home_action_partners','light_home_action_contact','light_home_action_legal','light_home_action_top','light_home_image_institute_introduction','light_home_image_institute_approach','light_home_image_institute_team','light_home_image_institute_invitation','light_home_image_principles','light_home_image_rays','light_home_image_youros','light_home_nav_beau','light_home_nav_acknowledgement','light_home_strategic_partners','light_home_manifesto','light_home_festival_copy','light_home_festival_day_1','light_home_festival_day_2','light_home_festival_day_3','light_home_festival_logo_beautiful','light_home_festival_logo_festival','light_home_milestone_introduction','light_home_milestone_acknowledgements','light_home_milestone_award','light_home_milestone_festival','light_home_milestone_chapters','light_home_milestone_score','light_home_action_festival','light_home_action_festival_discover','light_home_action_closing');
 select content_key,length(coalesce(body,'')) as text_characters,is_active from public.award_site_content where locale='en' and content_key in ('light_home_institute_introduction','light_home_institute_approach','light_home_institute_invitation','light_home_reading_offer','light_home_reading_create','light_home_reading_echo','light_home_reading_momentum','light_home_reading_legacy') order by content_key;
