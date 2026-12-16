@@ -37,7 +37,7 @@ export default function ScrollPreviewPage(){
  const [activeSection,setActiveSection]=useState('');
  useEffect(()=>{document.title='Institute of Beautiful Success · A different measure of success';},[]);
  const layoutSignature=homeSections.map(([,key])=>`${key}:${get(key).is_active}:${get(key).display_order}`).join('|');
- useEffect(()=>{const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting)setActiveSection(entry.target.id);});},{rootMargin:'-20% 0px -65% 0px'});document.querySelectorAll('.b1-section').forEach(el=>observer.observe(el));return()=>observer.disconnect();},[layoutSignature]);
+ useEffect(()=>{const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting)setActiveSection(entry.target.id);});},{rootMargin:'-20% 0px -65% 0px'});document.querySelectorAll('.b1-section,.b1-ocean').forEach(el=>observer.observe(el));return()=>observer.disconnect();},[layoutSignature]);
  useEffect(()=>{
   let target:string|null=null,until=0,frame=0;
   const align=()=>{if(!target||performance.now()>until)return;const element=document.getElementById(target);if(element)window.scrollTo({top:window.scrollY+element.getBoundingClientRect().top-78,behavior:'instant'});};
