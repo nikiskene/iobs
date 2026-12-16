@@ -1,0 +1,12 @@
+/* Homepage partners only: equal columns, open background, no card treatment. */
+.b1-site>main>#partners{border:0}
+.b1-homepage-partners{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,6vw,90px);align-items:start}
+.b1-homepage-partners .b1-partner-column{min-width:0}
+.b1-homepage-partners .b1-partner-column h2{font:400 clamp(28px,3vw,44px)/1.15 var(--headline-font);color:var(--b1-ink);text-transform:capitalize;letter-spacing:-.02em;margin:0 0 26px}
+.b1-homepage-partners .b1-partner-logos{display:flex;align-items:center;flex-wrap:wrap;gap:22px 40px;min-height:100px}
+.b1-homepage-partners .b1-partner-logo{display:flex;align-items:center;justify-content:center;width:190px;height:100px;max-width:100%;padding:0;text-decoration:none}
+.b1-homepage-partners .b1-partner-logo.compact{width:125px}
+.b1-homepage-partners .b1-partner-logo.wide{width:210px}
+.b1-homepage-partners .b1-partner-logo img{display:block;width:100%;height:auto;max-height:76px;object-fit:contain;filter:none}
+.b1-homepage-partners .b1-partner-column:last-child .b1-partner-logo.wide{width:250px}
+@media(max-width:760px){.b1-homepage-partners{grid-template-columns:minmax(0,1fr);gap:38px}.b1-homepage-partners .b1-partner-column h2{font-size:32px;margin-bottom:18px}.b1-homepage-partners .b1-partner-logos{gap:20px 30px;min-height:80px}.b1-homepage-partners .b1-partner-logo{height:80px}.b1-homepage-partners .b1-partner-logo.compact{width:105px}.b1-homepage-partners .b1-partner-logo.wide{width:175px}.b1-homepage-partners .b1-partner-column:last-child .b1-partner-logo.wide{width:230px}}

@@ -125,3 +125,14 @@ html:has(.b1-site){scroll-behavior:auto}.b1-footer>.institute-brand{display:bloc
 .b1-partners-section .partner-logo-stripe{margin:0;width:100%}.b1-partners-section .partner-logo-group>div{justify-content:flex-start}
 .b1-site .b1-partners-section .partner-logo-stripe{margin:0;padding:0;width:100%;border:0}.b1-site .b1-partners-section .partner-logo-stripe .partner-logo-group>div{justify-content:flex-start}
 .b1-site>main>.b1-section>.b1-big-link{margin-left:0;margin-right:0}
+
+/* Alternate featured visuals while retaining the shared section-label gutter. */
+.b1-site:not(.principles-reference) .b1-heading-feature>.b1-eyebrow{grid-column:1 / -1;grid-row:1}
+.b1-site:not(.principles-reference) .b1-heading-feature>div{grid-column:1;grid-row:2;align-self:center}
+.b1-site:not(.principles-reference) .b1-heading-feature>.b1-feature{grid-column:2;grid-row:2}
+.b1-site:not(.principles-reference) .b1-heading-feature[data-feature-side="left"]{grid-template-columns:minmax(240px,340px) minmax(0,1fr)}
+.b1-site:not(.principles-reference) .b1-heading-feature[data-feature-side="left"]>.b1-eyebrow{grid-column:1 / -1}
+.b1-site:not(.principles-reference) .b1-heading-feature[data-feature-side="left"]>div{grid-column:2;grid-row:2}
+.b1-site:not(.principles-reference) .b1-heading-feature[data-feature-side="left"]>.b1-feature{grid-column:1;grid-row:2}
+@media(min-width:761px) and (max-width:900px){.b1-site:not(.principles-reference) .b1-heading-feature[data-feature-side="left"]{grid-template-columns:minmax(180px,34%) minmax(0,1fr)}}
+@media(max-width:760px){.b1-site:not(.principles-reference) .b1-heading-feature[data-feature-side="left"]{grid-template-columns:minmax(0,1fr)}.b1-site:not(.principles-reference) .b1-heading-feature[data-feature-side="left"]>.b1-eyebrow,.b1-site:not(.principles-reference) .b1-heading-feature[data-feature-side="left"]>div{grid-column:1}.b1-site:not(.principles-reference) .b1-heading-feature>.b1-feature,.b1-site:not(.principles-reference) .b1-heading-feature[data-feature-side="left"]>.b1-feature{grid-column:1;grid-row:3}}

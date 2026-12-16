@@ -10,7 +10,7 @@ import { HomeAction, HomeHeading, HomeMarkdown, HomeTitle, useHomepageContent } 
 import './scrollPreview.css';
 import HomepageImage from './HomepageImage';
 import HomepageAccount from '../../components/homepage/HomepageAccount';
-import PartnerLogoStripe from '../../components/institute/PartnerLogoStripe';
+import HomepagePartners from '../../components/homepage/HomepagePartners';
 import {useNominationMode} from '../../providers/NominationModeProvider';
 function More({label='Read more',children}:{label?:string;children:ReactNode}){return <details className="b1-more"><summary>{label}<span aria-hidden="true">+</span></summary><div className="b1-more-content">{children}</div></details>;}
 function Rail({id,labels,children}:{id:string;labels:string[];children:ReactNode}){
@@ -69,7 +69,7 @@ export default function ScrollPreviewPage(){
    case 'principles':return null;
    case 'rays':return null;
    case 'youros':return <><HomepageImage slot="youros"/><HomeAction id="youros" className="b1-big-link"/></>;
-   case 'partners':return <PartnerLogoStripe foundingOnly hideHeading/>;
+   case 'partners':return <HomepagePartners/>;
    default:return null;
   }
  };
@@ -77,7 +77,7 @@ export default function ScrollPreviewPage(){
   <header className="b1-header"><Link to="/" aria-label="IOBS · Back to the ocean"><InstituteLogo tone="positive"/></Link><span data-cms-key="light_home_header">{get('light_home_header').headline}</span><HomepageAccount/></header>
   <nav className="b1-navigation" aria-label="Explore the Institute">{['institute','principles','chapters','voices','youros'].map(id=><a key={id} data-cms-key={`light_home_nav_${id}`} href={`#${id}`} aria-current={activeSection===id?'location':undefined}>{get(`light_home_nav_${id}`).headline}</a>)}<Link data-cms-key="light_home_nav_acknowledgement" to="/acknowledgement">{get('light_home_nav_acknowledgement').headline}</Link><Link data-cms-key="light_home_nav_beau" to="/beau">{get('light_home_nav_beau').headline}</Link></nav>
   <main><Ocean/>{sections.map(([id,slot],index)=><section key={id} id={id} className={`b1-section b1-${id}-section`}>
-   <HomeHeading slot={slot} number={String(index+1).padStart(2,'0')}/>{renderSection(id)}
+   {id!=='partners'&&<HomeHeading slot={slot} number={String(index+1).padStart(2,'0')}/>}{renderSection(id)}
   </section>)}</main>
   <footer id="footer" className="b1-footer"><InstituteLogo tone="positive"/>{get('light_footer').is_active&&<p data-cms-key="light_footer" className="b1-multiline">{get('light_footer').headline}</p>}<div>{['onepage','partners','contact','legal','top'].map(id=><HomeAction key={id} id={id}/>)}</div><small>© {new Date().getFullYear()} {get('light_footer').label}</small></footer>
  </div>;

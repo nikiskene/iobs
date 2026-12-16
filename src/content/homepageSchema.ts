@@ -24,7 +24,7 @@ export const homeSections=[
  ['youros','light_home_youros','YourOS','What do you want\nto be known for?','Four questions. Three possible identities. A place to begin with yourself.'],
  ['partners','light_home_partners','Founding partners','Our founding partners.',''],
 ] as const;
-for(const [id,key,label,headline,body]of homeSections)add(key,label,`${label} introduction`,id,'heading',{label,headline,body},headingFields);
+for(const [id,key,label,headline,body]of homeSections)add(key,label,`${label} introduction`,id,'heading',{label,headline,body},id==='partners'?{headline:'Founding partners heading'}:headingFields);
 const markdown=(parts:{heading:string;paragraphs:string[]}[])=>parts.map(p=>`## ${p.heading}\n\n${p.paragraphs.join('\n\n')}`).join('\n\n');
 for(const [index,id] of ['introduction','approach','invitation'].entries())add(`light_home_institute_${id}`,'The Institute',['About','What makes success beautiful?','An invitation'][index],'institute','reading',{
  label:['About','What makes success beautiful?','An invitation'][index],headline:['About.','What makes success beautiful?','An invitation.'][index],subheadline:['The more successful it becomes, the better the world becomes.','Five principles. Seven rays. A different way to look at what success makes possible.','Notice a contribution. Bring its story into view.'][index],body:markdown(instituteEditorial[id])}, {label:'Collection tab label',headline:'Card heading',subheadline:'Lead sentence',body:'Full reading (Markdown)'});
@@ -60,6 +60,7 @@ add('light_home_beau_pending','BEAU','BEAU · awaiting access','beau','copy',{he
 add('light_home_action_member_profile','Links & buttons','Open your profile','profile','action',{headline:'Open your profile',subheadline:'/dashboard/profile'},{headline:'Link text',subheadline:'Destination'});
 add('light_home_nav_beau','Navigation & footer','BEAU · menu label','b1-title','copy',{headline:'BEAU'},{headline:'Menu label'});
 add('light_home_nav_acknowledgement','Navigation & footer','Acknowledgement · menu label','b1-title','copy',{headline:'Acknowledgement'},{headline:'Menu label'});
+add('light_home_strategic_partners','Founding partners','Strategic partners heading','partners','copy',{headline:'Our Strategic Partners'},{headline:'Strategic partners heading'});
 export const retiredHomepageKeys=new Set(['light_home_nav_partners','light_home_beau','light_home_profile','light_home_beau_signedout','light_home_beau_pending','light_home_member_profile','light_home_image_beau','light_home_action_member_profile','light_home_action_institute_nominate','light_home_nav_profile','light_home_nav_rays','light_home_nav_acknowledgements','light_home_action_ray_principles','light_home_ack_card','light_home_voice_card','light_home_action_ack_collection','light_home_action_ack_nominate','light_home_action_chapter','light_home_action_voices_all','light_home_action_voices_record','light_home_image_chapters']);
 export const homepagePreservedEntryMap=new Map(entries.map(entry=>[entry.key,entry]));
 export const homepageEntries=entries.filter(entry=>!retiredHomepageKeys.has(entry.key));
