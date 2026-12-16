@@ -1,7 +1,8 @@
 import type { AwardSiteContent } from '../providers/AwardSiteContentProvider';
 export const homepageImageSlots = [
- ['institute_introduction', 'Institute · A different measure'],
+ ['institute_introduction', 'Institute · About'],
  ['institute_approach', 'Institute · What makes success beautiful'],
+ ['institute_team', 'Institute · Team'],
  ['institute_invitation', 'Institute · An invitation'],
  ['principles', 'Five principles'], ['rays', 'Seven rays'], ['chapters', 'Chapters'],
  ['youros', 'YourOS'], ['beau', 'BEAU'],

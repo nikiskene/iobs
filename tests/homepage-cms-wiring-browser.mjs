@@ -16,14 +16,15 @@ try{for(const admin of [false,true]){
   if(path.endsWith('/award_site_content'))data=rows;
   if(path.endsWith('/profiles'))data={id:'00000000-0000-4000-8000-000000000001',full_name:'Editor fixture',is_active:true,role:'admin'};
   if(path.endsWith('/has_beau_access'))data=false;
+  if(path.endsWith('/nomination_settings'))data={mode:admin?'award':'acknowledgement'};
   if(path.endsWith('/list_acknowledgements_preview'))data=[{id:'ack-fixture',company_name:'Acknowledgement fixture',image_url:'https://example.com/ack.jpg',preview:'A short preview.',description:'A full description.',principles:{offer:'A contribution.'},created_at:'2026-10-08',website:null,ray:'organizations',upvotes:0,downvotes:0,my_vote:0}];
   if(path.endsWith('/chapters'))data=[{id:'chapter-fixture',city:'City fixture',name:'Chapter fixture',headline:'Local headline',description:'Local story',continent:'Europe',hero_image_url:'https://example.com/chapter.jpg',email:''}];
   if(path.endsWith('/list_public_web_voices'))data=[{id:'voice-fixture',speaker_name:'Voice fixture',movie_path:'fixture/movie.mp4',thumbnail_path:'fixture/thumbnail.jpg'}];
   return route.fulfill({status:200,json:data});
  });
  const page=await context.newPage();page.on('pageerror',error=>errors.push(error.message));page.on('request',request=>{evidence+=' '+request.url();});
- await page.goto(base);await page.getByText('CMSPROBE_light_hero_headline',{exact:true}).waitFor();evidence+=' '+await(await page.waitForFunction(marker=>document.body.textContent.includes(marker)?document.body.textContent:null,`CMSPROBE_light_home_beau_${admin?'pending':'signedout'}_body`)).jsonValue();
- evidence+=' '+await page.locator('body').textContent();evidence+=' '+await page.locator('[href],[src],[alt],[poster]').evaluateAll(elements=>elements.flatMap(el=>['href','src','alt','poster'].map(attr=>el.getAttribute(attr)||'')).join(' '));await page.goto(base+'/principles');await page.getByText('CMSPROBE_light_question_offer_headline',{exact:true}).waitFor();evidence+=' '+await page.locator('body').textContent();await context.close();
+ await page.goto(base);await page.getByText('CMSPROBE_light_hero_headline',{exact:true}).waitFor();
+ evidence+=' '+await page.locator('body').textContent();evidence+=' '+await page.locator('[href],[src],[alt],[poster]').evaluateAll(elements=>elements.flatMap(el=>['href','src','alt','poster'].map(attr=>el.getAttribute(attr)||'')).join(' '));for(const detail of await page.locator('#institute details').all())await detail.evaluate(el=>el.open=true);evidence+=' '+await page.locator('body').textContent();evidence+=' '+await page.locator('[href]').evaluateAll(xs=>xs.map(el=>el.getAttribute('href')).join(' '));await page.goto(base+'/principles');await page.getByText('CMSPROBE_light_question_offer_headline',{exact:true}).waitFor();evidence+=' '+await page.locator('body').textContent();await context.close();
  }
  const missing=probes.filter(probe=>!evidence.includes(probe.marker));assert.deepEqual(missing,[],'An exposed CMS field has no rendered consumer');assert.deepEqual(errors,[]);
  console.log(`PASS all ${probes.length} editable fields across ${catalog.length} homepage blocks reach the actual signed-out/signed-in page, links, media requests or alt text.`);

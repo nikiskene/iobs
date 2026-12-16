@@ -82,7 +82,7 @@ export default function InstituteHeader() {
   );
 }
 
-function AccountMenu({ name, isAdmin, hasTeamAccess, hasChapterAccess, hasSubmissions, unreadCount, logout }: { name:string; isAdmin:boolean; hasTeamAccess:boolean; hasChapterAccess:boolean; hasSubmissions:boolean; unreadCount:number; logout:()=>void }) {
+export function AccountMenu({ name, isAdmin, hasTeamAccess, hasChapterAccess, hasSubmissions, unreadCount, logout }: { name:string; isAdmin:boolean; hasTeamAccess:boolean; hasChapterAccess:boolean; hasSubmissions:boolean; unreadCount:number; logout:()=>void }) {
   const { translate: tr } = useAwardSiteContent();
   return <div className="institute-account-menu"><strong>{name}</strong><Link to="/dashboard/profile"><User />{tr("Profile")}</Link><Link to="/dashboard/settings"><User />{tr("Settings")}</Link><Link to="/dashboard/settings/email"><User />{tr("IOBS Email")}</Link>{hasSubmissions && <Link to="/acknowledgement/mine">{tr("My submissions")}</Link>}<Link to="/dashboard/inbox"><Inbox /> {tr("Inbox")} {unreadCount ? `(${unreadCount})` : ''}</Link>{hasChapterAccess && <Link to="/chapter-office"><Briefcase />{tr("My chapter")}</Link>}{hasTeamAccess && <Link to="/work"><Briefcase />{tr("Work")}</Link>}{isAdmin && <Link to="/admin"><Shield />{tr("Admin")}</Link>}<button type="button" onClick={logout}><LogOut />{tr("Log out")}</button></div>;
 }

@@ -12,7 +12,7 @@ const GROUP_LABELS: Record<Locale,string[]> = {
   en:['Founding Partners','Partners','Patrons'],de:['Founding Partner','Partner','Patrons'],fr:['Partenaires fondateurs','Partenaires','Mécènes'],ar:['الشركاء المؤسسون','الشركاء','الداعمون'],zh:['创始合作伙伴','合作伙伴','赞助人'],es:['Socios fundadores','Socios','Mecenas'],
 };
 
-export default function PartnerLogoStripe() {
+export default function PartnerLogoStripe({foundingOnly=false,hideHeading=false}:{foundingOnly?:boolean;hideHeading?:boolean}={}) {
   const [logos, setLogos] = useState<PartnerLogo[]>([]);
   const { get } = useAwardSiteContent();
   const { locale, t } = useLocale();
@@ -29,8 +29,8 @@ export default function PartnerLogoStripe() {
 
   return <section ref={section.ref} className={logos.length ? 'partner-logo-stripe' : 'partner-logo-stripe-pending'} aria-label={logos.length ? t('partners.aria') : undefined}>
     {!!logos.length && <>
-    <h2>{intro?.headline || 'Grateful for our Beautiful Partners'}</h2>
-    <div className="partner-logo-groups">{PARTNER_GROUPS.map((group,index) => {
+    {!hideHeading&&<h2>{intro?.headline || 'Grateful for our Beautiful Partners'}</h2>}
+    <div className="partner-logo-groups">{(foundingOnly?PARTNER_GROUPS.slice(0,1):PARTNER_GROUPS).map((group,index) => {
       const groupLogos = logos.filter((logo) => group.roles.includes(partnerRole(logo.subheadline)));
       if (!groupLogos.length) return null;
       return <div className="partner-logo-group" key={group.title}><h3>{GROUP_LABELS[locale][index]}</h3><div>{groupLogos.map((logo) => <img key={logo.id} src={logo.media_url} alt="" loading="lazy" decoding="async" />)}</div></div>;

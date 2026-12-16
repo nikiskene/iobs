@@ -23,7 +23,7 @@
     "test:youros": "node tests/your-os.mjs",
     "test:voices": "node tests/web-voices-security.mjs",
     "test:homepage": "node scripts/audit-cms-sources.mjs && node scripts/export-homepage-cms.mjs && node tests/homepage-cms-data.mjs",
-    "test:homepage:browser": "node tests/homepage-cms-browser.mjs && node tests/homepage-cms-wiring-browser.mjs && node tests/acknowledgement-admin-save-browser.mjs && node tests/homepage-feature-browser.mjs"
+    "test:homepage:browser": "node tests/homepage-cms-browser.mjs && node tests/homepage-cms-wiring-browser.mjs && node tests/acknowledgement-admin-save-browser.mjs && node tests/homepage-feature-browser.mjs && node tests/homepage-space-browser.mjs"
   },
   "dependencies": {
     "@mux/mux-player-react": "^3.13.2",

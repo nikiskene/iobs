@@ -81,3 +81,47 @@ html:has(.b1-site){scroll-behavior:auto}.b1-footer>.institute-brand{display:bloc
  .b1-heading-feature[data-feature-side="left"]>.b1-eyebrow,.b1-heading-feature[data-feature-side="left"]>div{grid-column:1}
  .b1-heading-feature .b1-feature,.b1-heading-feature[data-feature-side="left"]>.b1-feature{grid-column:1;grid-row:3;max-width:360px!important;width:100%;justify-self:center;margin-top:8px}
 }
+
+/* One left edge from the ocean opening through every section. */
+.b1-site{--b1-gutter:clamp(24px,3.3vw,64px)}
+.b1-ocean-copy{left:var(--b1-gutter);right:var(--b1-gutter)}
+.b1-ocean-bottom{left:var(--b1-gutter);right:var(--b1-gutter)}
+.b1-header{max-width:none;padding-inline:var(--b1-gutter)}
+.b1-navigation{padding-inline:var(--b1-gutter);justify-content:flex-start;gap:clamp(18px,3vw,48px)}
+.b1-navigation>a{text-transform:uppercase;letter-spacing:.07em;font-size:10px}
+.b1-site>main>.b1-section,.b1-site>.b1-footer{width:100%;max-width:none;padding-inline:var(--b1-gutter)}
+.b1-site>main>.b1-section{padding-block:44px}
+.b1-site>main>.b1-section>.b1-section-heading,.b1-site>main>.b1-section>.b1-rail{padding-inline:0}
+.b1-site>main>.b1-section>.b1-section-heading:not(.b1-heading-feature){grid-template-columns:1fr;gap:12px;margin-bottom:26px}
+.b1-section-heading>.b1-eyebrow{padding-top:0}
+.b1-heading-feature,.b1-heading-feature[data-feature-side="left"]{grid-template-columns:minmax(0,1fr) minmax(240px,340px);column-gap:clamp(40px,10vw,160px)}
+.b1-heading-feature[data-feature-side="left"]>.b1-eyebrow,.b1-heading-feature[data-feature-side="left"]>div{grid-column:1}
+.b1-heading-feature[data-feature-side="left"]>.b1-feature{grid-column:2}
+.b1-heading-feature>div{max-width:760px}
+.b1-section-heading h2{max-width:950px}
+.b1-institute-section .b1-track{grid-auto-columns:calc((100% - 24px)/2);gap:24px}
+.b1-institute-card{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:24px;min-height:0}
+.b1-institute-card:has(.b1-editorial-image){grid-template-columns:minmax(0,1fr) 34%}
+.b1-institute-card h3{font:400 34px/1.1 var(--headline-font);margin:12px 0}
+.b1-institute-card .b1-panel-lead{font-size:19px;line-height:1.35;margin-bottom:0!important}
+.b1-institute-card .b1-more{margin-top:16px}
+.b1-institute-card .b1-editorial-image{margin:0;align-self:start;background:transparent}
+.b1-institute-card .b1-editorial-image img{aspect-ratio:4/3;object-fit:contain;max-height:220px}
+.b1-institute-card .b1-more-content .b1-cms-prose{padding-top:0}
+.b1-institute-card .b1-actions{margin-top:16px}
+.b1-account{position:relative;flex-shrink:0}
+.b1-site .b1-account-trigger{display:flex;align-items:center;gap:10px;min-height:44px;font-size:12px}
+.b1-header .b1-account img{width:32px;height:32px;object-fit:cover;border-radius:50%}
+.b1-account .institute-account-menu{position:absolute;right:0;top:calc(100% + 10px);z-index:60;text-align:left;background:#fff;color:#223e32;border:1px solid #d8dcd1;border-radius:4px;padding:10px;width:260px;box-shadow:0 12px 40px #20322815}
+.b1-account .institute-account-menu :is(a,button){display:flex;align-items:center;gap:10px;width:100%;padding:10px;font-size:13px;min-height:44px}
+.b1-account .institute-account-menu svg{width:16px;height:16px}
+.b1-account .institute-account-menu strong{display:block;padding:10px;border-bottom:1px solid #d8dcd1}
+.b1-header>.b1-account-login{font-size:12px;min-height:44px;display:flex;align-items:center}
+.b1-partners-section .partner-logo-stripe{padding:0;border:0;background:transparent}
+.b1-partners-section .partner-logo-group h3{display:none}
+.b1-partners-section .partner-logo-group img{height:70px;max-width:200px;object-fit:contain}
+@media(max-width:900px){.b1-institute-section .b1-track{grid-auto-columns:calc(100% - 28px)}.b1-heading-feature,.b1-heading-feature[data-feature-side="left"]{column-gap:28px;grid-template-columns:minmax(0,1fr) minmax(180px,34%)}}
+@media(max-width:760px){.b1-site>main>.b1-section{padding-block:30px}.b1-heading-feature,.b1-heading-feature[data-feature-side="left"]{grid-template-columns:1fr}.b1-heading-feature[data-feature-side="left"]>.b1-feature{grid-column:1}.b1-institute-card{padding:20px}.b1-institute-card:has(.b1-editorial-image){grid-template-columns:1fr}.b1-institute-card .b1-editorial-image{grid-row:1}.b1-header>span{display:none}.b1-header{gap:15px}.b1-account-trigger span{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.b1-navigation{gap:22px}.b1-section-heading h2{font-size:36px}}
+.b1-partners-section .partner-logo-stripe{margin:0;width:100%}.b1-partners-section .partner-logo-group>div{justify-content:flex-start}
+.b1-site .b1-partners-section .partner-logo-stripe{margin:0;padding:0;width:100%;border:0}.b1-site .b1-partners-section .partner-logo-stripe .partner-logo-group>div{justify-content:flex-start}
+.b1-site>main>.b1-section>.b1-big-link{margin-left:0;margin-right:0}
