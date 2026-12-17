@@ -25,3 +25,9 @@ Run `supabase/migrations/20261212170000_voice_frame_visibility.sql` after the ad
 ## Direct approval without a linked waiver
 
 The approval panel no longer requires separately opening/saving the publication-basis form for an admin upload without a waiver. The main review checkbox explicitly authorizes publication without a signed waiver; clicking Approve and publish records that admin authorization (with the optional review note), submits a draft if needed, then performs normal review. Failed permission/submission calls stop before approval. Existing linked waivers and previously recorded admin bases are preserved. No new SQL is required. The flow regression test is `node tests/voice-review-flow.mjs`.
+
+## Public speaker names
+
+Run `supabase/migrations/20261217120000_voice_public_speaker_name.sql` manually before publishing this frontend. Linking or changing a signed waiver preserves the entered speaker name. Permission checks use the linked signed release independently of the public display name; signature, release version, admin identity confirmation and publication review still apply.
+
+The admin review card includes **Public speaker name** so an overwritten name (for example Carol Lim) can be corrected without re-uploading. Saving the name preserves approval and the private original waiver. Previously overwritten names cannot be recovered automatically; select the correct clip and enter the intended name. No existing records or duplicate uploads are modified by this migration.

@@ -22,6 +22,7 @@ await db.exec(await readFile('supabase/migrations/20261211180000_admin_voice_upl
 await db.exec(await readFile('supabase/migrations/20261212120000_voice_editing_and_delete.sql','utf8'));
 await db.exec(await readFile('supabase/migrations/20261212160000_voice_admin_permission.sql','utf8'));
 await db.exec(await readFile('supabase/migrations/20261212170000_voice_frame_visibility.sql','utf8'));
+await db.exec(await readFile('supabase/migrations/20261217120000_voice_public_speaker_name.sql','utf8'));
 async function role(name,uid=''){await db.exec(`reset role;set role ${name};select set_config('request.jwt.claim.sub','${uid}',false);`);}
 const count=async()=>Number((await db.query('select count(*) as n from public.list_public_web_voices()')).rows[0].n);
 const create=`select public.create_web_voice('${id}','Speaker','movie.webm',12,'test')`;
@@ -67,7 +68,7 @@ await role('postgres');await db.exec(`insert into public.media_waivers(id,full_n
 await role('authenticated',admin);
 assert.equal((await db.query(`select * from public.search_voice_waivers('GUEST')`)).rows.length,1);
 assert.equal((await db.query(`select * from public.search_voice_waivers('second')`)).rows.length,0);
-for(const clip of [guest,guest2]){await db.exec(`select public.create_admin_web_voice('${clip}','Filename speaker','movie.mp4',120);insert into storage.objects(bucket_id,name) values('voice-videos','${admin}/' || '${clip}' || '/movie.mp4'),('voice-videos','${admin}/' || '${clip}' || '/thumbnail.jpg');`);}
+for(const clip of [guest,guest2]){await db.exec(`select public.create_admin_web_voice('${clip}','Carol Lim','movie.mp4',120);insert into storage.objects(bucket_id,name) values('voice-videos','${admin}/' || '${clip}' || '/movie.mp4'),('voice-videos','${admin}/' || '${clip}' || '/thumbnail.jpg');`);}
 await assert.rejects(db.exec(`select public.submit_web_voice('${guest}')`),/waiver|permission/);
 await assert.rejects(db.exec(`select public.review_web_voice('${guest}',true,'No waiver is linked to this clip')`),/Submitted film not found/);
 await assert.rejects(db.exec(`select public.link_web_voice_waiver('${guest}','${waiver2}')`),/signature/);
@@ -77,10 +78,18 @@ for(const clip of [guest,guest2]){await db.exec(`select public.link_web_voice_wa
 await role('anon');assert.equal(await count(),0);
 await role('authenticated',admin);
 for(const clip of [guest,guest2])await db.exec(`select public.review_web_voice('${clip}',true,'I checked the clip and its existing signed speaker waiver')`);
-await role('anon');assert.equal(await count(),2);const published=(await db.query('select * from public.list_public_web_voices()')).rows;assert(published.every(row=>row.speaker_name==='Guest Speaker'&&!('email' in row)&&!('waiver_id' in row)));
+await role('anon');assert.equal(await count(),2);const published=(await db.query('select * from public.list_public_web_voices()')).rows;assert(published.every(row=>row.speaker_name==='Carol Lim'&&!('email' in row)&&!('waiver_id' in row)));
+await role('anon');await assert.rejects(db.exec(`select public.set_web_voice_name('${guest}','Changed')`),/permission denied/);
+await role('authenticated',a);await assert.rejects(db.exec(`select public.set_web_voice_name('${guest}','Changed')`),/Administrator/);
+await role('authenticated',admin);await assert.rejects(db.exec(`select public.set_web_voice_name('${guest}',' ')`),/speaker name/);
+await assert.rejects(db.exec(`select public.set_web_voice_name('${guest}',repeat('x',121))`),/speaker name/);
+await db.exec(`select public.set_web_voice_name('${guest}',' Carol Lim (updated) ')`);
+const renamed=(await db.query(`select speaker_name,state,waiver_id from public.web_voices where id='${guest}'`)).rows[0];assert.equal(renamed.speaker_name,'Carol Lim (updated)');assert.equal(renamed.state,'approved');assert.equal(renamed.waiver_id,waiver);
+assert.equal((await db.query(`select full_name from public.get_voice_waiver('${waiver}')`)).rows[0].full_name,'Guest Speaker');
+await role('anon');assert.equal((await db.query(`select speaker_name from public.list_public_web_voices() where id='${guest}'`)).rows[0].speaker_name,'Carol Lim (updated)');
 await role('postgres');await db.exec(`insert into storage.objects(bucket_id,name) values('waiver-signatures','test-second.png')`);
 await role('authenticated',admin);await db.exec(`select public.link_web_voice_waiver('${guest}','${waiver2}')`);
-const relinked=(await db.query(`select state,reviewer_id,reviewed_at from public.web_voices where id='${guest}'`)).rows[0];assert.equal(relinked.state,'pending');assert.equal(relinked.reviewer_id,null);assert.equal(relinked.reviewed_at,null);
+const relinked=(await db.query(`select speaker_name,state,reviewer_id,reviewed_at from public.web_voices where id='${guest}'`)).rows[0];assert.equal(relinked.speaker_name,'Carol Lim (updated)');assert.equal(relinked.state,'pending');assert.equal(relinked.reviewer_id,null);assert.equal(relinked.reviewed_at,null);
 await role('anon');assert.equal(await count(),1);
 await role('authenticated',admin);await db.exec(`select public.review_web_voice('${guest}',true,'Rechecked clip and its replacement signed waiver')`);
 await role('anon');assert.equal(await count(),2);
@@ -139,4 +148,5 @@ await db.exec(`select public.withdraw_web_voice('${robot}')`);await assert.rejec
 await assert.rejects(db.exec(`select public.set_web_voice_frame('${robot}',false)`),/withdrawn/);
 console.log('Frame visibility passed: defaults on, admin-only remove/restore, public flag respected, no publication-state change, withdrawn clips stay sealed.');
 console.log('Admin permission passed: admin-only attestation, required private basis and author, long clips, no fabricated waiver, mandatory review, basis changes force re-review, waiver replacement clears alternate basis and withdrawal stays final.');
-await db.close();console.log('Admin imports passed: existing signature required, admin-only lookup/linking, one waiver across multiple clips, long admin clips, canonical signed name, no publication before review, permission changes force re-review, missing signatures and withdrawn clips stay private.');console.log('Web Voices permissions passed: consent, private pending media, mandatory admin approval, immutable uploads, rejection, withdrawal and legacy-policy isolation.');
+await role('authenticated',admin);await assert.rejects(db.exec(`select public.set_web_voice_name('${guest}','Revived')`),/not found|withdrawn/);
+await db.close();console.log('Admin imports passed: existing signature required, admin-only lookup/linking, one waiver across multiple clips, long admin clips, preserved public speaker name, no publication before review, permission changes force re-review, missing signatures and withdrawn clips stay private.');console.log('Web Voices permissions passed: consent, private pending media, mandatory admin approval, immutable uploads, rejection, withdrawal and legacy-policy isolation.');
