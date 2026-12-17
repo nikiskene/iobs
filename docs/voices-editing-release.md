@@ -31,3 +31,7 @@ The approval panel no longer requires separately opening/saving the publication-
 Run `supabase/migrations/20261217120000_voice_public_speaker_name.sql` manually before publishing this frontend. Linking or changing a signed waiver preserves the entered speaker name. Permission checks use the linked signed release independently of the public display name; signature, release version, admin identity confirmation and publication review still apply.
 
 The admin review card includes **Public speaker name** so an overwritten name (for example Carol Lim) can be corrected without re-uploading. Saving the name preserves approval and the private original waiver. Previously overwritten names cannot be recovered automatically; select the correct clip and enter the intended name. No existing records or duplicate uploads are modified by this migration.
+
+## Signed-waiver directory and name corrections
+
+Run `supabase/migrations/20261217140000_voice_waiver_directory.sql` manually, then `docs/voices-waiver-directory-verify.sql` (all four checks should be true), before publishing the frontend. Voices admin now has a **Signed waivers** section and navigation link, with name/email search, pagination, release/signature inspection, and **Save waiver name**. Corrections update the name used by the waiver picker while retaining the original signed name and a private admin/time/before/after history. Existing and future signatures retain their original entered name. Clip names, approvals, links and legal/signature content are unchanged.

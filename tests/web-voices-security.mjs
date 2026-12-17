@@ -149,4 +149,24 @@ await assert.rejects(db.exec(`select public.set_web_voice_frame('${robot}',false
 console.log('Frame visibility passed: defaults on, admin-only remove/restore, public flag respected, no publication-state change, withdrawn clips stay sealed.');
 console.log('Admin permission passed: admin-only attestation, required private basis and author, long clips, no fabricated waiver, mandatory review, basis changes force re-review, waiver replacement clears alternate basis and withdrawal stays final.');
 await role('authenticated',admin);await assert.rejects(db.exec(`select public.set_web_voice_name('${guest}','Revived')`),/not found|withdrawn/);
+// Waiver directory and corrections are private, admin-only, and independent of clips.
+await role('postgres');await db.exec(await readFile('supabase/migrations/20261217140000_voice_waiver_directory.sql','utf8'));
+await role('anon');await assert.rejects(db.exec(`select * from public.list_admin_voice_waivers()`),/permission denied/);
+await assert.rejects(db.exec(`select public.correct_voice_waiver_name('${waiver}','Changed')`),/permission denied/);
+await role('authenticated',a);await assert.rejects(db.exec(`select * from public.list_admin_voice_waivers()`),/Administrator/);
+await assert.rejects(db.exec(`select public.correct_voice_waiver_name('${waiver}','Changed')`),/Administrator/);
+await role('authenticated',admin);
+assert.equal((await db.query(`select * from public.list_admin_voice_waivers('guest',0)`)).rows.length,1);
+await assert.rejects(db.exec(`select public.correct_voice_waiver_name('${waiver}',' ')`),/1 to 120/);
+await assert.rejects(db.exec(`select public.correct_voice_waiver_name('${waiver}',repeat('x',121))`),/1 to 120/);
+const beforeCorrection=(await db.query(`select id,speaker_name,state,waiver_id from public.web_voices order by id`)).rows;
+await db.exec(`select public.correct_voice_waiver_name('${waiver}',' Carol Lim ')`);
+assert.equal((await db.query(`select full_name from public.get_voice_waiver('${waiver}')`)).rows[0].full_name,'Carol Lim');
+const corrected=(await db.query(`select * from public.list_admin_voice_waivers('Guest Speaker',0)`)).rows[0];assert.equal(corrected.full_name,'Carol Lim');assert.equal(corrected.original_full_name,'Guest Speaker');
+assert.deepEqual((await db.query(`select id,speaker_name,state,waiver_id from public.web_voices order by id`)).rows,beforeCorrection);
+await assert.rejects(db.query('select * from public.media_waiver_name_changes'),/permission denied/);
+await role('postgres');const changes=(await db.query('select * from public.media_waiver_name_changes')).rows;assert.equal(changes.length,1);assert.equal(changes[0].previous_name,'Guest Speaker');assert.equal(changes[0].corrected_name,'Carol Lim');assert.equal(changes[0].changed_by,admin);
+await db.exec(`insert into public.media_waivers(id,full_name,email,accepted,legal_version,legal_text,signature_path) values(gen_random_uuid(),'New signer','new@example.test',true,'test','Release','new.png')`);
+assert.equal((await db.query(`select original_full_name from public.media_waivers where full_name='New signer'`)).rows[0].original_full_name,'New signer');
+console.log('Waiver directory passed: admin-only search/correction, preserved original names, private correction history, new-signature capture and unchanged linked clips.');
 await db.close();console.log('Admin imports passed: existing signature required, admin-only lookup/linking, one waiver across multiple clips, long admin clips, preserved public speaker name, no publication before review, permission changes force re-review, missing signatures and withdrawn clips stay private.');console.log('Web Voices permissions passed: consent, private pending media, mandatory admin approval, immutable uploads, rejection, withdrawal and legacy-policy isolation.');
