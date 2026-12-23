@@ -13,6 +13,7 @@ import {ExperienceFestival,ExperienceMilestones} from '../../components/homepage
 import HomepageImage from './HomepageImage';
 import HomepageAccount from '../../components/homepage/HomepageAccount';
 import HomepagePartners from '../../components/homepage/HomepagePartners';
+import SuccessNavigation from '../../components/institute/SuccessNavigation';
 import {useNominationMode} from '../../providers/NominationModeProvider';
 function More({label='Read more',children}:{label?:string;children:ReactNode}){return <details className="b1-more"><summary>{label}<span aria-hidden="true">+</span></summary><div className="b1-more-content">{children}</div></details>;}
 function Ocean(){const row=useHomepageContent()('light_hero');const poster=safeWebUrl(row.media_path||'')||'/quiet/ocean-poster.jpg';const source=safeWebUrl(row.media_url||'')||'/quiet/ocean.mp4';const film=useRef<HTMLVideoElement>(null),[paused,setPaused]=useState(false),[reduced,setReduced]=useState(false),[failed,setFailed]=useState(false);
@@ -34,10 +35,7 @@ export default function ScrollPreviewPage(){
  },[previewKey]);
  useEffect(()=>{if(!previewKey)return;const stop=(event:MouseEvent)=>{if((event.target as Element).closest?.('a')){event.preventDefault();event.stopPropagation();}};document.addEventListener('click',stop,true);const robots=document.createElement('meta');robots.name='robots';robots.content='noindex,nofollow';document.head.append(robots);return()=>{document.removeEventListener('click',stop,true);robots.remove();};},[previewKey]);
  const {mode}=useNominationMode();
- const [activeSection,setActiveSection]=useState('');
  useEffect(()=>{document.title='Institute of Beautiful Success · A different measure of success';},[]);
- const layoutSignature=homeSections.map(([,key])=>`${key}:${get(key).is_active}:${get(key).display_order}`).join('|');
- useEffect(()=>{const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting)setActiveSection(entry.target.id);});},{rootMargin:'-20% 0px -65% 0px'});document.querySelectorAll('.b1-section,.b1-ocean').forEach(el=>observer.observe(el));return()=>observer.disconnect();},[layoutSignature]);
  useEffect(()=>{
   let target:string|null=null,until=0,frame=0;
   const align=()=>{if(!target||performance.now()>until)return;const element=document.getElementById(target);if(element)window.scrollTo({top:window.scrollY+element.getBoundingClientRect().top-78,behavior:'instant'});};
@@ -49,11 +47,11 @@ export default function ScrollPreviewPage(){
   if(window.location.hash)start(decodeURIComponent(window.location.hash.slice(1)));
   return()=>{observer.disconnect();cancelAnimationFrame(frame);document.removeEventListener('click',click);window.removeEventListener('wheel',cancel);window.removeEventListener('touchstart',cancel);window.removeEventListener('keydown',cancel);};
  },[]);
- const sections=[...homeSections].filter(([,key])=>get(key).is_active).sort((a,b)=>homeSectionOrder(a[1],storedContent)-homeSectionOrder(b[1],storedContent));
+ const sections=[...homeSections].filter(([id,key])=>!['voices','youros'].includes(id)&&get(key).is_active).sort((a,b)=>homeSectionOrder(a[1],storedContent)-homeSectionOrder(b[1],storedContent));
  const institute=['introduction','approach','team','invitation'].filter(id=>get(`light_home_institute_${id}`).is_active);
  const renderSection=(id:string)=>{
   switch(id){
-   case 'institute':return <><div className="e-manifesto" data-cms-key="light_home_manifesto"><HomeMarkdown text={get('light_home_manifesto').body}/><HomeAction id="festival_discover"/></div><div className="e-institute-index">
+   case 'institute':return <><div className="success-territory"><h2>A territory we can shape.</h2><p>As technology takes on more tasks and decisions, defending what it cannot yet do gives us a boundary with an expiry date. Our territory is how we act: how we build, how we treat people, how we use technology, and what our choices make possible.</p><p>The five principles give that territory substance. The question is what our doing does.</p></div><div className="e-manifesto" data-cms-key="light_home_manifesto"><HomeMarkdown text={get('light_home_manifesto').body}/><HomeAction id="festival_discover"/></div><div className="e-institute-index">
     {institute.map((id,i)=>{const row=get(`light_home_institute_${id}`);return <article className="e-institute-item" key={id} data-cms-key={row.content_key}><span className="e-index-number">0{i+1}<span>{row.label}</span></span><div><HomepageImage slot={`institute_${id}`}/><h3>{row.headline}</h3><p className="b1-panel-lead">{row.subheadline}</p><More><HomeMarkdown text={row.body}/>{id==='invitation'&&<div data-cms-key="light_home_institute_chapters"><HomeMarkdown text={get('light_home_institute_chapters').body}/></div>}<div className="b1-actions">{id==='invitation'?<>{mode==='award'?<HomeAction id="institute_submission"/>:<HomeAction id="institute_acknowledgements"/>}<HomeAction id="institute_chapters"/></>:<HomeAction id={id==='approach'?'institute_principles':id==='team'?'institute_team':'institute_practice'}/>}</div></More></div></article>;})}
    </div></>;
    case 'festival':return <ExperienceFestival/>;
@@ -62,8 +60,8 @@ export default function ScrollPreviewPage(){
    case 'acknowledgements':
    case 'chapters':
    case 'voices':return null;
-   case 'principles':return null;
-   case 'rays':return null;
+   case 'principles':return <div className="success-territory"><h2>What changes because you exist?</h2><p>Offer. Create. Echo. Momentum. Legacy. Five demanding questions about what your success makes possible. They apply to commercial ambition, competition and difficult decisions as much as to any other contribution.</p><p>If you stopped tomorrow and your customers simply went elsewhere, what would actually be missing? Look beyond the product to what changes in people's choices, behaviour and possibilities.</p><Link to="/principles">Explore the five principles →</Link></div>;
+   case 'rays':return <div className="success-territory"><p>The seven rays explore where your contribution reaches: yourself, your community, your team, your company, your country, the world and beyond. Scale is not score.</p><Link to="/principles#rays">Explore the seven rays →</Link></div>;
    case 'youros':return <><HomepageImage slot="youros"/><HomeAction id="youros" className="b1-big-link"/></>;
    case 'partners':return <HomepagePartners/>;
    default:return null;
@@ -71,10 +69,10 @@ export default function ScrollPreviewPage(){
  };
  return <div className="b1-site experience-home" data-cms-preview={previewKey?'true':undefined}><a className="b1-skip" href="#institute">Skip to the Institute</a>
   <header className="b1-header"><Link to="/" aria-label="IOBS · Back to the ocean"><InstituteLogo tone="positive"/></Link><span data-cms-key="light_home_header">{get('light_home_header').headline}</span><HomepageAccount/></header>
-  <nav className="b1-navigation" aria-label="Explore the Institute">{['institute','principles','chapters','voices','youros'].map(id=><a key={id} data-cms-key={`light_home_nav_${id}`} href={`#${id}`} aria-current={activeSection===id?'location':undefined}>{get(`light_home_nav_${id}`).headline}</a>)}<Link data-cms-key="light_home_nav_acknowledgement" to="/acknowledgement">{get('light_home_nav_acknowledgement').headline}</Link><Link data-cms-key="light_home_nav_beau" to="/beau">{get('light_home_nav_beau').headline}</Link></nav>
+  <SuccessNavigation/>
   <main><Ocean/>{sections.map(([id,slot],index)=><section key={id} id={id} className={`b1-section b1-${id}-section`}>
    {!['partners','festival','milestones'].includes(id)&&<HomeHeading slot={slot} number={String(index+1).padStart(2,'0')}/>}{renderSection(id)}
   </section>)}</main>
-  <footer id="footer" className="b1-footer"><InstituteLogo tone="positive"/>{get('light_footer').is_active&&<p data-cms-key="light_footer" className="b1-multiline">{get('light_footer').headline}</p>}<div>{['onepage','partners','contact','legal','top'].map(id=><HomeAction key={id} id={id}/>)}</div><small>© {new Date().getFullYear()} {get('light_footer').label}</small></footer>
+  <footer id="footer" className="b1-footer"><InstituteLogo tone="positive"/>{get('light_footer').is_active&&<p data-cms-key="light_footer" className="b1-multiline">{get('light_footer').headline}</p>}<nav className="success-information-links" aria-label="About Beautiful Success"><Link to="/about">The Institute</Link><Link to="/principles">Principles & rays</Link><Link to="/acknowledgement">Acknowledgements</Link><Link to="/chapters">Chapters</Link></nav><div>{['partners','contact','legal','top'].map(id=><HomeAction key={id} id={id}/>)}</div><small>© {new Date().getFullYear()} {get('light_footer').label}</small></footer>
  </div>;
 }

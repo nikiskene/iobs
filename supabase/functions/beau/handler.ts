@@ -46,20 +46,20 @@ export function createHandler(deps:{env:(name:string)=>string|undefined;fetcher?
    if(request.method==='OPTIONS')return new Response(null,{status:204,headers});
    if(request.method!=='POST')return respond({error:'Method not allowed'},405);
    const token=request.headers.get('authorization')?.match(/^Bearer (.+)$/i)?.[1];
-   if(!token)throw new BeauError('unauthorized','Please sign in to use BEAU.',401);
+   if(!token)throw new BeauError('unauthorized','Please sign in to use Your Beautiful Success Guide.',401);
    const url=deps.env('SUPABASE_URL'),service=deps.env('SUPABASE_SERVICE_ROLE_KEY');
-   if(!url||!service)throw new BeauError('not_configured','BEAU is not configured.',503);
+   if(!url||!service)throw new BeauError('not_configured','Your Beautiful Success Guide is not configured.',503);
    const db=createClient(url,service,{auth:{persistSession:false,autoRefreshToken:false},global:{fetch:fetcher}});
    const {data:auth,error:authError}=await db.auth.getUser(token);
-   if(authError||!auth.user)throw new BeauError('unauthorized','Please sign in again to use BEAU.',401);
+   if(authError||!auth.user)throw new BeauError('unauthorized','Please sign in again to use Your Beautiful Success Guide.',401);
    const actor=await checked(db.from('profiles').select('id,member_id,role,is_active').eq('id',auth.user.id).maybeSingle()) as Actor|null;
    if(!actor?.is_active)throw new BeauError('forbidden','Active membership is required.',403);
    const approved=await checked<boolean>(db.rpc('beau_active_member',{actor:actor.id}));
-   if(!approved&&!isAdmin(actor))throw new BeauError('approval_required','An Admin needs to approve your BEAU access before you can use it.',403);
+   if(!approved&&!isAdmin(actor))throw new BeauError('approval_required','An Admin needs to approve your guide access before you can use it.',403);
    const chapters=await managedChapters(db,actor);
    if(request.headers.get('content-type')?.includes('multipart/form-data')) {
      const form=await new Response(await bytes(request,6*1024*1024),{headers:{'Content-Type':request.headers.get('content-type')!}}).formData();
-     if(!approved&&form.get('action')!=='import')throw new BeauError('approval_required','An Admin needs to approve your BEAU access before you can use it.',403);
+     if(!approved&&form.get('action')!=='import')throw new BeauError('approval_required','An Admin needs to approve your guide access before you can use it.',403);
      if(!['upload','import'].includes(String(form.get('action'))))throw new BeauError('action','Unsupported action.');
      return respond(await upload(db,actor,chapters,form));
    }
@@ -67,7 +67,7 @@ export function createHandler(deps:{env:(name:string)=>string|undefined;fetcher?
    try{body=JSON.parse(new TextDecoder().decode(await bytes(request,300000)))}catch(e){if(e instanceof BeauError)throw e;throw new BeauError('invalid_json','Please check the request.');}
    if(!body||Array.isArray(body)||typeof body!=='object')throw new BeauError('invalid_request','Please check the request.');
    const action=body.action;
-   if(!approved&&!(isAdmin(actor)&&['bootstrap','knowledge_list','knowledge_save','knowledge_versions','settings','settings_save','usage'].includes(String(action))))throw new BeauError('approval_required','An Admin needs to approve your BEAU access before you can use it.',403);
+   if(!approved&&!(isAdmin(actor)&&['bootstrap','knowledge_list','knowledge_save','knowledge_versions','settings','settings_save','usage'].includes(String(action))))throw new BeauError('approval_required','An Admin needs to approve your guide access before you can use it.',403);
    if(action==='chat')return await chat(db,actor,body,headers,()=>deps.env('OPENAI_API_KEY_BEAU'),fetcher);
    if(action==='bootstrap') {
     await cleanupFiles(db);
@@ -124,7 +124,7 @@ export function createHandler(deps:{env:(name:string)=>string|undefined;fetcher?
     if(action==='usage')return respond(await checked(db.rpc('beau_usage_report',{actor:actor.id})));
     if(action==='settings')return respond(await checked(db.from('beau_settings').select('*').eq('id',true).single()));
     const updates:Record<string,unknown>={updated_at:new Date().toISOString()};
-    if(typeof body.enabled!=='boolean')throw new BeauError('settings','Choose whether BEAU is enabled.');updates.enabled=body.enabled;
+    if(typeof body.enabled!=='boolean')throw new BeauError('settings','Choose whether Your Beautiful Success Guide is enabled.');updates.enabled=body.enabled;
     for(const key of ['mini_model','intelligence_model']){const model=text(body[key],100);if(!/^[a-z0-9][a-z0-9_.:-]*$/i.test(model))throw new BeauError('model','Enter a valid model identifier.');updates[key]=model}
     updates.system_instructions=text(body.system_instructions,8000);
     for(const [key,min,max,integer] of [['max_output_tokens',256,8192,true],['daily_user_limit',1,1000,true],['daily_user_budget',0.01,100,false],['daily_global_budget',0.01,10000,false],['mini_input_price',0.001,1000,false],['mini_cached_price',0,1000,false],['mini_output_price',0.001,1000,false],['intelligence_input_price',0.001,1000,false],['intelligence_cached_price',0,1000,false],['intelligence_output_price',0.001,1000,false]] as const) {
@@ -133,10 +133,10 @@ export function createHandler(deps:{env:(name:string)=>string|undefined;fetcher?
     if(Number(updates.mini_cached_price)>Number(updates.mini_input_price)||Number(updates.intelligence_cached_price)>Number(updates.intelligence_input_price))throw new BeauError('pricing','Cached input prices cannot exceed input prices.');
     return respond(await checked(db.from('beau_settings').update(updates).eq('id',true).select('*').single()));
    }
-   throw new BeauError('action','Unsupported BEAU action.');
+   throw new BeauError('action','Unsupported Your Beautiful Success Guide action.');
   } catch(error) {
    const known=error instanceof BeauError;
-   return respond({error:known?error.message:'BEAU is temporarily unavailable. Please try again.',code:known?error.code:'unavailable'},known?error.status:503);
+   return respond({error:known?error.message:'Your Beautiful Success Guide is temporarily unavailable. Please try again.',code:known?error.code:'unavailable'},known?error.status:503);
   }
  };
 }

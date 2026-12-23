@@ -1,4 +1,4 @@
-import { chooseLevel, exactAnswer, estimateCost, sseData, type Knowledge } from './domain.ts';
+import { needsCurrentGuidance, SYSTEM_POLICY, chooseLevel, exactAnswer, estimateCost, sseData, type Knowledge } from './domain.ts';
 import { generate } from './provider.ts';
 import { canEdit, knowledgePayload } from './store.ts';
 import { createHandler } from './handler.ts';
@@ -70,4 +70,12 @@ Deno.test('economy models avoid extra reasoning in both paid tiers',async()=>{
  for(const [model,effort] of [['gpt-5-nano','minimal'],['gpt-5-nano-2025-08-07','minimal'],['gpt-5.6-luna','none']])for(const intelligence of [false,true]){
   await generate({key:'private-fixture',model,instructions:'Only approved references.',input:[],maxOutput:256,intelligence,signal:new AbortController().signal,onDelta:()=>{},fetcher:async(_url,init)=>{const body=JSON.parse(String(init?.body));equal(body.reasoning,{effort});equal(body.store,false);return new Response('data: {"type":"response.output_text.delta","delta":"Fixture answer"}\n\ndata: {"type":"response.completed","response":{"usage":{"input_tokens":20,"output_tokens":3}}}\n\n')}});
  }
+});
+
+Deno.test('current philosophy and identity queries bypass older factual answers',()=>{
+ for(const prompt of ['What is Beautiful Success?','Who is BEAU?','Explain ECHO','Will AI take our jobs?','What is my territory?','What could I be known for?','Does my impact matter?'])assert(needsCurrentGuidance(prompt));
+ assert(!needsCurrentGuidance('Who leads the Amsterdam chapter?'));
+ assert(SYSTEM_POLICY.includes('You are Your Beautiful Success Guide'));
+ assert(SYSTEM_POLICY.includes('one purposeful question at a time'));
+ assert(SYSTEM_POLICY.includes('never as a judgment of a person'));
 });

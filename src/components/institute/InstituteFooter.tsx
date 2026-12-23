@@ -11,9 +11,9 @@ export default function InstituteFooter() {
   const { get, translate: tr } = useAwardSiteContent();
   const claim = get('light_footer');
   const columns = [
-    [t('footer.award'), [[t('footer.categories'), '/categories'], [t('footer.judging'), '/judging'], [t('footer.nominate'), '/award/nominate'], [t('footer.enter'), '/enter']]],
-    [t('footer.institute'), [['YourOS', '/youros'], [tr('Acknowledgement'), '/acknowledgement'], [t('footer.team'), '/team'], [tr('Cases'), '/thesis'], [t('footer.voices'), '/voices'], [t('footer.assembly'), '/assembly'], [t('footer.experiences'), '/expeditions'], [t('footer.contact'), '/contact']]],
-    [t('footer.institutional'), [[tr('Chapters'), '/chapters'], [t('footer.foundingPartners'), '/partners'], [t('footer.governance'), '/judging'], [tr('Log in'), '/login'], [tr('Legal'), '/legal']]],
+    ['Beautiful Success', [['The Institute','/about'],['Principles & rays','/principles'],['Acknowledgements','/acknowledgement'],['Chapters','/chapters'],['Team','/team'],['Cases','/thesis'],['Assembly','/assembly'],['Experiences','/expeditions']]],
+    ['YOUR Beautiful Success', [['Your Beautiful Success','/your'],['Identity engine','/youros'],['Voices','/voices'],['Your Beautiful Success Guide','/your/guide']]],
+    [t('footer.institutional'), [[t('footer.categories'),'/categories'],[t('footer.judging'),'/judging'],[t('footer.enter'),'/enter'],[t('footer.foundingPartners'),'/partners'],[t('footer.contact'),'/contact'],[tr('Legal'),'/legal']]],
   ];
 
   return <>

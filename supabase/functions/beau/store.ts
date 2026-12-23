@@ -8,9 +8,9 @@ export async function checked<T>(result: PromiseLike<{data:T|null;error:unknown}
   if(error) {
     const code=(error as {code?:string}).code;
     if(code==='42501') throw new BeauError('forbidden','You do not have access to this action.',403);
-    if(code==='54000') throw new BeauError('limit','Your BEAU request allowance or daily budget has been reached. Knowledge Engine answers remain available.',429);
+    if(code==='54000') throw new BeauError('limit','Your guide request allowance or daily budget has been reached. Knowledge Engine answers remain available.',429);
     if(code==='23505' || code==='55000') throw new BeauError('in_progress','This request is already running or has already been submitted.',409);
-    throw new BeauError('unavailable','BEAU could not complete this action. Please try again.',503);
+    throw new BeauError('unavailable','Your Beautiful Success Guide could not complete this action. Please try again.',503);
   }
   return data as T;
 }

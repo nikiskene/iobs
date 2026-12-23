@@ -1,0 +1,9 @@
+# Beautiful Success website separation — 23 December 2026
+
+The public homepage contains the Institute, principles, rays, acknowledgements and institutional activity. `/your` brings together the YourOS identity engine, Voices and Your Beautiful Success Guide. Public pages use two persistent footer destinations, with account controls in the upper corner. The guide now lives at `/your/guide`; `/beau` redirects there. Existing administrator approval, private conversations, knowledge management and API/database identifiers are preserved.
+
+The guide's current approved foundation is in `supabase/functions/beau/domain.ts`, supplied on every AI request. It covers the five principles as demanding tests of consequence, ECHO as changes in others' behaviour and choices, human territory as how people act, and a descriptive tool identity without fictional personhood. It takes precedence over older references and configurable style. Reflective or philosophy questions bypass deterministic FAQ/cache answers; factual cache keys have a new version prefix. Existing reviewed institutional records remain available for other factual questions. No model fine-tuning, database changes or SQL execution are required.
+
+Deploy the existing `beau` Edge Function to project `bunfdlazirfheomhvjdz` with `--no-verify-jwt`; the handler continues to authenticate each request. Publish the frontend through the existing main-branch deployment. No secrets or institutional private seed documents are part of this update.
+
+Validation: TypeScript, production build with live public CMS prerender, function handler tests, responsive mocked browser checks for private chat, uploads, approval gates, administration and separation/sign-in return paths. Mocked checks do not establish the quality of live model responses; signed-in live conversational review remains a separate check.

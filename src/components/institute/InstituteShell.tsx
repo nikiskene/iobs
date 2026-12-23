@@ -1,6 +1,7 @@
 // src/components/institute/InstituteShell.tsx
 
 import { PropsWithChildren } from 'react';
+import SuccessNavigation from './SuccessNavigation';
 import InstituteHeader from './InstituteHeader';
 import { useImpactScale } from '../../providers/ImpactScaleProvider';
 import './instituteHome.css';
@@ -18,6 +19,7 @@ export default function InstituteShell({ children }: PropsWithChildren) {
           <div className="institute-frame">
             <InstituteHeader />
             {children}
+            <SuccessNavigation />
           </div>
         </div>
 

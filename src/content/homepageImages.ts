@@ -5,7 +5,7 @@ export const homepageImageSlots = [
  ['institute_team', 'Institute · Team'],
  ['institute_invitation', 'Institute · An invitation'],
  ['principles', 'Five principles'], ['rays', 'Seven rays'], ['chapters', 'Chapters'],
- ['youros', 'YourOS'], ['beau', 'BEAU'],
+ ['youros', 'YourOS'], ['beau', 'Your Beautiful Success Guide'],
 ] as const;
 export const homepageImageDefaults: AwardSiteContent[] = homepageImageSlots.map(([id, label], index) => ({
  content_key: `light_home_image_${id}`, locale:'en', section:'homepage_images', label,

@@ -18,7 +18,7 @@ import {EditorialSections, PrincipleReading} from './QuietEditorial';
 import QuietVoiceGallery from './QuietVoiceGallery';
 import MobileInstituteApp, {MobileTabs,type MobileScreen} from './MobileInstituteApp';
 type MobileGroup='beautiful'|'you';
-const categories=[['institute','The Institute','A different measure'],['acknowledgements','Acknowledgements','Success in practice'],['principles','Principles','Five better questions'],['chapters','Chapters','A shared spirit'],['voices','Voices','In your own words'],['youros','YourOS','Begin with yourself'],['beau','BEAU','Your thinking companion'],['profile','Profile','Your place here']] as const;
+const categories=[['institute','The Institute','A different measure'],['acknowledgements','Acknowledgements','Success in practice'],['principles','Principles','Five better questions'],['chapters','Chapters','A shared spirit'],['voices','Voices','In your own words'],['youros','YourOS','Begin with yourself'],['beau','Your Beautiful Success Guide','Explore your choices'],['profile','Profile','Your place here']] as const;
 type Section=typeof categories[number][0];
 type Entry={id:string;title:string;subtitle?:string};
 function StoryText({story}:{story:AcknowledgementNomination}){
@@ -68,7 +68,7 @@ export default function QuietPreviewPage(){
   case 'chapters':entries=[{id:'overview',title:'Around the world',subtitle:'A shared spirit. A local soul.'},...chapters.map(c=>({id:c.id,title:c.city,subtitle:c.headline||c.name}))];break;
   case 'voices':entries=[{id:'overview',title:'A world of perspectives',subtitle:'What does success mean to you?'},{id:'share',title:'Add your voice',subtitle:'One minute. Your perspective.'}];break;
   case 'youros':entries=[{id:'overview',title:'What do you want to be known for?',subtitle:'Four questions. A place to begin.'}];break;
-  case 'beau':entries=[{id:'overview',title:'Think with BEAU',subtitle:'Your Beautiful Success companion'}];break;
+  case 'beau':entries=[{id:'overview',title:'Think with Your Beautiful Success Guide',subtitle:'Your guide to applying the principles'}];break;
   case 'profile':entries=[{id:'overview',title:user?'Your profile':'Your place here',subtitle:user?'Account & participation':'Sign in to take part'}];break;
  }
  const selected=entries.find(e=>e.id===item)||entries[0];const story=stories.find(s=>s.id===selected?.id);const chapter=chapters.find(c=>c.id===selected?.id);const principle=principles.find(p=>p.name.toLowerCase()===selected?.id);const index=principles.findIndex(p=>p===principle);const sectionLabel=categories.find(([id])=>id===section)?.[1];

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 type Destination='principles'|'chapters'|'acknowledgements'|'voices'|'youros'|'beau';
-const mobileGroups={beautiful:{title:'Beautiful Success',intro:'An idea. A way of seeing.',items:[['principles','Principles','Five better questions.'],['rays','Rays','How far does it reach?'],['chapters','Chapters','A shared spirit, around the world.']]},you:{title:'What about you?',intro:'Your perspective belongs here.',items:[['acknowledgements','Acknowledgements','What would you celebrate?'],['voices','Voices','What does success mean to you?'],['youros','YourOS','What do you want to be known for?'],['beau','BEAU','Think it through together.']]}} as const;
+const mobileGroups={beautiful:{title:'Beautiful Success',intro:'An idea. A way of seeing.',items:[['principles','Principles','Five better questions.'],['rays','Rays','How far does it reach?'],['chapters','Chapters','A shared spirit, around the world.']]},you:{title:'What about you?',intro:'Your perspective belongs here.',items:[['acknowledgements','Acknowledgements','What would you celebrate?'],['voices','Voices','What does success mean to you?'],['youros','YourOS','What do you want to be known for?'],['beau','Your Beautiful Success Guide','Examine your choices and their consequences.']]}} as const;
 export type MobileGroup=keyof typeof mobileGroups;
 export default function MobileExplore({group,openGroup,choose,profileLabel,profileDestination,signedIn}:{group:MobileGroup|null;openGroup:(group:MobileGroup)=>void;choose:(section:Destination,item?:string)=>void;profileLabel:string;profileDestination:string;signedIn:boolean}){
  const selected=group?mobileGroups[group]:null;

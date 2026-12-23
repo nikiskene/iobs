@@ -1,4 +1,4 @@
-import { BeauError, chooseLevel, estimateCost, exactAnswer, hash, modelConfig, source, SYSTEM_POLICY, text, uuid, type Knowledge, type ModelSettings, type Source } from './domain.ts';
+import { BeauError, chooseLevel, estimateCost, exactAnswer, hash, modelConfig, needsCurrentGuidance, source, SYSTEM_POLICY, text, uuid, type Knowledge, type ModelSettings, type Source } from './domain.ts';
 import { generate } from './provider.ts';
 import { checked, owned, type Actor, type Database } from './store.ts';
 type Message = {id:string;seq:number;role:string;content:string;attachment_ids:string[];created_at:string};
@@ -27,7 +27,7 @@ export async function chat(db: Database, actor: Actor, body: Record<string,unkno
   const files=body.file_ids===undefined?[]:body.file_ids;
   if(!Array.isArray(files)||files.length>4||files.some(f=>!uuid(f))) throw new BeauError('invalid_files','Choose up to four documents.');
   const settings=await checked(db.from('beau_settings').select('*').eq('id',true).single()) as ModelSettings;
-  if(!settings.enabled) throw new BeauError('disabled','BEAU is temporarily unavailable.',503);
+  if(!settings.enabled) throw new BeauError('disabled','Your Beautiful Success Guide is temporarily unavailable.',503);
   const started=await checked(db.rpc('beau_begin_turn',{actor:actor.id,convo:convo.id,request_id:requestId,prompt,files,regenerate:regen})) as {user_message:Message;assistant_id:string;turn_id:string};
   const user=started.user_message;
   let reserved=false; let contacted=false; let partial=''; let meta:Record<string,unknown>={};
@@ -36,8 +36,8 @@ export async function chat(db: Database, actor: Actor, body: Record<string,unkno
   }
   try {
     const revision=(await checked(db.from('beau_revision').select('revision').eq('id',true).single()) as {revision:number}).revision;
-    const cacheKey=await hash(user.content.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim());
-    const allowDirect=mode!=='intelligence' && !user.attachment_ids.length;
+    const cacheKey=await hash('guide-2026-12-23:'+user.content.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim());
+    const allowDirect=mode!=='intelligence' && !user.attachment_ids.length && !needsCurrentGuidance(user.content);
     let direct=allowDirect?await checked(db.rpc('beau_cache_lookup',{actor:actor.id,key:cacheKey})) as DirectAnswer|null:null;
     const hit=!!direct;
     const entries=direct?[]:await checked(db.rpc('beau_retrieve',{actor:actor.id,query:user.content})) as Knowledge[];

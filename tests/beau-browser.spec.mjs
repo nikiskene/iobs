@@ -2,6 +2,7 @@ import {zipSync,strToU8} from 'fflate';
 import {test,expect} from '@playwright/test';
 const uid='00000000-0000-4000-8000-000000000001';
 async function mock(page,{admin=false,signedIn=true,head=false,approved=true}={}){
+ await page.addInitScript(()=>localStorage.setItem('iobs-cookie-consent',JSON.stringify({version:1,analytics:false,savedAt:Date.now()})));
  if(signedIn)await page.addInitScript(({uid})=>localStorage.setItem('sb-bunfdlazirfheomhvjdz-auth-token',JSON.stringify({access_token:'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIwMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDEifQ.fixture',refresh_token:'fixture',expires_at:Math.floor(Date.now()/1000)+3600,user:{id:uid,email:'fixture@example.com',aud:'authenticated',role:'authenticated'}})),{uid});
  let conversations=[],messages=[],files=[],knowledge=[{id:uid,slug:'fixture',title:'Fixture identity',category:'Fixture',content:'Approved factual fixture.',status:'approved',visibility:'internal',chapter_id:null,source_note:'Fixture source',faq_questions:['What is IOBS?'],faq_answer:'',version:1}];const calls=[];let memberApproval=false;
  const settings={enabled:true,mini_model:'gpt-5.4-mini',intelligence_model:'gpt-5.4',mini_input_price:.75,mini_cached_price:.075,mini_output_price:4.5,intelligence_input_price:2.5,intelligence_cached_price:.25,intelligence_output_price:15,max_output_tokens:2048,daily_user_limit:100,daily_user_budget:2,daily_global_budget:20,system_instructions:'Be clear.'};
@@ -42,8 +43,8 @@ async function mock(page,{admin=false,signedIn=true,head=false,approved=true}={}
  });return calls;
 }
 for(const width of [320,390,768,1440])test(`chat, regeneration, private history and attachments at ${width}px`,async({page})=>{
- await page.setViewportSize({width,height:900});const calls=await mock(page);await page.goto('/beau');await expect(page.getByRole('heading',{name:'Hello, I’m BEAU.'})).toBeVisible();
- await page.getByLabel('Message BEAU',{exact:true}).fill('What is IOBS?');await page.getByRole('button',{name:'Send',exact:true}).click();await expect(page.locator('.beau-message-assistant strong')).toHaveText('reliable fixture');
+ await page.setViewportSize({width,height:900});const calls=await mock(page);await page.goto('/beau');await expect(page.getByRole('heading',{name:'What do you want to make possible?'})).toBeVisible();
+ await page.getByLabel('Message Your Beautiful Success Guide',{exact:true}).fill('What is IOBS?');await page.getByRole('button',{name:'Send',exact:true}).click();await expect(page.locator('.beau-message-assistant strong')).toHaveText('reliable fixture');
  await expect(page.locator('.beau-answer-level')).toContainText('No AI request');await expect(page.locator('.beau-markdown img')).toHaveCount(0);await expect(page.locator('.beau-markdown a[href^="javascript:"]')).toHaveCount(0);
  await page.getByRole('button',{name:'Regenerate',exact:true}).click();await expect.poll(()=>calls.filter(c=>c.action==='chat').length).toBe(2);
  await expect(page.getByRole('button',{name:'Send',exact:true})).toBeVisible();
@@ -57,33 +58,49 @@ for(const width of [320,390,768,1440])test(`chat, regeneration, private history 
 });
 test('Admin can review knowledge, usage and model settings on mobile',async({page})=>{
  await page.setViewportSize({width:390,height:900});const calls=await mock(page,{admin:true});await page.goto('/admin/beau');await page.getByRole('button',{name:'Edit',exact:true}).first().click();await page.getByLabel('Title',{exact:true}).fill('Reviewed fixture identity');await page.getByRole('button',{name:'Save knowledge',exact:true}).click();await expect.poll(()=>calls.some(c=>c.action==='knowledge_save')).toBe(true);
- await page.getByRole('button',{name:'Usage & costs',exact:true}).click();await expect(page.getByText('fixture-mini',{exact:true})).toBeVisible();await page.getByRole('button',{name:'Settings',exact:true}).click();await page.getByLabel('BEAU Mini model',{exact:true}).fill('configured-mini');await page.getByRole('button',{name:'Save BEAU settings',exact:true}).click();await expect.poll(()=>calls.some(c=>c.action==='settings_save'&&c.mini_model==='configured-mini')).toBe(true);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ await page.getByRole('button',{name:'Usage & costs',exact:true}).click();await expect(page.getByText('fixture-mini',{exact:true})).toBeVisible();await page.getByRole('button',{name:'Settings',exact:true}).click();await page.getByLabel('Your Beautiful Success Guide Mini model',{exact:true}).fill('configured-mini');await page.getByRole('button',{name:'Save Your Beautiful Success Guide settings',exact:true}).click();await expect.poll(()=>calls.some(c=>c.action==='settings_save'&&c.mini_model==='configured-mini')).toBe(true);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
-test('Chapter Head has knowledge controls without global settings',async({page})=>{await mock(page,{head:true});await page.goto('/beau/knowledge');await expect(page.getByRole('heading',{name:'BEAU knowledge',exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'Settings',exact:true})).toHaveCount(0);await expect(page.getByRole('button',{name:'Usage & costs',exact:true})).toHaveCount(0)});
-test('BEAU is hidden from anonymous navigation and protected by login',async({page})=>{await mock(page,{signedIn:false});await page.goto('/chapters');await expect(page.getByRole('link',{name:'BEAU',exact:true})).toHaveCount(0);await page.goto('/beau');await expect(page).toHaveURL(/\/login/) });
+test('Chapter Head has knowledge controls without global settings',async({page})=>{await mock(page,{head:true});await page.goto('/beau/knowledge');await expect(page.getByRole('heading',{name:'Your Beautiful Success Guide knowledge',exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'Settings',exact:true})).toHaveCount(0);await expect(page.getByRole('button',{name:'Usage & costs',exact:true})).toHaveCount(0)});
+test('Your Beautiful Success Guide is hidden from anonymous navigation and protected by login',async({page})=>{await mock(page,{signedIn:false});await page.goto('/chapters');await expect(page.getByRole('link',{name:'Your Beautiful Success Guide',exact:true})).toHaveCount(0);await page.goto('/beau');await expect(page).toHaveURL(/\/login/) });
 
 test('DOCX extraction imports text without executing embedded markup',async({page})=>{
- const calls=await mock(page);await page.goto('/beau');await expect(page.getByLabel('Message BEAU',{exact:true})).toBeEnabled();
+ const calls=await mock(page);await page.goto('/beau');await expect(page.getByLabel('Message Your Beautiful Success Guide',{exact:true})).toBeEnabled();
  const file=zipSync({'word/document.xml':strToU8('<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:t>DOCX extraction fixture</w:t></w:r></w:p></w:body></w:document>')});
  await page.getByLabel('Attach document',{exact:true}).setInputFiles({name:'fixture.docx',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',buffer:Buffer.from(file)});
  await expect.poll(()=>calls.some(c=>c.action==='multipart'&&c.body.includes('DOCX extraction fixture'))).toBe(true);
 });
 test('unsafe DOCX XML is rejected before any upload',async({page})=>{
- const calls=await mock(page);await page.goto('/beau');await expect(page.getByLabel('Message BEAU',{exact:true})).toBeEnabled();
+ const calls=await mock(page);await page.goto('/beau');await expect(page.getByLabel('Message Your Beautiful Success Guide',{exact:true})).toBeEnabled();
  const file=zipSync({'word/document.xml':strToU8('<!DOCTYPE document [<!ENTITY test SYSTEM "https://untrusted.invalid/">]><document>&test;</document>')});
  await page.getByLabel('Attach document',{exact:true}).setInputFiles({name:'unsafe.docx',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',buffer:Buffer.from(file)});
  await expect(page.getByRole('alert')).toContainText('unsupported XML');expect(calls.filter(c=>c.action==='multipart')).toHaveLength(0);
 });
 test('text PDF extraction uses the bundled worker',async({page})=>{
- const calls=await mock(page);await page.goto('/beau');await expect(page.getByLabel('Message BEAU',{exact:true})).toBeEnabled();
+ const calls=await mock(page);await page.goto('/beau');await expect(page.getByLabel('Message Your Beautiful Success Guide',{exact:true})).toBeEnabled();
  const stream='BT /F1 18 Tf 72 720 Td (PDF extraction fixture) Tj ET';
  const objects=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',`<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`];
  let pdf='%PDF-1.4\n';const offsets=[0];for(let i=0;i<objects.length;i++){offsets.push(Buffer.byteLength(pdf));pdf+=`${i+1} 0 obj\n${objects[i]}\nendobj\n`}const start=Buffer.byteLength(pdf);pdf+=`xref\n0 6\n0000000000 65535 f \n${offsets.slice(1).map(x=>String(x).padStart(10,'0')+' 00000 n ').join('\n')}\ntrailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${start}\n%%EOF`;
  await page.getByLabel('Attach document',{exact:true}).setInputFiles({name:'fixture.pdf',mimeType:'application/pdf',buffer:Buffer.from(pdf)});await expect.poll(()=>calls.some(c=>c.action==='multipart'&&c.body.includes('PDF extraction fixture'))).toBe(true);
 });
 
-test('unapproved member cannot open BEAU and has no navigation link',async({page})=>{const calls=await mock(page,{approved:false});await page.goto('/beau');await expect(page.getByText('An Admin needs to approve your BEAU access before you can use it. Please contact an Admin.')).toBeVisible();await expect(page.getByRole('link',{name:'BEAU',exact:true})).toHaveCount(0);await expect(page.getByLabel('Message BEAU',{exact:true})).toHaveCount(0);expect(calls.filter(c=>c.action==='bootstrap')).toHaveLength(0)});
+test('unapproved member cannot open Your Beautiful Success Guide and has no navigation link',async({page})=>{const calls=await mock(page,{approved:false});await page.goto('/beau');await expect(page.getByText('An Admin needs to approve your guide access before you can use it. Please contact an Admin.')).toBeVisible();await expect(page.getByLabel('Message Your Beautiful Success Guide',{exact:true})).toHaveCount(0);expect(calls.filter(c=>c.action==='bootstrap')).toHaveLength(0)});
 
-for(const width of [320,1440])test(`Admin approves and revokes BEAU in member setup at ${width}px`,async({page})=>{
- await page.setViewportSize({width,height:900});const calls=await mock(page,{admin:true});await page.goto('/admin/members/team');await page.getByRole('button',{name:'Edit',exact:true}).click();const permission=page.getByRole('switch',{name:'Allow this member to use BEAU',exact:true});await expect(permission).toBeEnabled();await expect(permission).not.toBeChecked();await permission.click();await expect(permission).toBeChecked();expect(calls.filter(c=>c.action==='set_access')).toEqual([{action:'set_access',p_member_id:uid,p_enabled:true}]);await permission.click();await expect(permission).not.toBeChecked();expect(calls.filter(c=>c.action==='set_access')).toHaveLength(2);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await page.screenshot({path:`/tmp/iobs-beau-member-approval-${width}.png`,fullPage:true});
+for(const width of [320,1440])test(`Admin approves and revokes Your Beautiful Success Guide in member setup at ${width}px`,async({page})=>{
+ await page.setViewportSize({width,height:900});const calls=await mock(page,{admin:true});await page.goto('/admin/members/team');await page.getByRole('button',{name:'Edit',exact:true}).click();const permission=page.getByRole('switch',{name:'Allow this member to use Your Beautiful Success Guide',exact:true});await expect(permission).toBeEnabled();await expect(permission).not.toBeChecked();await permission.click();await expect(permission).toBeChecked();expect(calls.filter(c=>c.action==='set_access')).toEqual([{action:'set_access',p_member_id:uid,p_enabled:true}]);await permission.click();await expect(permission).not.toBeChecked();expect(calls.filter(c=>c.action==='set_access')).toHaveLength(2);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await page.screenshot({path:`/tmp/iobs-beau-member-approval-${width}.png`,fullPage:true});
+});
+
+for(const width of [320,1440])test(`separate public information and personal tools at ${width}px`,async({page})=>{
+ await page.setViewportSize({width,height:900});await mock(page,{signedIn:false});await page.goto('/your');
+ const nav=page.getByRole('navigation',{name:'Main navigation',exact:true});
+ await expect(nav.getByRole('link')).toHaveCount(2);
+ await expect(nav.getByRole('link',{name:'YOUR Beautiful Success',exact:true})).toHaveAttribute('aria-current','page');
+ await expect(page.getByRole('heading',{name:'Your Beautiful Success Guide',exact:true})).toBeVisible();
+ await expect(page.getByRole('link',{name:'Explore your identity'})).toHaveAttribute('href','/youros');
+ await expect(page.getByRole('link',{name:'Explore Voices'})).toHaveAttribute('href','/voices');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ await page.getByRole('link',{name:'Open your guide'}).click();await expect(page).toHaveURL(/login\?returnTo=%2Fyour%2Fguide/);
+ await page.goto('/');await expect(nav.getByRole('link',{name:'Beautiful Success',exact:true})).toHaveAttribute('aria-current','page');
+ await expect(page.locator('.b1-navigation')).toHaveCount(0);await expect(page.locator('#youros,#voices')).toHaveCount(0);
+ await expect(page.getByRole('heading',{name:'A territory we can shape.'})).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });

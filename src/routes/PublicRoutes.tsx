@@ -25,6 +25,7 @@ const EventDetailPage = lazy(() => import('../pages/public/EventDetailPage'));
 const ExpeditionsPage = lazy(() => import('../pages/public/ExpeditionsPage'));
 const ExpeditionDetailPage = lazy(() => import('../pages/public/ExpeditionDetailPage'));
 const CustomExpeditionPage = lazy(() => import('../pages/public/CustomExpeditionPage'));
+const YourBeautifulSuccessPage = lazy(() => import('../pages/public/YourBeautifulSuccessPage'));
 const YourOSPage = lazy(() => import('../pages/public/YourOSPage'));
 const MethodWorldOSPage = lazy(() => import('../pages/public/MethodWorldOSPage'));
 const ContactPage = lazy(() => import('../pages/public/ContactPage'));
@@ -75,6 +76,7 @@ export default function PublicRoutes() {
       <Route path="/partners" element={<InstitutePublicFrame><PartnersPage /></InstitutePublicFrame>} />
       <Route path="/voices" element={<InstitutePublicFrame><VoicesPage /></InstitutePublicFrame>} />
       <Route path="/assembly" element={<InstitutePublicFrame><AssemblyPage /></InstitutePublicFrame>} />
+      <Route path="/your" element={<YourBeautifulSuccessPage />} />
       <Route path="/youros" element={<InstitutePublicFrame><YourOSPage /></InstitutePublicFrame>} />
       <Route path="/your-os" element={<Navigate to="/youros" replace />} />
       <Route path="/method" element={<InstitutePublicFrame><MethodWorldOSPage /></InstitutePublicFrame>} />

@@ -9,12 +9,12 @@ export type BeauSettings = {enabled:boolean;mini_model:string;intelligence_model
 export type BeauUsage = {active_users:number;days:{day:string;level:number;model:string|null;requests:number;api_requests:number;cache_hits:number;input_tokens:number;cached_tokens:number;output_tokens:number;estimated_cost:number;pending_requests:number}[]};
 async function sessionHeaders() {
   const {data:{session}}=await supabase.auth.getSession();
-  if(!session)throw new Error('Please sign in to use BEAU.');
+  if(!session)throw new Error('Please sign in to use Your Beautiful Success Guide.');
   return {Authorization:`Bearer ${session.access_token}`,apikey:import.meta.env.VITE_SUPABASE_ANON_KEY||import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY};
 }
 const endpoint=()=>`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/beau`;
 async function failure(response:Response):Promise<never> {
-  let error='BEAU could not complete the request. Please try again.';
+  let error='Your Beautiful Success Guide could not complete the request. Please try again.';
   try{const body=await response.json();if(typeof body.error==='string')error=body.error}catch{/* Keep a useful safe error. */}
   throw new Error(error);
 }
