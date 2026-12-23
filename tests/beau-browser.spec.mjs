@@ -91,6 +91,7 @@ for(const width of [320,1440])test(`Admin approves and revokes Your Beautiful Su
 
 for(const width of [320,1440])test(`separate public information and personal tools at ${width}px`,async({page})=>{
  await page.setViewportSize({width,height:900});await mock(page,{signedIn:false});await page.goto('/your');
+ await expect(page.getByRole('link',{name:'Profile and sign in',exact:true})).toBeVisible();
  const nav=page.getByRole('navigation',{name:'Main navigation',exact:true});
  await expect(nav.getByRole('link')).toHaveCount(2);
  await expect(nav.getByRole('link',{name:'YOUR Beautiful Success',exact:true})).toHaveAttribute('aria-current','page');

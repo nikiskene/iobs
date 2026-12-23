@@ -2,3 +2,4 @@
 .iobs-light .institute-header.institute-header{grid-template-columns:1fr auto}
 .iobs-light .institute-header .institute-login{display:inline-flex;align-items:center;justify-content:center}
 .iobs-light .institute-shell .your-success{padding-top:20px}
+.iobs-light .institute-header.institute-header .institute-login{display:inline-flex;align-items:center;justify-content:center}
