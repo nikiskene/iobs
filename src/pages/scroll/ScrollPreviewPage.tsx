@@ -11,9 +11,8 @@ import './scrollPreview.css';
 import './experienceHome.css';
 import {ExperienceFestival,ExperienceMilestones} from '../../components/homepage/ExperienceFestival';
 import HomepageImage from './HomepageImage';
-import HomepageAccount from '../../components/homepage/HomepageAccount';
 import HomepagePartners from '../../components/homepage/HomepagePartners';
-import SuccessNavigation from '../../components/institute/SuccessNavigation';
+import InstituteHeader from '../../components/institute/InstituteHeader';
 import {useNominationMode} from '../../providers/NominationModeProvider';
 function More({label='Read more',children}:{label?:string;children:ReactNode}){return <details className="b1-more"><summary>{label}<span aria-hidden="true">+</span></summary><div className="b1-more-content">{children}</div></details>;}
 function Ocean(){const row=useHomepageContent()('light_hero');const poster=safeWebUrl(row.media_path||'')||'/quiet/ocean-poster.jpg';const source=safeWebUrl(row.media_url||'')||'/quiet/ocean.mp4';const film=useRef<HTMLVideoElement>(null),[paused,setPaused]=useState(false),[reduced,setReduced]=useState(false),[failed,setFailed]=useState(false);
@@ -68,11 +67,10 @@ export default function ScrollPreviewPage(){
   }
  };
  return <div className="b1-site experience-home" data-cms-preview={previewKey?'true':undefined}><a className="b1-skip" href="#institute">Skip to the Institute</a>
-  <header className="b1-header"><Link to="/" aria-label="IOBS · Back to the ocean"><InstituteLogo tone="positive"/></Link><span data-cms-key="light_home_header">{get('light_home_header').headline}</span><HomepageAccount/></header>
-  <SuccessNavigation/>
+  <InstituteHeader/>
   <main><Ocean/>{sections.map(([id,slot],index)=><section key={id} id={id} className={`b1-section b1-${id}-section`}>
    {!['partners','festival','milestones'].includes(id)&&<HomeHeading slot={slot} number={String(index+1).padStart(2,'0')}/>}{renderSection(id)}
   </section>)}</main>
-  <footer id="footer" className="b1-footer"><InstituteLogo tone="positive"/>{get('light_footer').is_active&&<p data-cms-key="light_footer" className="b1-multiline">{get('light_footer').headline}</p>}<nav className="success-information-links" aria-label="About Beautiful Success"><Link to="/about">The Institute</Link><Link to="/principles">Principles & rays</Link><Link to="/acknowledgement">Acknowledgements</Link><Link to="/chapters">Chapters</Link></nav><div>{['partners','contact','legal','top'].map(id=><HomeAction key={id} id={id}/>)}</div><small>© {new Date().getFullYear()} {get('light_footer').label}</small></footer>
+  <footer id="footer" className="b1-footer"><InstituteLogo tone="positive"/>{get('light_footer').is_active&&<p data-cms-key="light_footer" className="b1-multiline">{get('light_footer').headline}</p>}<div>{['contact','legal','top'].map(id=><HomeAction key={id} id={id}/>)}</div><small>© {new Date().getFullYear()} {get('light_footer').label}</small></footer>
  </div>;
 }

@@ -89,19 +89,25 @@ for(const width of [320,1440])test(`Admin approves and revokes Your Beautiful Su
  await page.setViewportSize({width,height:900});const calls=await mock(page,{admin:true});await page.goto('/admin/members/team');await page.getByRole('button',{name:'Edit',exact:true}).click();const permission=page.getByRole('switch',{name:'Allow this member to use Your Beautiful Success Guide',exact:true});await expect(permission).toBeEnabled();await expect(permission).not.toBeChecked();await permission.click();await expect(permission).toBeChecked();expect(calls.filter(c=>c.action==='set_access')).toEqual([{action:'set_access',p_member_id:uid,p_enabled:true}]);await permission.click();await expect(permission).not.toBeChecked();expect(calls.filter(c=>c.action==='set_access')).toHaveLength(2);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await page.screenshot({path:`/tmp/iobs-beau-member-approval-${width}.png`,fullPage:true});
 });
 
-for(const width of [320,1440])test(`separate public information and personal tools at ${width}px`,async({page})=>{
+for(const width of [320,1440])test(`header and persistent personal options at ${width}px`,async({page})=>{
  await page.setViewportSize({width,height:900});await mock(page,{signedIn:false});await page.goto('/your');
- await expect(page.getByRole('link',{name:'Profile and sign in',exact:true})).toBeVisible();
- const nav=page.getByRole('navigation',{name:'Main navigation',exact:true});
- await expect(nav.getByRole('link')).toHaveCount(2);
- await expect(nav.getByRole('link',{name:'YOUR Beautiful Success',exact:true})).toHaveAttribute('aria-current','page');
- await expect(page.getByRole('heading',{name:'Your Beautiful Success Guide',exact:true})).toBeVisible();
- await expect(page.getByRole('link',{name:'Explore your identity'})).toHaveAttribute('href','/youros');
- await expect(page.getByRole('link',{name:'Explore Voices'})).toHaveAttribute('href','/voices');
+ const header=page.locator('.success-header');
+ await expect(header.getByRole('link',{name:'Profile and sign in',exact:true})).toBeVisible();
+ const nav=header.getByRole('navigation',{name:'Main navigation',exact:true});await expect(nav.getByRole('link')).toHaveCount(2);
+ await expect(page.locator('.your-success-hero img').first()).toBeVisible();
+ await expect(page.getByRole('heading',{name:'What do you want to make possible?',exact:true})).toBeVisible();
+ const cards=page.locator('.your-success-options article');await expect(cards).toHaveCount(3);
+ for(const card of await cards.all())await expect(card.locator('p>span')).toHaveCount(3);
+ if(width>760){const boxes=await cards.locator('a').evaluateAll(nodes=>nodes.map(node=>node.getBoundingClientRect().top));expect(Math.max(...boxes)-Math.min(...boxes)).toBeLessThan(2);}
+ const initial=(await header.boundingBox()).height;await page.evaluate(()=>window.scrollTo(0,500));await expect(header).toHaveClass(/is-condensed/);
+ await expect.poll(async()=> (await header.boundingBox()).height).toBeLessThan(initial);
+ expect(Math.abs((await header.boundingBox()).y)).toBeLessThan(2);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
- await page.getByRole('link',{name:'Open your guide'}).click();await expect(page).toHaveURL(/login\?returnTo=%2Fyour%2Fguide/);
- await page.goto('/');await expect(nav.getByRole('link',{name:'Beautiful Success',exact:true})).toHaveAttribute('aria-current','page');
- await expect(page.locator('.b1-navigation')).toHaveCount(0);await expect(page.locator('#youros,#voices')).toHaveCount(0);
- await expect(page.getByRole('heading',{name:'A territory we can shape.'})).toBeVisible();
- expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ await page.screenshot({path:`/tmp/iobs-your-header-${width}.png`,fullPage:true});
+ await page.getByRole('link',{name:'Engineer your Identity',exact:true}).click();await expect(page).toHaveURL(/\/youros$/);
+ await expect(page.locator('.your-options')).toHaveClass(/is-compact/);await expect(page.locator('#your-options-cards')).toBeHidden();
+ await expect(page.getByRole('navigation',{name:'Your options'}).getByRole('link')).toHaveCount(3);
+ await page.getByRole('button',{name:'Expand options',exact:true}).click();await expect(page.locator('#your-options-cards')).toBeVisible();
+ await page.getByRole('link',{name:'Enter your journey',exact:true}).click();await expect(page).toHaveURL(/login\?returnTo=%2Fyour%2Fguide/);await expect(page.locator('.your-options')).toHaveClass(/is-compact/);
+ await page.goto('/');await expect(page.locator('.success-header nav.success-navigation')).toBeVisible();await expect(page.locator('.b1-navigation')).toHaveCount(0);
 });

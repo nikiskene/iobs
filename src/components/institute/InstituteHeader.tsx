@@ -1,3 +1,6 @@
+import SuccessNavigation from './SuccessNavigation';
+import './instituteHome.css';
+import './awardSite.css';
 import { useAwardSiteContent } from '../../providers/AwardSiteContentProvider';
 // src/components/institute/InstituteHeader.tsx
 
@@ -21,6 +24,8 @@ export default function InstituteHeader() {
   const location = useLocation();
   const navigate = useNavigate();
   const menuRef = useRef<HTMLDivElement>(null);
+  const [condensed,setCondensed]=useState(false);
+  useEffect(()=>{const update=()=>setCondensed(window.scrollY>64);update();window.addEventListener('scroll',update,{passive:true});return()=>window.removeEventListener('scroll',update);},[]);
   const [accountOpen, setAccountOpen] = useState(false);
   const [hasSubmissions, setHasSubmissions] = useState(false);
 
@@ -43,8 +48,9 @@ export default function InstituteHeader() {
   return (
     <>
       <a className="light-skip" href="#main-content">{tr("Skip to content")}</a>
-      <header className="institute-header">
+      <header className={`institute-header success-header ${condensed?'is-condensed':''}`}>
         <Link className="institute-logo" to="/" aria-label={tr("Institute of Beautiful Success")}><InstituteLogo tone="positive" /></Link>
+        <SuccessNavigation/>
         <div className="institute-header-actions" style={{marginLeft:'auto'}}>
           <select className="language-switcher" value={locale} onChange={(event) => setLocale(event.target.value as Locale)} aria-label={tr("Language")}>{LANGUAGE_OPTIONS.map(option=><option value={option.code} key={option.code}>{option.short}</option>)}</select>
           {user ? <div className="institute-account" ref={menuRef}><button type="button" className="institute-account-trigger" onClick={()=>setAccountOpen(open=>!open)} aria-label={`Open account menu for ${accountName}`} aria-expanded={accountOpen}>{profile?.photo_url?<img src={profile.photo_url} alt=""/>:<span>{initial}</span>}{!!unreadCount&&<b>{unreadCount>9?'9+':unreadCount}</b>}</button>{accountOpen&&<AccountMenu name={accountName} isAdmin={isAdmin} hasTeamAccess={hasTeamAccess} hasChapterAccess={hasChapterAccess} hasSubmissions={hasSubmissions} unreadCount={unreadCount} logout={logout}/>}</div>:<Link className="institute-login" to="/login" aria-label={tr("Profile and sign in")}><User/></Link>}
