@@ -47,3 +47,6 @@
 .principles-context>div{max-width:900px;padding-top:18px;font-size:15px;line-height:1.75}
 .principles-context p+p{margin-top:14px}
 .compact-principles-row article{scroll-margin-top:160px}
+
+.compact-principle-link{display:inline-flex;align-items:center;gap:18px;font:400 12px/1.5 'DM Sans',sans-serif;min-height:44px;padding:12px 0 8px;text-decoration:none}
+.compact-principle-link:hover{text-decoration:underline;text-underline-offset:4px}

@@ -60,7 +60,7 @@ export default function ScrollPreviewPage(){
    case 'acknowledgements':
    case 'chapters':
    case 'voices':return null;
-   case 'principles':return <CompactPrinciples/>;
+   case 'principles':return <CompactPrinciples expandable={false}/>;
    case 'rays':return <div className="success-territory"><p>The seven rays explore where your contribution reaches: yourself, your community, your team, your company, your country, the world and beyond. Scale is not score.</p><Link to="/principles#rays">Explore the seven rays →</Link></div>;
    case 'youros':return <><HomepageImage slot="youros"/><HomeAction id="youros" className="b1-big-link"/></>;
    case 'partners':return <HomepagePartners/>;
