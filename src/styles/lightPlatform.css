@@ -67,7 +67,7 @@ body { background:#faf9f5; color:#202d28; }
 .iobs-light :is(input,textarea)::placeholder { color:#747c71; }
 .iobs-light .iobs-admin-shell { background:var(--paper); }
 .iobs-light .iobs-admin-shell :is(h1,h2) { color:var(--ink); }
-.iobs-light .iobs-admin-shell a[aria-current='page'] { background:#e1e9df!important; color:#21432f!important; }
+.iobs-light .iobs-admin-shell a[aria-current='page'] { background:#e1e9df!important; color:#000!important; }
 .iobs-light .light-workspace-mobile { display:none; }
 .light-home h1,.light-home h2,.light-home h3 { font-family:'Cormorant Garamond',Georgia,serif; font-weight:400; letter-spacing:-.045em; }
 .light-home p { white-space:pre-line; }
@@ -429,15 +429,29 @@ html[dir='rtl'] .is-enhanced .scroll-scene { padding-inline:180px 70px; }
  .iobs-light .award-footer { border-top:0; }
 }
 /* Legacy award styles use pale gold. These controls sit on a light CMS surface. */
-.iobs-light .nominations-admin :is(h3,h4,summary,button){color:#213e35!important}
-.iobs-light .nominations-admin :is(button.bg-sky-500,button.bg-amber-600){background:#345c48!important;color:#fff!important}
-.iobs-light .nominations-admin button.bg-amber-300{background:#345c48!important;color:#fff!important}
+.iobs-light .nominations-admin :is(h3,h4,summary,button){color:#000!important}
+.iobs-light .nominations-admin :is(button.bg-sky-500,button.bg-amber-600){background:#e1e9df!important;color:#000!important}
+.iobs-light .nominations-admin button.bg-amber-300{background:#e1e9df!important;color:#000!important}
 .iobs-light .nominations-admin button:not(:disabled):hover{box-shadow:inset 0 0 0 1px #345c48}
 .iobs-light .nominations-admin button:focus-visible{outline:2px solid #345c48;outline-offset:3px}
 /* All administration lives on light surfaces: never inherit pale award gold. */
-.iobs-light .iobs-admin-shell :is(h1,h2,h3,h4,h5,h6,summary){color:#213e35!important}
-.iobs-light .iobs-admin-shell :is([class*='text-amber-'],[class*='text-yellow-']){color:#345c48!important}
-.iobs-light .iobs-admin-shell button{color:#213e35}
-.iobs-light .iobs-admin-shell :is([class~='bg-amber-600'],[class~='bg-amber-500'],[class~='bg-sky-600'],[class~='bg-sky-500']){background:#345c48!important;color:#fff!important}
-.ack-admin-savebar{display:flex;align-items:center;justify-content:space-between;gap:15px;position:sticky;top:0;z-index:6;background:#faf9f5;padding:12px;border:1px solid #bec9b7;border-radius:5px;font-size:12px}.iobs-light .nominations-admin .ack-admin-savebar button{background:#345c48!important;color:#fff!important;padding:12px 18px;border:0;border-radius:4px;min-height:44px}.ack-admin-preview{border:1px solid #d5dacd;border-radius:5px}.ack-admin-preview>summary{padding:14px;cursor:pointer;font-size:12px}.ack-admin-preview .b1-story-image{max-height:300px}.ack-admin-preview .b1-story-copy{padding:24px}.ack-admin-preview .b1-story-copy h3{font-size:35px}
-.iobs-light .nominations-admin label,.iobs-light .nominations-admin legend{color:#213e35!important}.ack-admin-error{padding:14px;border:1px solid #c9939d;background:#fff0f2;color:#8f2331!important;scroll-margin-top:130px}.ack-admin-saved{position:fixed;bottom:22px;right:22px;max-width:min(440px,calc(100vw - 44px));padding:16px 22px;background:#e8eee4;color:#213e35!important;border:1px solid #aebfa3;border-radius:5px;z-index:90;box-shadow:0 3px 20px #0001}
+.iobs-light .iobs-admin-shell :is(h1,h2,h3,h4,h5,h6,summary){color:#000!important}
+.iobs-light .iobs-admin-shell :is([class*='text-amber-'],[class*='text-yellow-']){color:#000!important}
+.iobs-light .iobs-admin-shell button{color:#000}
+.iobs-light .iobs-admin-shell :is([class~='bg-amber-600'],[class~='bg-amber-500'],[class~='bg-sky-600'],[class~='bg-sky-500']){background:#e1e9df!important;color:#000!important}
+.ack-admin-savebar{display:flex;align-items:center;justify-content:space-between;gap:15px;position:sticky;top:0;z-index:6;background:#faf9f5;padding:12px;border:1px solid #bec9b7;border-radius:5px;font-size:12px}.iobs-light .nominations-admin .ack-admin-savebar button{background:#e1e9df!important;color:#000!important;padding:12px 18px;border:0;border-radius:4px;min-height:44px}.ack-admin-preview{border:1px solid #d5dacd;border-radius:5px}.ack-admin-preview>summary{padding:14px;cursor:pointer;font-size:12px}.ack-admin-preview .b1-story-image{max-height:300px}.ack-admin-preview .b1-story-copy{padding:24px}.ack-admin-preview .b1-story-copy h3{font-size:35px}
+.iobs-light .nominations-admin label,.iobs-light .nominations-admin legend{color:#000!important}.ack-admin-error{padding:14px;border:1px solid #c9939d;background:#fff0f2;color:#000!important;scroll-margin-top:130px}.ack-admin-saved{position:fixed;bottom:22px;right:22px;max-width:min(440px,calc(100vw - 44px));padding:16px 22px;background:#e8eee4;color:#000!important;border:1px solid #aebfa3;border-radius:5px;z-index:90;box-shadow:0 3px 20px #0001}
+
+/* Keep every admin text node readable, including legacy gold labels and legends. */
+.iobs-light .iobs-admin-shell,
+.iobs-light .iobs-admin-shell *,
+.iobs-light .iobs-admin-shell [class] {
+  color:#000!important;
+}
+.iobs-light .iobs-admin-shell :is(input,textarea)::placeholder {
+  color:#000!important;
+  opacity:1;
+}
+.iobs-light .iobs-admin-shell .home-cms-savebar button {
+  background:#e1e9df!important;
+}
