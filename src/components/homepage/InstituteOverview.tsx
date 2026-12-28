@@ -6,16 +6,41 @@ import {useNominationMode} from '../../providers/NominationModeProvider';
 import {supabase} from '../../lib/supabase';
 import {safeWebUrl} from '../../lib/team';
 const entries=[['introduction','ABOUT'],['approach','WHATS DIFFERENT'],['team','TEAM'],['invitation','AN INVITATION']] as const;
-type Person={id:string;full_name:string;photo_url:string};
+type Person={id:string;full_name:string;photo_url:string;location?:string|null};
 function TeamPortraits(){
  const [people,setPeople]=useState<Person[]>([]);
+ const [loading,setLoading]=useState(true);
+ const [error,setError]=useState(false);
  useEffect(()=>{
   let active=true;
-  void supabase.from('team_people').select('id,full_name,photo_url').eq('status','published').in('category',['founders','team']).order('sort_order').order('full_name').limit(6).then(({data})=>{if(active)setPeople(data||[]);});
-  return()=>{active=false;};
+  async function load(){
+   try{
+    const [members,heads,chapters]=await Promise.all([
+     supabase.from('team_people').select('id,full_name,photo_url,location,category').eq('status','published').in('category',['founders','team','chapters','advisory_board']).order('sort_order').order('full_name'),
+     supabase.rpc('public_chapter_heads'),
+     supabase.from('chapters').select('id,city,country').eq('status','active'),
+    ]);
+    if(!active)return;
+    const combined:Person[]=[...(members.data||[])];
+    for(const head of heads.data||[]){
+     const chapter=chapters.data?.find(chapter=>chapter.id===head.chapter_id);
+     const location=chapter?[chapter.city,chapter.country].filter(Boolean).join(', '):'';
+     const existing=combined.find(person=>person.id===head.member_id);
+     if(existing){if(!existing.location)existing.location=location;}
+     else combined.push({id:head.member_id,full_name:head.full_name,photo_url:head.photo_url,location});
+    }
+    setPeople(combined);setError(Boolean(members.error||heads.error)&&!combined.length);
+   }catch{if(active)setError(true);}finally{if(active)setLoading(false);}
+  }
+  void load();return()=>{active=false;};
  },[]);
+ if(loading)return <p role="status">Loading the people behind the Institute…</p>;
+ if(error)return <p role="status">The team could not be loaded. Please visit the full team page.</p>;
  if(!people.length)return null;
- return <span className="institute-team-portraits" aria-label="Some of the people behind the Institute">{people.map(person=><span className="institute-team-avatar" key={person.id} title={person.full_name}>{safeWebUrl(person.photo_url)?<img src={person.photo_url} alt={person.full_name} loading="lazy"/>:<span role="img" aria-label={person.full_name}>{person.full_name.split(/\s+/).map(part=>part.charAt(0)).slice(0,2).join('')}</span>}</span>)}</span>;
+ return <div className="institute-team-grid" aria-label="The people behind the Institute">{people.map(person=><article className="institute-team-person" key={person.id}>
+  <div className="institute-team-headshot">{safeWebUrl(person.photo_url||'')?<img src={person.photo_url} alt={person.full_name} loading="lazy"/>:<span role="img" aria-label={person.full_name}>{person.full_name.split(/\s+/).map(part=>part.charAt(0)).slice(0,2).join('')}</span>}</div>
+  <h4>{person.full_name}</h4>{person.location&&<p>{person.location}</p>}
+ </article>)}</div>;
 }
 export default function InstituteOverview(){
  const get=useHomepageContent();const {mode}=useNominationMode();
