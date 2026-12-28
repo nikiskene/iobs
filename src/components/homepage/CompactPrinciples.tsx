@@ -1,4 +1,4 @@
-import {useRef,useState} from 'react';
+import {useEffect,useRef,useState} from 'react';
 import {HandHeart,Sparkles,Radio,MoveRight,TreeDeciduous,Plus,Minus,X} from 'lucide-react';
 import {principles} from '../cinematic/content';
 import {HomeMarkdown,HomePrincipleSummary,useHomepageContent} from './HomepageBlocks';
@@ -15,6 +15,10 @@ export default function CompactPrinciples(){
  const get=useHomepageContent();
  const [selected,setSelected]=useState<number|null>(null);
  const triggers=useRef<Array<HTMLButtonElement|null>>([]);
+ useEffect(()=>{
+  const selectFromHash=()=>{const index=principles.findIndex(principle=>`#${principle.name.toLowerCase()}`===window.location.hash);if(index>=0)setSelected(index);};
+  selectFromHash();window.addEventListener('hashchange',selectFromHash);return()=>window.removeEventListener('hashchange',selectFromHash);
+ },[]);
  const active=selected!==null&&get(`light_question_${principles[selected].name.toLowerCase()}`).is_active?selected:null;
  const id=active===null?'':principles[active].name.toLowerCase();
  const close=()=>{setSelected(null);if(active!==null)triggers.current[active]?.focus();};
@@ -22,7 +26,7 @@ export default function CompactPrinciples(){
   <header className="compact-principles-heading"><p className="b1-eyebrow">Five principles</p><h2>What changes because you exist?</h2><p>Five ways to consider what your success makes possible.</p></header>
   <div className="compact-principles-row">{principles.map((principle,index)=>{
    const key=principle.name.toLowerCase(),row=get(`light_question_${key}`),Icon=icons[index],open=active===index;
-   return row.is_active?<article className={open?'is-open':''} key={key}>
+   return row.is_active?<article className={open?'is-open':''} key={key} id={key}>
     <span className="compact-principle-number">0{index+1}</span>
     <Icon className="compact-principle-icon" size={22} strokeWidth={1.5} aria-hidden="true"/>
     <h3 id={`principle-heading-${key}`}>{principle.name}</h3><p>{summaries[index]}</p>

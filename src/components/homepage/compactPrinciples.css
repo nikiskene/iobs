@@ -39,3 +39,11 @@
  .expanded-principle{padding:22px 20px}
  .expanded-principle-grid{grid-template-columns:1fr;gap:24px}
 }
+
+.principles-reference>.compact-principles{margin:0 6vw 36px}
+.principles-reference .expanded-principle .b1-cms-prose{margin-top:0}
+.principles-context{margin:0 6vw 40px;border-block:1px solid #d8dcd1;padding:16px 0}
+.principles-context summary{cursor:pointer;font-size:15px;color:#526357}
+.principles-context>div{max-width:900px;padding-top:18px;font-size:15px;line-height:1.75}
+.principles-context p+p{margin-top:14px}
+.compact-principles-row article{scroll-margin-top:160px}
