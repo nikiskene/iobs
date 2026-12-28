@@ -81,3 +81,35 @@ body:has(.success-header.is-condensed){--success-header-height:108px}
  .iobs-light .success-header nav.success-subnavigation{grid-row:3;justify-content:flex-start;gap:22px}
  .iobs-light .success-header .success-subnavigation a{font-size:11px}
 }
+
+/* A fresh homepage visit has only the area selector, without an empty row. */
+body:has(.success-header:not(:has(.success-subnavigation))){--success-header-height:100px}
+body:has(.success-header.is-condensed:not(:has(.success-subnavigation))){--success-header-height:64px}
+.iobs-light .institute-header.success-header:not(:has(.success-subnavigation)){height:100px;grid-template-rows:100px}
+.iobs-light .institute-header.success-header.is-condensed:not(:has(.success-subnavigation)){height:64px;grid-template-rows:64px}
+@media(max-width:760px){
+ body:has(.success-header:not(:has(.success-subnavigation))){--success-header-height:112px}
+ body:has(.success-header.is-condensed:not(:has(.success-subnavigation))){--success-header-height:88px}
+ .iobs-light .institute-header.success-header:not(:has(.success-subnavigation)){height:112px;grid-template-rows:64px 48px}
+ .iobs-light .institute-header.success-header.is-condensed:not(:has(.success-subnavigation)){height:88px;grid-template-rows:40px 48px}
+}
+/* Align both navigation rows and keep their spacing compact. */
+@media(min-width:761px){
+ body:has(.success-subnavigation){--success-header-height:100px}
+ body:has(.success-header.is-condensed .success-subnavigation){--success-header-height:80px}
+ .iobs-light .institute-header.success-header:has(.success-subnavigation){height:100px;grid-template-rows:64px 36px}
+ .iobs-light .institute-header.success-header.is-condensed:has(.success-subnavigation){height:80px;grid-template-rows:44px 36px}
+ .iobs-light .success-header:has(.success-subnavigation) .institute-logo,.iobs-light .success-header:has(.success-subnavigation) .institute-header-actions{grid-row:1/3}
+ .iobs-light .success-header nav.success-navigation{justify-content:flex-start}
+ .iobs-light .success-header:has(.success-subnavigation) nav.success-navigation{align-self:end}
+ .iobs-light .success-header nav.success-subnavigation{grid-column:2/-1;justify-content:flex-start;border-top:0}
+ .iobs-light .success-header .success-subnavigation a{min-height:36px}
+}
+@media(max-width:760px){
+ body:has(.success-subnavigation){--success-header-height:140px}
+ body:has(.success-header.is-condensed .success-subnavigation){--success-header-height:116px}
+ .iobs-light .institute-header.success-header:has(.success-subnavigation){height:140px;grid-template-rows:64px 40px 36px}
+ .iobs-light .institute-header.success-header.is-condensed:has(.success-subnavigation){height:116px;grid-template-rows:40px 40px 36px}
+ .iobs-light .success-header nav.success-subnavigation{border-top:0}
+ .iobs-light .success-header .success-subnavigation a{min-height:36px}
+}
