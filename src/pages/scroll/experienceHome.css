@@ -101,3 +101,42 @@
 .b1-site.experience-home .b1-heading-feature:has(.b1-feature:not(:has(img))){grid-template-columns:1fr}
 .b1-site.experience-home .b1-heading-feature:has(.b1-feature:not(:has(img)))>div{grid-column:1}
 .b1-site.experience-home .b1-heading-feature:has(.b1-feature:not(:has(img)))>.b1-feature{grid-column:1;grid-row:3;margin-top:8px}
+
+/* Compact Institute introduction and expandable four-column index. */
+.experience-home #institute{padding-top:60px;padding-bottom:48px}
+#institute .b1-section-heading{margin-bottom:40px}
+#institute .b1-section-heading h2{font-size:clamp(44px,5vw,72px);max-width:1100px}
+.institute-intro-row{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;margin-bottom:48px}
+#institute .success-territory{margin:0;max-width:none;font-size:19px;line-height:1.7}
+#institute .success-territory h2{margin:0 0 20px;font-size:36px}
+#institute .e-manifesto{display:block;margin:0;max-width:none}
+#institute .e-manifesto .b1-cms-prose p{font-size:16px;line-height:1.8;margin:0}
+#institute .institute-intro-links{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;letter-spacing:.06em;margin-top:22px;color:#7d8d80}
+#institute .institute-intro-links>span{display:flex;gap:14px;align-items:center}
+#institute .institute-intro-links a{color:#163f32;text-decoration:none}
+#institute .institute-intro-links a:hover{text-decoration:underline;text-underline-offset:5px}
+#institute .e-institute-index{grid-template-columns:minmax(0,1fr) minmax(0,1.18fr) minmax(0,.82fr) minmax(0,1fr);gap:32px;align-items:start}
+#institute .e-institute-item{display:flex;flex-direction:column;gap:18px;padding:22px 0 0;border-top:1px solid #c8d0c4;min-width:0}
+#institute .e-index-number{font-size:12px;letter-spacing:.08em;padding:0;opacity:.65}
+#institute .e-institute-item>div{width:100%;position:relative;min-width:0}
+#institute .e-institute-item h3{font-family:'DM Sans',sans-serif;font-size:19px;font-weight:500;line-height:1.4;letter-spacing:.035em;margin:0 0 18px;min-height:27px}
+#institute .e-institute-item .b1-panel-lead{font-size:15px;line-height:1.6;margin:0;padding-right:54px;min-height:44px}
+#institute .b1-more{border:0;margin:0;padding:0}
+#institute .b1-more summary{position:absolute;right:0;top:45px;display:flex;align-items:center;justify-content:flex-end;width:42px;height:44px;min-height:0;padding:0;border:0;border-top:1px solid #c8d0c4;list-style:none;cursor:pointer}
+#institute .b1-more summary::-webkit-details-marker{display:none}
+#institute .b1-more summary span{display:flex;align-items:center;justify-content:center;flex:none;width:25px;height:25px;border:1px solid #b8c5b5;border-radius:50%;font-size:14px;line-height:1;transition:transform .2s}
+#institute .b1-more[open] summary span{transform:rotate(90deg)}
+#institute .b1-more-content{margin-top:20px;overflow-wrap:anywhere}
+#institute .b1-more summary:focus-visible{outline:2px solid #346c56;outline-offset:3px}
+@media(max-width:1100px){
+ .institute-intro-row{gap:40px}
+ #institute .e-institute-index{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+}
+@media(max-width:760px){
+ .institute-intro-row{grid-template-columns:1fr;gap:28px;margin-bottom:36px}
+ #institute .success-territory{font-size:18px}
+ #institute .success-territory h2{font-size:32px}
+ #institute .e-institute-index{grid-template-columns:1fr;gap:28px}
+ #institute .b1-section-heading{margin-bottom:30px}
+}
+@media(prefers-reduced-motion:reduce){#institute .b1-more summary span{transition:none}}
