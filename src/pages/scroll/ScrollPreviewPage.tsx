@@ -13,6 +13,7 @@ import {ExperienceFestival,ExperienceMilestones} from '../../components/homepage
 import HomepageImage from './HomepageImage';
 import HomepagePartners from '../../components/homepage/HomepagePartners';
 import InstituteHeader from '../../components/institute/InstituteHeader';
+import CompactPrinciples from '../../components/homepage/CompactPrinciples';
 import {useNominationMode} from '../../providers/NominationModeProvider';
 function More({label,children}:{label:string;children:ReactNode}){return <details className="b1-more"><summary aria-label={label}><span aria-hidden="true">→</span></summary><div className="b1-more-content">{children}</div></details>;}
 function Ocean(){const row=useHomepageContent()('light_hero');const poster=safeWebUrl(row.media_path||'')||'/quiet/ocean-poster.jpg';const source=safeWebUrl(row.media_url||'')||'/quiet/ocean.mp4';const film=useRef<HTMLVideoElement>(null),[paused,setPaused]=useState(false),[reduced,setReduced]=useState(false),[failed,setFailed]=useState(false);
@@ -59,7 +60,7 @@ export default function ScrollPreviewPage(){
    case 'acknowledgements':
    case 'chapters':
    case 'voices':return null;
-   case 'principles':return <div className="success-territory"><h2>What changes because you exist?</h2><p>Offer. Create. Echo. Momentum. Legacy. Five demanding questions about what your success makes possible. They apply to commercial ambition, competition and difficult decisions as much as to any other contribution.</p><p>If you stopped tomorrow and your customers simply went elsewhere, what would actually be missing? Look beyond the product to what changes in people's choices, behaviour and possibilities.</p><Link to="/principles">Explore the five principles →</Link></div>;
+   case 'principles':return <CompactPrinciples/>;
    case 'rays':return <div className="success-territory"><p>The seven rays explore where your contribution reaches: yourself, your community, your team, your company, your country, the world and beyond. Scale is not score.</p><Link to="/principles#rays">Explore the seven rays →</Link></div>;
    case 'youros':return <><HomepageImage slot="youros"/><HomeAction id="youros" className="b1-big-link"/></>;
    case 'partners':return <HomepagePartners/>;
@@ -69,7 +70,7 @@ export default function ScrollPreviewPage(){
  return <div className="b1-site experience-home" data-cms-preview={previewKey?'true':undefined}><a className="b1-skip" href="#institute">Skip to the Institute</a>
   <InstituteHeader/>
   <main><Ocean/>{sections.map(([id,slot],index)=><section key={id} id={id} className={`b1-section b1-${id}-section`}>
-   {!['partners','festival','milestones'].includes(id)&&<HomeHeading slot={slot} number={String(index+1).padStart(2,'0')}/>}{renderSection(id)}
+   {!['partners','festival','milestones','principles'].includes(id)&&<HomeHeading slot={slot} number={String(index+1).padStart(2,'0')}/>}{renderSection(id)}
   </section>)}</main>
   <footer id="footer" className="b1-footer"><InstituteLogo tone="positive"/>{get('light_footer').is_active&&<p data-cms-key="light_footer" className="b1-multiline">{get('light_footer').headline}</p>}<div>{['contact','legal','top'].map(id=><HomeAction key={id} id={id}/>)}</div><small>© {new Date().getFullYear()} {get('light_footer').label}</small></footer>
  </div>;
