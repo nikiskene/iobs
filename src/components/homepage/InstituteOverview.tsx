@@ -27,11 +27,11 @@ export default function InstituteOverview(){
  return <div className="institute-overview">
   <div className="e-institute-index">{visible.map(([id,label],index)=>{
    const row=get(`light_home_institute_${id}`),open=active?.[0]===id;
-   return <article className={`e-institute-item${open?' is-open':''}`} key={id} data-cms-key={row.content_key}><span className="e-index-number">0{index+1}</span><div><h3 id={`institute-heading-${id}`}>{label}</h3><p className="b1-panel-lead">{row.subheadline}</p>{id==='team'&&<TeamPortraits/>}<button className="institute-expand" type="button" ref={element=>{triggers.current[id]=element;}} aria-label={`${open?'Collapse':'Expand'} ${label.toLowerCase()}`} aria-expanded={open} aria-controls="institute-expanded-panel" onClick={()=>setSelected(open?null:id)}><span aria-hidden="true">→</span></button></div></article>;
+   return <article className={`e-institute-item${open?' is-open':''}`} key={id} data-cms-key={row.content_key}><span className="e-index-number">0{index+1}</span><div><h3 id={`institute-heading-${id}`}>{label}</h3><p className="b1-panel-lead">{row.subheadline}</p><button className="institute-expand" type="button" ref={element=>{triggers.current[id]=element;}} aria-label={`${open?'Collapse':'Expand'} ${label.toLowerCase()}`} aria-expanded={open} aria-controls="institute-expanded-panel" onClick={()=>setSelected(open?null:id)}><span aria-hidden="true">→</span></button></div></article>;
   })}</div>
   <section id="institute-expanded-panel" className="institute-expanded-panel" hidden={!active} aria-labelledby={active?`institute-heading-${active[0]}`:undefined} onKeyDown={event=>{if(event.key==='Escape'){event.stopPropagation();close();}}}>
    {active&&<><header><span>{active[1]}</span><button type="button" onClick={close} aria-label="Close expanded Institute section">Close<X size={15} aria-hidden="true"/></button></header><div className="institute-expanded-copy" key={active[0]}>
-    <HomepageImage slot={`institute_${active[0]}`}/><HomeMarkdown text={get(`light_home_institute_${active[0]}`).body}/>
+    {active[0]==='team'&&<TeamPortraits/>}<HomepageImage slot={`institute_${active[0]}`}/><HomeMarkdown text={get(`light_home_institute_${active[0]}`).body}/>
     {active[0]==='invitation'&&<div data-cms-key="light_home_institute_chapters"><HomeMarkdown text={get('light_home_institute_chapters').body}/></div>}
     <div className="b1-actions">{active[0]==='invitation'?<>{mode==='award'?<HomeAction id="institute_submission"/>:<HomeAction id="institute_acknowledgements"/>}<HomeAction id="institute_chapters"/></>:<HomeAction id={active[0]==='approach'?'institute_principles':active[0]==='team'?'institute_team':'institute_practice'}/>}</div>
    </div></>}
