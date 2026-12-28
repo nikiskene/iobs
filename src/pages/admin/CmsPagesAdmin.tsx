@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { FileText, Settings, Users, Globe2, Award, Briefcase, Mail } from 'lucide-react';
 const pages = [
  ['Homepage','/','/admin/content/homepage','Current text, full readings, section order, photography and live previews'],
+ ['Homepage · The Institute','/#institute','/admin/content/homepage?entry=light_home_territory','Section heading, territory text, right-column introduction and TEAM / PRINCIPLES / VOICES / AWARD links'],
  ['Homepage navigation and footer','/','/admin/content/homepage?entry=light_footer','Live homepage labels, links and footer statement'],
  ['The Institute','/about','/admin/content/site-copy?search=AboutPage','Current Institute page text'],
  ['Homepage principles','/#principles','/admin/content/homepage?entry=light_question_offer','Offer, Create, Echo, Momentum and Legacy: homepage questions and explanations'],

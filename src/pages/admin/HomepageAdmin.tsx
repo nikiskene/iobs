@@ -19,7 +19,7 @@ export default function HomepageAdmin(){
  const principlesPage=entry.group==='Principles page';
  const pagePath=principlesPage?'/principles':'/';
  const [stored,setStored]=useState<Map<string,AwardSiteContent>>(new Map()),[loading,setLoading]=useState(true),[error,setError]=useState('');
- const [filter,setFilter]=useState(''),[search,setSearch]=useState('');
+ const [filter,setFilter]=useState(()=>requested==='light_home_territory'?'The Institute':''),[search,setSearch]=useState('');
  const load=useCallback(async()=>{setLoading(true);const {data,error}=await supabase.from('award_site_content').select('*').eq('locale','en').order('display_order');if(error)setError(error.message);else setStored(new Map((data as AwardSiteContent[]).map(row=>[row.content_key,row.content_key==='light_home_image_principles'&&row.media_url===null?{...row,media_url:principlesCube}:row])));setLoading(false);},[]);
  useEffect(()=>{void load();},[load]);
  const published=stored.get(entry.key)||entry.row;

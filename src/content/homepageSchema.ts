@@ -65,7 +65,12 @@ add('light_home_action_member_profile','Links & buttons','Open your profile','pr
 add('light_home_nav_beau','Navigation & footer','Your Beautiful Success Guide · menu label','b1-title','copy',{headline:'Your Beautiful Success Guide'},{headline:'Menu label'});
 add('light_home_nav_acknowledgement','Navigation & footer','Acknowledgement · menu label','b1-title','copy',{headline:'Acknowledgement'},{headline:'Menu label'});
 add('light_home_strategic_partners','Founding partners','Strategic partners heading','partners','copy',{headline:'Our Strategic Partners'},{headline:'Strategic partners heading'});
-add('light_home_manifesto','The Institute','Why we exist · introduction','institute','copy',{body:beautifulSuccessIntroduction},{body:'Approved introduction'});
+add('light_home_territory','The Institute','A territory we can shape · left column','institute','copy',{
+ headline:'A territory we can shape.',
+ body:'As technology takes on more tasks and decisions, defending what it cannot yet do gives us a boundary with an expiry date. Our territory is how we act: how we build, how we treat people, how we use technology, and what our choices make possible.\n\nThe five principles give that territory substance. The question is what our doing does.'
+},{headline:'Territory heading',body:'Territory paragraphs (separate with a blank line)'});
+for(const [id,label,destination]of [['team','TEAM','/team'],['principles','PRINCIPLES','/principles'],['voices','VOICES','/voices'],['award','AWARD','/award']])add(`light_home_action_institute_nav_${id}`,'The Institute',`${label} · introduction link`,'institute','action',{headline:label,subheadline:destination},{headline:'Link text',subheadline:'Destination'});
+add('light_home_manifesto','The Institute','What we celebrate · right column','institute','copy',{body:beautifulSuccessIntroduction},{body:'Approved introduction'});
 add('light_home_festival_copy','Festival','Festival introduction','festival','copy',{label:'Planned · September 2027',body:'A gathering for people who are changing what success makes possible. Three days to discover, experience and celebrate Beautiful Success.'},{label:'Status and date',body:'Festival introduction'});
 for(const [id,label,headline,body]of [
  ['1','Day 01','The exhibition.','Exhibit Beautiful Success. Discover the ideas, organisations and contributions helping people and the living world thrive.'],

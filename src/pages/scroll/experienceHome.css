@@ -179,3 +179,8 @@
 .experience-home .acknowledgements-introduction{margin-top:22px;max-width:530px}
 .experience-home .acknowledgements-introduction>p{font-size:16px;line-height:1.75;color:#526357;margin:0}
 .experience-home .acknowledgements-intro-link{display:inline-flex;align-items:center;gap:24px;margin-top:22px;padding:8px 0;min-height:44px;border:0;border-bottom:1px solid currentColor;text-decoration:none;font-size:13px}
+
+#institute .success-territory .b1-cms-prose{margin:0;max-width:none;font:inherit}
+#institute .success-territory .b1-cms-prose p{font:inherit;margin:0}
+#institute .success-territory .b1-cms-prose p+p{margin-top:18px}
+#institute .institute-intro-links [data-cms-key]{border:0;padding:0;margin:0;min-height:44px;display:inline-flex;align-items:center;font-size:12px;letter-spacing:.06em}
