@@ -2,7 +2,6 @@
 
 import { PropsWithChildren } from 'react';
 import YourSuccessOptions from './YourSuccessOptions';
-import {isYourSuccessLocation} from '../../lib/yourSuccess';
 import YourSuccessHero from './YourSuccessHero';
 import {useLocation} from 'react-router-dom';
 import InstituteHeader from './InstituteHeader';
@@ -14,8 +13,7 @@ import './compactAwardLayout.css';
 import './locale.css';
 
 export default function InstituteShell({ children }: PropsWithChildren) {
-  const {pathname,search}=useLocation();
-  const personal=isYourSuccessLocation(pathname,search);
+  const {pathname}=useLocation();
   const { scale } = useImpactScale();
 
   return (
@@ -24,7 +22,7 @@ export default function InstituteShell({ children }: PropsWithChildren) {
           <div className="institute-frame">
             <InstituteHeader />
             {pathname==='/your'&&<YourSuccessHero/>}
-            {personal&&<YourSuccessOptions/>}
+            {pathname==='/your'&&<YourSuccessOptions/>}
             {children}
           </div>
         </div>
