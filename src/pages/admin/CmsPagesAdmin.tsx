@@ -9,6 +9,7 @@ const pages = [
  ['Principles reference page','/principles','/admin/content/homepage?entry=light_question_offer','Shares its principles and full readings with the homepage'],
  ['Acknowledgements','/acknowledgement','/admin/content/acknowledgements','Submissions, approval, visibility and nomination mode'],
  ['Chapters','/chapters','/admin/members/chapters','Locations, imagery, descriptions and chapter heads'],
+ ['Chapters · manifesto','/chapters#chapter-manifesto','/admin/content/chapters','Page introduction, five illustrated principles, practice notes and closing question'],
  ['People','/team','/admin/members/team','Members, public profiles, accounts and access'],
  ['Insights and cases','/thesis','/admin/content/theses','Stories, media and categories'],
  ['Events','/events','/admin/experiences/events','Event content, programs and registrations'],

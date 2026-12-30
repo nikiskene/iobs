@@ -5,9 +5,10 @@ import type { Locale } from '../providers/LocaleProvider';
 import { principles, rays } from '../components/cinematic/content';
 import { instituteEditorial, principleEditorial } from './quietEditorial';
 import { homepageImageDefaults } from './homepageImages';
+import { chapterManifestoEntries } from './chapterManifesto';
 
 export type HomeField = 'label'|'headline'|'subheadline'|'body'|'media_url'|'media_path';
-export type HomeEntry = {key:string;group:string;title:string;anchor:string;kind:'hero'|'heading'|'reading'|'principle'|'ray'|'action'|'image'|'footer'|'copy'|'milestone';fields:Partial<Record<HomeField,string>>;row:AwardSiteContent};
+export type HomeEntry = {key:string;group:string;title:string;anchor:string;kind:'hero'|'heading'|'reading'|'principle'|'ray'|'action'|'image'|'footer'|'copy'|'milestone'|'chapter';fields:Partial<Record<HomeField,string>>;row:AwardSiteContent};
 const entries:HomeEntry[]=[];
 function add(key:string,group:string,title:string,anchor:string,kind:HomeEntry['kind'],copy:Partial<Record<HomeField,string|null>>,fields:HomeEntry['fields']){
  const row:AwardSiteContent={content_key:key,locale:'en',section:'homepage_current',label:null,headline:null,subheadline:null,body:null,media_url:null,media_path:null,display_order:4000+entries.length,is_active:true,...copy};
@@ -86,6 +87,7 @@ for(const [id,headline,destination,anchor]of [
  ['festival','Talk to us about the festival','/contact','festival'],['festival_discover','Discover the gathering','#festival','institute'],['closing','Help shape Beautiful Success','/contact','invitation'],
 ])add(`light_home_action_${id}`,'Links & buttons',headline,anchor,'action',{headline,subheadline:destination},{headline:'Link text',subheadline:'Destination'});
 export const retiredHomepageKeys=new Set(['light_home_nav_festival','light_home_nav_milestones','light_home_nav_invitation','light_home_nav_partners','light_home_beau','light_home_profile','light_home_beau_signedout','light_home_beau_pending','light_home_member_profile','light_home_image_beau','light_home_action_member_profile','light_home_action_institute_nominate','light_home_nav_profile','light_home_nav_rays','light_home_nav_acknowledgements','light_home_action_ray_principles','light_home_ack_card','light_home_voice_card','light_home_action_ack_collection','light_home_action_ack_nominate','light_home_action_chapter','light_home_action_voices_all','light_home_action_voices_record','light_home_image_chapters']);
+entries.push(...chapterManifestoEntries);
 export const homepagePreservedEntryMap=new Map(entries.map(entry=>[entry.key,entry]));
 export const homepageEntries=entries.filter(entry=>!retiredHomepageKeys.has(entry.key));
 export const homepageEntryMap=new Map(homepageEntries.map(entry=>[entry.key,entry]));

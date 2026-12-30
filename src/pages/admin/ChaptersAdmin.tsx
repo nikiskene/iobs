@@ -1,4 +1,5 @@
 import HomepageFeatureCheckbox from '../../components/homepage/HomepageFeatureCheckbox';
+import { Link } from 'react-router-dom';
 import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "../../hooks/useAuth";
 import ChapterImageUpload from "../../components/chapters/ChapterImageUpload";
@@ -131,6 +132,7 @@ export default function ChaptersAdmin() {
     "w-full min-h-11 rounded-lg border border-white/20 bg-zinc-900 px-3 py-2 text-white";
   return (
     <div className="mx-auto max-w-4xl space-y-6 px-1 pb-20">
+      {isAdmin && <Link to="/admin/content/chapters" className="light-link">Edit the shared chapter manifesto ↗</Link>}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold">Chapters</h1>
         {isAdmin && (

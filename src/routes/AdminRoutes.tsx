@@ -40,6 +40,7 @@ export default function AdminRoutes() {
       <Route path="messaging" element={<AdminCategoryPage title="Messaging" />} />
       <Route path="settings" element={<AdminCategoryPage title="Settings" />} />
       <Route path="content/homepage" element={<HomepageAdmin/>} />
+      <Route path="content/chapters" element={<HomepageAdmin key="chapters" area="Chapters page"/>} />
       <Route path="content/site-copy" element={<AwardSiteContentAdmin />} />
       <Route path="content/voices" element={<VoicesAdmin />} />
       <Route path="acknowledgements" element={<Navigate to="/admin/content/acknowledgements" replace />} />

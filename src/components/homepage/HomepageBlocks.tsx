@@ -9,6 +9,7 @@ import {ArrowUpRight} from 'lucide-react';
 import {useAwardSiteContent,type AwardSiteContent} from '../../providers/AwardSiteContentProvider';
 import {homepageEntryMap,homepagePreservedEntryMap,type HomeEntry} from '../../content/homepageSchema';
 import {safeWebUrl} from '../../lib/acknowledgements';
+import {ChapterManifestoEntryPreview} from '../chapters/ChapterManifesto';
 export function useHomepageContent(){const {rows}=useAwardSiteContent();return (key:string)=>rows.find(row=>row.content_key===key)||(homepageEntryMap.get(key)||homepagePreservedEntryMap.get(key))!.row;}
 export function HomeTitle({text}:{text:string|null}){const lines=(text||'').split('\n');return <>{lines.map((line,index)=><span key={index}>{index>0&&<br/>}{index===lines.length-1&&index>0?<em>{line}</em>:line}</span>)}</>;}
 export function HomeMarkdown({text}:{text:string|null}){return <div className="b1-cms-prose"><ReactMarkdown remarkPlugins={[remarkGfm]}>{text||''}</ReactMarkdown></div>;}
@@ -18,6 +19,7 @@ export function safeHomeDestination(value:string|null){return value&&((value.sta
 export function HomeAction({id,destination,className}:{id:string;destination?:string;className?:string}){const row=useHomepageContent()(`light_home_action_${id}`);const href=safeHomeDestination(destination||row.subheadline);if(!row.is_active||!href)return null;const content=<>{row.headline}{!id.startsWith('institute_nav_')&&<ArrowUpRight size={15}/>}</>;return href.startsWith('#')||/^https?:/.test(href)?<a data-cms-key={row.content_key} className={className} href={href}>{content}</a>:<Link data-cms-key={row.content_key} className={className} to={href}>{content}</Link>;}
 export function HomePrincipleSummary({row,index}:{row:AwardSiteContent;index:number}){const base=principles.find(p=>row.content_key===`light_question_${p.name.toLowerCase()}`)!;const p=homepagePrinciple(base,row);return <><div className="b1-principle-word"><span>0{index+1}</span><h3>{p.name}</h3></div>{p.descriptor&&<p className="b1-principle-descriptor">{p.descriptor}</p>}<p className="b1-principle-question">{p.question}</p>{p.contrast&&<p className="b1-principle-contrast">{p.contrast}</p>}{p.body&&<div className="b1-principle-intro"><HomeMarkdown text={p.body}/></div>}</>;}
 export function HomepageEntryPreview({entry,row}:{entry:HomeEntry;row:AwardSiteContent}){
+ if(entry.kind==='chapter')return <ChapterManifestoEntryPreview row={row}/>;
  if(row.content_key==='light_home_image_principles'&&row.media_url===null)row={...row,media_url:principlesCube};
  return <div className="b1-site home-cms-preview" aria-label="Live content preview">{!row.is_active&&<p className="home-cms-hidden">Hidden on the homepage. Preview shown for editing.</p>}
  {['light_home_partners','light_home_strategic_partners'].includes(entry.key)?<HomepagePartners headingOverrides={{[row.content_key]:row.headline}}/>:entry.kind==='hero'?<div className="home-cms-hero-preview"><p className="b1-eyebrow">{row.label}</p><h1><HomeTitle text={row.headline}/></h1><p className="home-cms-preview-lead">{row.body}</p><span>{row.subheadline} ↓</span></div>
