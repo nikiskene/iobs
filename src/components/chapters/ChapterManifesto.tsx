@@ -56,10 +56,10 @@ export function ChapterManifestoCard({ row, id, index, labels, preview = false }
     <ChapterPrincipleGraphic principle={id} />
     <div className="manifesto-card-copy">
       <h3>{row.headline}</h3>
-      {row.subheadline && <p className="manifesto-explanation">{row.subheadline}</p>}
-      {row.body && <details className="manifesto-practices" open={preview || undefined}>
+      {(row.subheadline || row.body) && <details className="manifesto-practices" open={preview || undefined}>
         <summary>{labels.label}<Plus size={16} aria-hidden="true" /></summary>
-        <div className="manifesto-practice-copy"><ReactMarkdown>{row.body}</ReactMarkdown></div>
+        {row.subheadline && <p className="manifesto-explanation">{row.subheadline}</p>}
+        {row.body && <div className="manifesto-practice-copy"><ReactMarkdown>{row.body}</ReactMarkdown></div>}
       </details>}
       {labels.is_active && labels.headline && <Link className="manifesto-reference" to={`/principles#${id}`}>{labels.headline}<ArrowUpRight size={14} aria-hidden="true" /></Link>}
     </div>
